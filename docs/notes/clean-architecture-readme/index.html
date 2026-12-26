@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#06080e" />
+  <meta name="description" content="Clean Architecture in Angular" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/site.css" />
+  <title>Clean Architecture in Angular — Angular Architecture</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="../../index.html">
+        <span class="brand-logo-icon" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-title">Angular Architecture</span>
+          <span class="brand-tagline">Features · State · Micro-frontends</span>
+        </span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link active" href="../../tracks/clean-architecture/index.html" title="Clean Architecture">T1</a></li><li><a class="nav-link" href="../../tracks/core-shared/index.html" title="Core-Shared">T2</a></li><li><a class="nav-link" href="../../tracks/facade/index.html" title="Facade">T3</a></li><li><a class="nav-link" href="../../tracks/feature-based/index.html" title="Feature-Based">T4</a></li><li><a class="nav-link" href="../../tracks/hexagonal-architecture-ports-adapters/index.html" title="Hexagonal Architecture (Ports &amp; Adapters)">T5</a></li><li><a class="nav-link" href="../../tracks/overview/index.html" title="Overview">T6</a></li><li><a class="nav-link" href="../../tracks/micro-frontend/index.html" title="Micro-Frontend">T7</a></li><li><a class="nav-link" href="../../tracks/module-based/index.html" title="Module-Based">T8</a></li><li><a class="nav-link" href="../../tracks/mvvm/index.html" title="MVVM">T9</a></li><li><a class="nav-link" href="../../tracks/reactive-architecture/index.html" title="Reactive Architecture">T10</a></li><li><a class="nav-link" href="../../tracks/smart-dumb/index.html" title="Smart Dumb">T11</a></li>
+          <li><a class="nav-link" href="../../guide.html">Guide</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="search-trigger-btn" type="button" data-open-search aria-label="Search notes">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="search-label">Search</span>
+          <kbd class="search-kbd">Ctrl K</kbd>
+        </button>
+        <button id="mobile-nav-toggle" class="mobile-nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div id="mobile-nav-backdrop" class="mobile-nav-backdrop" hidden></div>
+  <nav id="mobile-nav-panel" class="mobile-nav-panel" hidden>
+    <div class="mobile-nav-header">
+      <span>Navigate</span>
+      <button id="mobile-nav-close" class="mobile-nav-close" type="button" aria-label="Close menu">✕</button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a class="mobile-nav-link" href="../../index.html">Home</a></li>
+      <li><a class="mobile-nav-link active" href="../../tracks/clean-architecture/index.html">Clean Architecture</a></li><li><a class="mobile-nav-link" href="../../tracks/core-shared/index.html">Core-Shared</a></li><li><a class="mobile-nav-link" href="../../tracks/facade/index.html">Facade</a></li><li><a class="mobile-nav-link" href="../../tracks/feature-based/index.html">Feature-Based</a></li><li><a class="mobile-nav-link" href="../../tracks/hexagonal-architecture-ports-adapters/index.html">Hexagonal Architecture (Ports &amp; Adapters)</a></li><li><a class="mobile-nav-link" href="../../tracks/overview/index.html">Overview</a></li><li><a class="mobile-nav-link" href="../../tracks/micro-frontend/index.html">Micro-Frontend</a></li><li><a class="mobile-nav-link" href="../../tracks/module-based/index.html">Module-Based</a></li><li><a class="mobile-nav-link" href="../../tracks/mvvm/index.html">MVVM</a></li><li><a class="mobile-nav-link" href="../../tracks/reactive-architecture/index.html">Reactive Architecture</a></li><li><a class="mobile-nav-link" href="../../tracks/smart-dumb/index.html">Smart Dumb</a></li>
+      <li><a class="mobile-nav-link" href="../../guide.html">Guide</a></li>
+    </ul>
+  </nav>
+  <main class="wrap">
+    <p class="breadcrumb-nav"><a href="../../index.html">Home</a> / <a href="../../tracks/clean-architecture/index.html">Clean Architecture</a> / <span>Clean Architecture in Angular</span></p>
+        <article class="prose"><h1 id="clean-architecture-in-angular">Clean Architecture in Angular</h1>
+<p>This project demonstrates <strong>Clean Architecture</strong> principles in Angular, organizing code into distinct layers with clear dependencies that flow inward, ensuring business logic remains independent of frameworks, UI, and external concerns.</p>
+<h2 id="table-of-contents">Table of Contents</h2>
+<ul>
+<li><a href="#architecture-overview">Architecture Overview</a></li>
+<li><a href="#key-concepts">Key Concepts</a></li>
+<li><a href="#when-to-use-this-architecture">When to Use This Architecture</a></li>
+<li><a href="#benefits--drawbacks">Benefits &amp; Drawbacks</a></li>
+<li><a href="#project-structure">Project Structure</a></li>
+<li><a href="#layer-responsibilities">Layer Responsibilities</a></li>
+<li><a href="#getting-started">Getting Started</a></li>
+<li><a href="#code-examples">Code Examples</a></li>
+<li><a href="#best-practices">Best Practices</a></li>
+<li><a href="#testing-approach">Testing Approach</a></li>
+<li><a href="#further-reading">Further Reading</a></li>
+</ul>
+<h2 id="architecture-overview">Architecture Overview</h2>
+<p>Clean Architecture, introduced by Robert C. Martin (Uncle Bob), organizes code into concentric layers where dependencies point inward. The core business logic sits at the center, completely isolated from external concerns like databases, frameworks, and UI.</p>
+<p><strong>The Dependency Rule</strong>: Source code dependencies can only point <strong>inward</strong>. Inner layers know nothing about outer layers.</p>
+<h3 id="the-four-layers">The Four Layers</h3>
+<ol>
+<li><strong>Domain (Entities)</strong> - Enterprise business rules</li>
+<li><strong>Application (Use Cases)</strong> - Application-specific business rules</li>
+<li><strong>Infrastructure (Interface Adapters)</strong> - Converts data between use cases and external systems</li>
+<li><strong>Presentation (Frameworks &amp; Drivers)</strong> - UI, Web, Devices, External interfaces</li>
+</ol>
+<pre><code>┌─────────────────────────────────────┐
+│      Presentation (UI/Web)          │  ← Frameworks &amp; Drivers
+├─────────────────────────────────────┤
+│    Infrastructure (Adapters)        │  ← Interface Adapters
+├─────────────────────────────────────┤
+│    Application (Use Cases)          │  ← Application Business Rules
+├─────────────────────────────────────┤
+│    Domain (Entities)                │  ← Enterprise Business Rules
+└─────────────────────────────────────┘
+        Dependencies flow inward →</code></pre>
+<h2 id="key-concepts">Key Concepts</h2>
+<h3 id="1-the-dependency-inversion-principle">1. <strong>The Dependency Inversion Principle</strong></h3>
+<p>Outer layers depend on abstractions (interfaces) defined in inner layers, not concrete implementations.</p>
+<h3 id="2-use-cases">2. <strong>Use Cases</strong></h3>
+<p>Each use case represents a single business operation (e.g., &quot;Create Order&quot;, &quot;Get User By ID&quot;). Use cases orchestrate the flow of data between entities and external systems.</p>
+<h3 id="3-repository-pattern">3. <strong>Repository Pattern</strong></h3>
+<p>Repositories are interfaces defined in the Domain layer but implemented in Infrastructure. This allows swapping data sources without changing business logic.</p>
+<h3 id="4-dtos-data-transfer-objects">4. <strong>DTOs (Data Transfer Objects)</strong></h3>
+<p>Objects that carry data between layers, preventing tight coupling to domain entities.</p>
+<h3 id="5-mappers">5. <strong>Mappers</strong></h3>
+<p>Transform data between different representations (e.g., API responses to domain models).</p>
+<h2 id="when-to-use-this-architecture">When to Use This Architecture</h2>
+<p>✅ <strong>Best suited for:</strong></p>
+<ul>
+<li>Complex business domains with rich business logic</li>
+<li>Long-term projects requiring high maintainability</li>
+<li>Applications that need to support multiple interfaces (web, mobile, API)</li>
+<li>Projects where business rules must be testable in isolation</li>
+<li>Systems that integrate with multiple external services</li>
+<li>Enterprise applications with strict testing requirements</li>
+</ul>
+<p>❌ <strong>Avoid when:</strong></p>
+<ul>
+<li>Building simple CRUD applications</li>
+<li>Rapid prototyping or MVPs with uncertain requirements</li>
+<li>Small projects with limited lifespan</li>
+<li>Teams unfamiliar with Clean Architecture (steep learning curve)</li>
+<li>Projects with very tight deadlines</li>
+</ul>
+<h2 id="benefits-drawbacks">Benefits &amp; Drawbacks</h2>
+<h3 id="benefits">✅ Benefits</h3>
+<div class="table-wrap"><table><thead><tr><th>Benefit</th><th>Description</th></tr></thead><tbody>
+<tr><td><strong>Independence</strong></td><td>Business logic is independent of frameworks, UI, database, and external agencies</td></tr>
+<tr><td><strong>Testability</strong></td><td>Business rules can be tested without UI, database, web server, or any external element</td></tr>
+<tr><td><strong>Maintainability</strong></td><td>Clear separation makes it easier to understand and modify code</td></tr>
+<tr><td><strong>Flexibility</strong></td><td>Easy to swap out databases, frameworks, or UI without affecting business logic</td></tr>
+<tr><td><strong>Scalability</strong></td><td>Well-organized code scales better as the application grows</td></tr>
+<tr><td><strong>Team Collaboration</strong></td><td>Teams can work on different layers simultaneously without conflicts</td></tr>
+</tbody></table></div>
+<h3 id="drawbacks">❌ Drawbacks</h3>
+<div class="table-wrap"><table><thead><tr><th>Drawback</th><th>Description</th></tr></thead><tbody>
+<tr><td><strong>Complexity</strong></td><td>Introduces significant boilerplate and additional layers</td></tr>
+<tr><td><strong>Learning Curve</strong></td><td>Requires team understanding of architecture principles</td></tr>
+<tr><td><strong>Over-engineering</strong></td><td>Can be overkill for simple applications</td></tr>
+<tr><td><strong>Initial Setup Time</strong></td><td>Takes longer to set up compared to simpler architectures</td></tr>
+<tr><td><strong>Performance Overhead</strong></td><td>Multiple layers and mapping can introduce minor performance overhead</td></tr>
+</tbody></table></div>
+<h2 id="project-structure">Project Structure</h2>
+<pre><code>src/
+└── app/
+    ├── domain/                        ← Enterprise business rules (pure)
+    │   ├── models/
+    │   │   ├── product.ts
+    │   │   ├── user.ts
+    │   │   ├── order.ts
+    │   │   └── payment.ts
+    │   │
+    │   ├── repositories/
+    │   │   ├── product.repository.ts  ← abstract interface
+    │   │   ├── user.repository.ts
+    │   │   └── order.repository.ts
+    │   │
+    │   ├── services/                  ← Pure business logic
+    │   │   ├── calculate-price.service.ts
+    │   │   ├── validation.service.ts
+    │   │   ├── tax-calculator.service.ts
+    │   │   └── discount.service.ts
+    │   │
+    │   └── value-objects/
+    │       ├── money.ts
+    │       ├── email.ts
+    │       └── address.ts
+    │
+    ├── application/                   ← Use cases (application business rules)
+    │   ├── use-cases/
+    │   │   ├── products/
+    │   │   │   ├── get-products.usecase.ts
+    │   │   │   ├── get-product-by-id.usecase.ts
+    │   │   │   ├── add-product.usecase.ts
+    │   │   │   ├── update-product.usecase.ts
+    │   │   │   └── delete-product.usecase.ts
+    │   │   ├── orders/
+    │   │   │   ├── create-order.usecase.ts
+    │   │   │   ├── cancel-order.usecase.ts
+    │   │   │   └── get-order-history.usecase.ts
+    │   │   └── auth/
+    │   │       ├── login.usecase.ts
+    │   │       ├── register.usecase.ts
+    │   │       └── logout.usecase.ts
+    │   │
+    │   ├── dto/                       ← Data transfer objects
+    │   │   ├── product.dto.ts
+    │   │   ├── order.dto.ts
+    │   │   └── user.dto.ts
+    │   │
+    │   ├── mappers/
+    │   │   ├── product.mapper.ts
+    │   │   ├── order.mapper.ts
+    │   │   └── user.mapper.ts
+    │   │
+    │   └── ports/
+    │       ├── product-repository.port.ts
+    │       └── notification.port.ts
+    │
+    ├── infrastructure/                ← API/DB implementations (frameworks)
+    │   ├── http/
+    │   │   ├── product-api.service.ts   ← implements domain repository
+    │   │   ├── user-api.service.ts
+    │   │   └── order-api.service.ts
+    │   │
+    │   ├── adapters/
+    │   │   ├── product.adapter.ts
+    │   │   ├── user.adapter.ts
+    │   │   └── order.adapter.ts
+    │   │
+    │   ├── interceptors/
+    │   │   ├── auth.interceptor.ts
+    │   │   ├── error.interceptor.ts
+    │   │   └── logging.interceptor.ts
+    │   │
+    │   ├── guards/
+    │   │   ├── auth.guard.ts
+    │   │   └── role.guard.ts
+    │   │
+    │   └── persistence/
+    │       ├── local-storage.service.ts
+    │       └── session-storage.service.ts
+    │
+    ├── presentation/                  ← Angular UI (frameworks &amp; drivers)
+    │   ├── products/
+    │   │   ├── containers/
+    │   │   │   ├── product-list-page/
+    │   │   │   │   ├── product-list-page.component.ts
+    │   │   │   │   ├── product-list-page.component.html
+    │   │   │   │   └── product-list-page.component.scss
+    │   │   │   ├── product-details-page/
+    │   │   │   └── product-edit-page/
+    │   │   ├── components/
+    │   │   │   ├── product-card/
+    │   │   │   ├── product-form/
+    │   │   │   └── product-filter/
+    │   │   ├── products.routes.ts
+    │   │   └── products.module.ts
+    │   │
+    │   ├── auth/
+    │   │   ├── login/
+    │   │   ├── register/
+    │   │   └── auth.routes.ts
+    │   │
+    │   ├── orders/
+    │   │   ├── containers/
+    │   │   ├── components/
+    │   │   └── orders.routes.ts
+    │   │
+    │   └── shared/
+    │       ├── components/
+    │       ├── pipes/
+    │       └── directives/
+    │
+    ├── core/                           ← Singletons (optional)
+    │   ├── guards/
+    │   ├── services/
+    │   │   ├── logger.service.ts
+    │   │   └── notification.service.ts
+    │   └── state/
+    │
+    └── environments/
+        ├── environment.ts
+        └── environment.prod.ts</code></pre>
+<h2 id="layer-responsibilities">Layer Responsibilities</h2>
+<h3 id="domain-layer-innermost">🎯 Domain Layer (Innermost)</h3>
+<ul>
+<li><strong>Contains</strong>: Entities, value objects, domain services, repository interfaces</li>
+<li><strong>Knows about</strong>: Nothing (pure TypeScript/JavaScript)</li>
+<li><strong>Responsibilities</strong>: </li>
+<li>Define business entities and rules</li>
+<li>Enforce invariants</li>
+<li>Domain logic that applies across use cases</li>
+</ul>
+<h3 id="application-layer">🔧 Application Layer</h3>
+<ul>
+<li><strong>Contains</strong>: Use cases, DTOs, mappers, application services</li>
+<li><strong>Knows about</strong>: Domain layer only</li>
+<li><strong>Responsibilities</strong>:</li>
+<li>Orchestrate domain objects to fulfill business scenarios</li>
+<li>Define application-specific business rules</li>
+<li>Transform data between presentation and domain</li>
+</ul>
+<h3 id="infrastructure-layer">🔌 Infrastructure Layer</h3>
+<ul>
+<li><strong>Contains</strong>: API services, adapters, interceptors, guards, persistence</li>
+<li><strong>Knows about</strong>: Domain and Application layers</li>
+<li><strong>Responsibilities</strong>:</li>
+<li>Implement repository interfaces</li>
+<li>Handle HTTP requests</li>
+<li>Manage external integrations</li>
+<li>Convert external data formats to domain models</li>
+</ul>
+<h3 id="presentation-layer-outermost">🎨 Presentation Layer (Outermost)</h3>
+<ul>
+<li><strong>Contains</strong>: Angular components, pages, routing, UI state management</li>
+<li><strong>Knows about</strong>: All inner layers (through dependency injection)</li>
+<li><strong>Responsibilities</strong>:</li>
+<li>Display information to users</li>
+<li>Handle user interactions</li>
+<li>Route to use cases</li>
+<li>Manage UI state</li>
+</ul>
+<h2 id="getting-started">Getting Started</h2>
+<h3 id="prerequisites">Prerequisites</h3>
+<ul>
+<li><strong>Node.js</strong> 16.x or higher</li>
+<li><strong>npm</strong> 8.x or higher</li>
+<li><strong>Angular CLI</strong> 17.x or higher</li>
+<li>Basic understanding of:</li>
+<li>TypeScript</li>
+<li>Angular fundamentals</li>
+<li>SOLID principles</li>
+<li>Dependency injection</li>
+</ul>
+<h3 id="installation">Installation</h3>
+<pre><code># Clone the repository (if applicable)
+cd &quot;d:\Angular Architecture\Clean Architecture&quot;
+
+# Install dependencies
+npm install</code></pre>
+<h3 id="running-the-application">Running the Application</h3>
+<pre><code># Development server
+npm start
+# or
+ng serve
+
+# Navigate to http://localhost:4200/
+# The app will automatically reload if you change any source files</code></pre>
+<h3 id="running-tests">Running Tests</h3>
+<pre><code># Unit tests
+npm test
+# or
+ng test
+
+# End-to-end tests
+npm run e2e
+# or
+ng e2e
+
+# Test coverage
+ng test --code-coverage</code></pre>
+<h3 id="building-for-production">Building for Production</h3>
+<pre><code># Production build
+npm run build
+# or
+ng build --configuration production
+
+# Output will be in the dist/ directory</code></pre>
+<h2 id="code-examples">Code Examples</h2>
+<h3 id="example-1-repository-interface-domain-layer">Example 1: Repository Interface (Domain Layer)</h3>
+<pre><code>// domain/repositories/product.repository.ts
+export interface ProductRepository {
+  getAll(): Observable&lt;Product[]&gt;;
+  getById(id: string): Observable&lt;Product&gt;;
+  create(product: Product): Observable&lt;Product&gt;;
+  update(id: string, product: Product): Observable&lt;Product&gt;;
+  delete(id: string): Observable&lt;void&gt;;
+}</code></pre>
+<h3 id="example-2-use-case-application-layer">Example 2: Use Case (Application Layer)</h3>
+<pre><code>// application/use-cases/products/get-product-by-id.usecase.ts
+import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { ProductRepository } from '../../../domain/repositories/product.repository';
+import { Product } from '../../../domain/models/product';
+
+@Injectable({ providedIn: 'root' })
+export class GetProductByIdUseCase {
+  constructor(private productRepository: ProductRepository) {}
+
+  execute(id: string): Observable&lt;Product&gt; {
+    return this.productRepository.getById(id);
+  }
+}</code></pre>
+<h3 id="example-3-adapter-implementation-infrastructure-layer">Example 3: Adapter Implementation (Infrastructure Layer)</h3>
+<pre><code>// infrastructure/adapters/product.adapter.ts
+import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
+import { ProductRepository } from '../../domain/repositories/product.repository';
+import { Product } from '../../domain/models/product';
+import { ProductApiService } from '../http/product-api.service';
+import { ProductMapper } from '../../application/mappers/product.mapper';
+
+@Injectable({ providedIn: 'root' })
+export class ProductAdapter implements ProductRepository {
+  constructor(
+    private apiService: ProductApiService,
+    private mapper: ProductMapper
+  ) {}
+
+  getAll(): Observable&lt;Product[]&gt; {
+    return this.apiService.fetchProducts().pipe(
+      map(dtos =&gt; dtos.map(dto =&gt; this.mapper.toDomain(dto)))
+    );
+  }
+
+  getById(id: string): Observable&lt;Product&gt; {
+    return this.apiService.fetchProduct(id).pipe(
+      map(dto =&gt; this.mapper.toDomain(dto))
+    );
+  }
+
+  // ... other methods
+}</code></pre>
+<h3 id="example-4-component-using-use-case-presentation-layer">Example 4: Component Using Use Case (Presentation Layer)</h3>
+<pre><code>// presentation/products/containers/product-list-page/product-list-page.component.ts
+import { Component, OnInit } from '@angular/core';
+import { Observable } from 'rxjs';
+import { Product } from '../../../../domain/models/product';
+import { GetProductsUseCase } from '../../../../application/use-cases/products/get-products.usecase';
+
+@Component({
+  selector: 'app-product-list-page',
+  templateUrl: './product-list-page.component.html',
+  styleUrls: ['./product-list-page.component.scss']
+})
+export class ProductListPageComponent implements OnInit {
+  products$!: Observable&lt;Product[]&gt;;
+
+  constructor(private getProductsUseCase: GetProductsUseCase) {}
+
+  ngOnInit(): void {
+    this.products$ = this.getProductsUseCase.execute();
+  }
+}</code></pre>
+<h3 id="example-5-dependency-injection-configuration">Example 5: Dependency Injection Configuration</h3>
+<pre><code>// app.config.ts or providers array
+import { ProductRepository } from './domain/repositories/product.repository';
+import { ProductAdapter } from './infrastructure/adapters/product.adapter';
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    // Map interface to implementation
+    { provide: ProductRepository, useClass: ProductAdapter },
+    // ... other providers
+  ]
+};</code></pre>
+<h2 id="best-practices">Best Practices</h2>
+<h3 id="do">✅ DO</h3>
+<ol>
+<li><strong>Keep the Domain Layer Pure</strong></li>
+</ol>
+<ul>
+<li>No Angular dependencies</li>
+<li>No framework-specific code</li>
+<li>Only pure TypeScript/JavaScript</li>
+</ul>
+<ol>
+<li><strong>Use Dependency Injection</strong></li>
+</ol>
+<ul>
+<li>Inject abstractions, not concrete implementations</li>
+<li>Use Angular's DI for wiring up dependencies</li>
+</ul>
+<ol>
+<li><strong>Define Clear Boundaries</strong></li>
+</ol>
+<ul>
+<li>Use interfaces for all layer interactions</li>
+<li>Keep dependencies pointing inward</li>
+</ul>
+<ol>
+<li><strong>Write Use Case-Driven Code</strong></li>
+</ol>
+<ul>
+<li>Each use case should be a single, testable operation</li>
+<li>Name use cases after business operations</li>
+</ul>
+<ol>
+<li><strong>Implement Repository Pattern</strong></li>
+</ol>
+<ul>
+<li>Abstract data access behind interfaces</li>
+<li>Make repositories easy to mock for testing</li>
+</ul>
+<ol>
+<li><strong>Use DTOs for Data Transfer</strong></li>
+</ol>
+<ul>
+<li>Don't expose domain entities to external systems</li>
+<li>Transform at the boundaries</li>
+</ul>
+<h3 id="don-t">❌ DON'T</h3>
+<ol>
+<li><strong>Don't Let Domain Know About Outer Layers</strong></li>
+</ol>
+<ul>
+<li>No imports from infrastructure or presentation in domain</li>
+<li>No Angular decorators in domain models</li>
+</ul>
+<ol>
+<li><strong>Don't Skip the Mapper Layer</strong></li>
+</ol>
+<ul>
+<li>Always map between DTOs and domain models</li>
+<li>Don't reuse the same model across layers</li>
+</ul>
+<ol>
+<li><strong>Don't Put Business Logic in Components</strong></li>
+</ol>
+<ul>
+<li>Components should only handle presentation</li>
+<li>Business logic belongs in use cases and domain services</li>
+</ul>
+<ol>
+<li><strong>Don't Bypass Use Cases</strong></li>
+</ol>
+<ul>
+<li>Components should call use cases, not repositories directly</li>
+<li>Even for simple operations</li>
+</ul>
+<ol>
+<li><strong>Don't Over-Abstract</strong></li>
+</ol>
+<ul>
+<li>Balance between clean architecture and pragmatism</li>
+<li>Sometimes a simple approach is better</li>
+</ul>
+<h2 id="testing-approach">Testing Approach</h2>
+<h3 id="domain-layer-tests">Domain Layer Tests</h3>
+<pre><code>// Pure unit tests, no Angular dependencies
+describe('PriceCalculationService', () =&gt; {
+  let service: PriceCalculationService;
+
+  beforeEach(() =&gt; {
+    service = new PriceCalculationService(); // No Angular TestBed needed
+  });
+
+  it('should calculate price with tax', () =&gt; {
+    const result = service.calculateTotal(100, 0.2);
+    expect(result).toBe(120);
+  });
+});</code></pre>
+<h3 id="use-case-tests">Use Case Tests</h3>
+<pre><code>// Mock repositories
+describe('GetProductByIdUseCase', () =&gt; {
+  let useCase: GetProductByIdUseCase;
+  let mockRepository: jasmine.SpyObj&lt;ProductRepository&gt;;
+
+  beforeEach(() =&gt; {
+    mockRepository = jasmine.createSpyObj('ProductRepository', ['getById']);
+    useCase = new GetProductByIdUseCase(mockRepository);
+  });
+
+  it('should get product by id', (done) =&gt; {
+    const mockProduct: Product = { id: '1', name: 'Test' };
+    mockRepository.getById.and.returnValue(of(mockProduct));
+
+    useCase.execute('1').subscribe(product =&gt; {
+      expect(product).toEqual(mockProduct);
+      done();
+    });
+  });
+});</code></pre>
+<h3 id="adapter-tests">Adapter Tests</h3>
+<pre><code>// Test that adapters correctly implement interfaces
+describe('ProductAdapter', () =&gt; {
+  let adapter: ProductAdapter;
+  let httpClient: jasmine.SpyObj&lt;HttpClient&gt;;
+
+  beforeEach(() =&gt; {
+    httpClient = jasmine.createSpyObj('HttpClient', ['get']);
+    const apiService = new ProductApiService(httpClient);
+    const mapper = new ProductMapper();
+    adapter = new ProductAdapter(apiService, mapper);
+  });
+
+  // Test implementation details
+});</code></pre>
+<h3 id="component-integration-tests">Component Integration Tests</h3>
+<pre><code>// Test that components integrate correctly with use cases
+describe('ProductListPageComponent', () =&gt; {
+  let component: ProductListPageComponent;
+  let mockUseCase: jasmine.SpyObj&lt;GetProductsUseCase&gt;;
+
+  beforeEach(() =&gt; {
+    mockUseCase = jasmine.createSpyObj('GetProductsUseCase', ['execute']);
+    component = new ProductListPageComponent(mockUseCase);
+  });
+
+  it('should load products on init', () =&gt; {
+    const mockProducts: Product[] = [{ id: '1', name: 'Test' }];
+    mockUseCase.execute.and.returnValue(of(mockProducts));
+
+    component.ngOnInit();
+
+    component.products$.subscribe(products =&gt; {
+      expect(products).toEqual(mockProducts);
+    });
+  });
+});</code></pre>
+<h2 id="further-reading">Further Reading</h2>
+<ul>
+<li><a href="https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html">Clean Architecture by Robert C. Martin</a></li>
+<li><a href="https://blog.cleancoder.com/">The Clean Code Blog</a></li>
+<li><a href="https://dev.to/angular/clean-architecture-in-angular-applications-3p9n">Clean Architecture in TypeScript</a></li>
+<li><a href="https://www.domainlanguage.com/ddd/">Domain-Driven Design</a></li>
+<li><a href="https://www.digitalocean.com/community/conceptual_articles/s-o-l-i-d-the-first-five-principles-of-object-oriented-design">SOLID Principles</a></li>
+</ul>
+<hr />
+<h2 id="license">License</h2>
+<p>MIT</p></article>
+        <div class="pager">
+          <span></span>
+          <a href="../core-shared-readme/index.html">Core-Shared Architecture in Angular →</a>
+        </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p>Angular Architecture is a study series. Open a track, read the notes, then practice the questions aloud.</p></div>
+  </footer>
+  <div id="search-modal" class="search-modal-backdrop" aria-hidden="true">
+    <div class="search-modal-panel">
+      <div class="search-input-wrapper">
+        <input id="search-input" class="search-input" type="text" placeholder="Search notes, tracks, questions…" />
+        <kbd class="search-kbd" id="search-close-btn">ESC</kbd>
+      </div>
+      <div id="search-results" class="search-results-list"></div>
+    </div>
+  </div>
+  <script>window.SITE_SEARCH = [{"title":"Clean Architecture in Angular","track":"Clean Architecture","text":"# Clean Architecture in Angular This project demonstrates **Clean Architecture** principles in Angular, organizing code into distinct layers with clear dependencies that flow inwar","url":"./index.html"},{"title":"Core-Shared Architecture in Angular","track":"Core-Shared","text":"# Core-Shared Architecture in Angular This project demonstrates the **Core-Shared Architecture** pattern in Angular, one of the most widely adopted organizational strategies that c","url":"../core-shared-readme/index.html"},{"title":"Angular Facade Architecture","track":"Facade","text":"# Angular Facade Architecture This project demonstrates the **Facade Pattern** in Angular, providing a simplified interface to complex state management systems and abstracting impl","url":"../facade-readme/index.html"},{"title":"Angular Feature-Based Architecture","track":"Feature-Based","text":"# Angular Feature-Based Architecture This project follows a **Feature-Based Architecture** pattern, organizing code by business features rather than technical layers. This approach","url":"../feature-based-readme/index.html"},{"title":"Hexagonal Architecture (Ports & Adapters) in Angular","track":"Hexagonal Architecture (Ports & Adapters)","text":"# Hexagonal Architecture (Ports & Adapters) in Angular This project demonstrates **Hexagonal Architecture** (also known as **Ports & Adapters**) in Angular, where the core business","url":"../hexagonal-architecture-ports-adapters-readme/index.html"},{"title":"Angular Architecture Interview Guide 🏗️","track":"Overview","text":"# Angular Architecture Interview Guide 🏗️ This guide covers advanced **Angular Architecture** scenarios, specifically designed for technical interviews. It focuses on structural p","url":"../interview-questions/index.html"},{"title":"Micro-Frontend Architecture with Module Federation","track":"Micro-Frontend","text":"# Micro-Frontend Architecture with Module Federation This project demonstrates a complete **Micro-Frontend (MFE) Architecture** using Angular and Webpack Module Federation, enablin","url":"../micro-frontend-readme/index.html"},{"title":"Angular Module-Based Architecture","track":"Module-Based","text":"# Angular Module-Based Architecture A complete Angular application structure following the **Module-Based Architecture** pattern. This architecture organizes code by feature module","url":"../module-based-readme/index.html"},{"title":"Angular MVVM Architecture","track":"MVVM","text":"# Angular MVVM Architecture This project follows a strict **Model-View-ViewModel (MVVM)** architecture pattern, organized to ensure scalability, maintainability, and clear separati","url":"../mvvm-readme/index.html"},{"title":"Angular Reactive Architecture with NgRx","track":"Reactive Architecture","text":"# Angular Reactive Architecture with NgRx This project demonstrates a **Reactive Architecture** using NgRx for comprehensive state management, following the Redux pattern with Angu","url":"../reactive-architecture-readme/index.html"},{"title":"Angular Architecture Lab","track":"Overview","text":"# Angular Architecture Lab Welcome to the Angular Architecture repository. This guide explains the frontend architecture styles implemented in this lab, from component responsibili","url":"../readme/index.html"},{"title":"Smart-Dumb (Container-Presentational) Architecture","track":"Smart Dumb","text":"# Smart-Dumb (Container-Presentational) Architecture This project demonstrates the **Smart-Dumb** (also known as **Container-Presentational**) architecture pattern in Angular, sepa","url":"../smart-dumb-readme/index.html"}];</script>
+  <script src="../../assets/site.js"></script>
+</body>
+</html>

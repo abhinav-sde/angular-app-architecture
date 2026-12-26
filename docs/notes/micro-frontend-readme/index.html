@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#06080e" />
+  <meta name="description" content="Micro-Frontend Architecture with Module Federation" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/site.css" />
+  <title>Micro-Frontend Architecture with Module Federation — Angular Architecture</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="../../index.html">
+        <span class="brand-logo-icon" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-title">Angular Architecture</span>
+          <span class="brand-tagline">Features · State · Micro-frontends</span>
+        </span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="../../tracks/clean-architecture/index.html" title="Clean Architecture">T1</a></li><li><a class="nav-link" href="../../tracks/core-shared/index.html" title="Core-Shared">T2</a></li><li><a class="nav-link" href="../../tracks/facade/index.html" title="Facade">T3</a></li><li><a class="nav-link" href="../../tracks/feature-based/index.html" title="Feature-Based">T4</a></li><li><a class="nav-link" href="../../tracks/hexagonal-architecture-ports-adapters/index.html" title="Hexagonal Architecture (Ports &amp; Adapters)">T5</a></li><li><a class="nav-link" href="../../tracks/overview/index.html" title="Overview">T6</a></li><li><a class="nav-link active" href="../../tracks/micro-frontend/index.html" title="Micro-Frontend">T7</a></li><li><a class="nav-link" href="../../tracks/module-based/index.html" title="Module-Based">T8</a></li><li><a class="nav-link" href="../../tracks/mvvm/index.html" title="MVVM">T9</a></li><li><a class="nav-link" href="../../tracks/reactive-architecture/index.html" title="Reactive Architecture">T10</a></li><li><a class="nav-link" href="../../tracks/smart-dumb/index.html" title="Smart Dumb">T11</a></li>
+          <li><a class="nav-link" href="../../guide.html">Guide</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="search-trigger-btn" type="button" data-open-search aria-label="Search notes">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="search-label">Search</span>
+          <kbd class="search-kbd">Ctrl K</kbd>
+        </button>
+        <button id="mobile-nav-toggle" class="mobile-nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div id="mobile-nav-backdrop" class="mobile-nav-backdrop" hidden></div>
+  <nav id="mobile-nav-panel" class="mobile-nav-panel" hidden>
+    <div class="mobile-nav-header">
+      <span>Navigate</span>
+      <button id="mobile-nav-close" class="mobile-nav-close" type="button" aria-label="Close menu">✕</button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a class="mobile-nav-link" href="../../index.html">Home</a></li>
+      <li><a class="mobile-nav-link" href="../../tracks/clean-architecture/index.html">Clean Architecture</a></li><li><a class="mobile-nav-link" href="../../tracks/core-shared/index.html">Core-Shared</a></li><li><a class="mobile-nav-link" href="../../tracks/facade/index.html">Facade</a></li><li><a class="mobile-nav-link" href="../../tracks/feature-based/index.html">Feature-Based</a></li><li><a class="mobile-nav-link" href="../../tracks/hexagonal-architecture-ports-adapters/index.html">Hexagonal Architecture (Ports &amp; Adapters)</a></li><li><a class="mobile-nav-link" href="../../tracks/overview/index.html">Overview</a></li><li><a class="mobile-nav-link active" href="../../tracks/micro-frontend/index.html">Micro-Frontend</a></li><li><a class="mobile-nav-link" href="../../tracks/module-based/index.html">Module-Based</a></li><li><a class="mobile-nav-link" href="../../tracks/mvvm/index.html">MVVM</a></li><li><a class="mobile-nav-link" href="../../tracks/reactive-architecture/index.html">Reactive Architecture</a></li><li><a class="mobile-nav-link" href="../../tracks/smart-dumb/index.html">Smart Dumb</a></li>
+      <li><a class="mobile-nav-link" href="../../guide.html">Guide</a></li>
+    </ul>
+  </nav>
+  <main class="wrap">
+    <p class="breadcrumb-nav"><a href="../../index.html">Home</a> / <a href="../../tracks/micro-frontend/index.html">Micro-Frontend</a> / <span>Micro-Frontend Architecture with Module Federation</span></p>
+        <article class="prose"><h1 id="micro-frontend-architecture-with-module-federation">Micro-Frontend Architecture with Module Federation</h1>
+<p>This project demonstrates a complete <strong>Micro-Frontend (MFE) Architecture</strong> using Angular and Webpack Module Federation, enabling independent deployment and development of application features.</p>
+<h2 id="table-of-contents">Table of Contents</h2>
+<ul>
+<li><a href="#architecture-overview">Architecture Overview</a></li>
+<li><a href="#key-concepts">Key Concepts</a></li>
+<li><a href="#when-to-use-this-architecture">When to Use This Architecture</a></li>
+<li><a href="#benefits--drawbacks">Benefits &amp; Drawbacks</a></li>
+<li><a href="#project-structure">Project Structure</a></li>
+<li><a href="#getting-started">Getting Started</a></li>
+<li><a href="#module-federation-configuration">Module Federation Configuration</a></li>
+<li><a href="#code-examples">Code Examples</a></li>
+<li><a href="#best-practices">Best Practices</a></li>
+<li><a href="#troubleshooting">Troubleshooting</a></li>
+<li><a href="#further-reading">Further Reading</a></li>
+</ul>
+<h2 id="architecture-overview">Architecture Overview</h2>
+<p>Micro-Frontend Architecture divides a monolithic frontend into smaller, independently deployable applications that work together seamlessly.</p>
+<h3 id="application-components">Application Components</h3>
+<ul>
+<li><strong>Shell Application</strong> (Host) - Main container (port 4200)</li>
+<li><strong>Products MFE</strong> (Remote) - Product catalog (port 4201)</li>
+<li><strong>Orders MFE</strong> (Remote) - Order management (port 4202)</li>
+<li><strong>Auth MFE</strong> (Remote) - Authentication (port 4203)</li>
+<li><strong>Shared Library</strong> - Common components and utilities</li>
+</ul>
+<h3 id="architecture-diagram">Architecture Diagram</h3>
+<pre><code>┌─────────────────────────────────────────────────────┐
+│         Shell Application (Host) :4200              │
+│  - Main navigation                                  │
+│  - Routing configuration                            │
+│  - Layout components                                │
+└───────┬──────────────────┬──────────────────┬───────┘
+        │                  │                  │
+        │ Module Federation│                  │
+        ▼                  ▼                  ▼
+┌─────────────┐    ┌─────────────┐    ┌─────────────┐
+│ Products MFE│    │  Orders MFE │    │   Auth MFE  │
+│    :4201    │    │    :4202    │    │    :4203    │
+│             │    │             │    │             │
+│ - Product   │    │ - Order     │    │ - Login     │
+│   List      │    │   History   │    │ - Register  │
+│ - Details   │    │ - Details   │    │             │
+└─────────────┘    └─────────────┘    └─────────────┘
+        │                  │                  │
+        └──────────────────┴──────────────────┘
+                          │
+                          ▼
+                  ┌───────────────┐
+                  │ Shared Library│
+                  │ - Components  │
+                  │ - Services    │
+                  │ - Utils       │
+                  └───────────────┘</code></pre>
+<h2 id="key-concepts">Key Concepts</h2>
+<h3 id="1-module-federation">1. <strong>Module Federation</strong></h3>
+<p>Webpack plugin that allows multiple independent builds to share code at runtime without bundling dependencies multiple times.</p>
+<h3 id="2-host-shell">2. <strong>Host (Shell)</strong></h3>
+<p>The main application that loads and orchestrates remote micro-frontends.</p>
+<h3 id="3-remote-micro-frontend">3. <strong>Remote (Micro-Frontend)</strong></h3>
+<p>Independent applications that can be loaded into the host at runtime.</p>
+<h3 id="4-shared-dependencies">4. <strong>Shared Dependencies</strong></h3>
+<p>Common libraries (e.g., @angular/core) shared as singletons across all micro-frontends.</p>
+<h3 id="5-federated-modules">5. <strong>Federated Modules</strong></h3>
+<p>Modules exposed by remotes that can be consumed by the host.</p>
+<h2 id="when-to-use-this-architecture">When to Use This Architecture</h2>
+<p>✅ <strong>Best suited for:</strong></p>
+<ul>
+<li>Large-scale applications with multiple teams</li>
+<li>Organizations with different product domains</li>
+<li>Applications requiring independent deployment cycles</li>
+<li>Teams working with different tech stacks (Angular, React, Vue)</li>
+<li>Enterprise applications with multiple business units</li>
+<li>Applications that need to scale team size</li>
+<li>Systems requiring feature toggles and gradual rollouts</li>
+</ul>
+<p>✅ <strong>Ideal scenarios:</strong></p>
+<ul>
+<li>E-commerce platforms (checkout, products, user account)</li>
+<li>Banking applications (accounts, transfers, loans)</li>
+<li>SaaS platforms with multiple products</li>
+<li>Enterprise portals with many modules</li>
+</ul>
+<p>❌ <strong>Avoid when:</strong></p>
+<ul>
+<li>Small applications (&lt; 5 features)</li>
+<li>Single team projects</li>
+<li>Projects requiring tight integration between features</li>
+<li>Applications with very tight performance budgets</li>
+<li>Simple websites or blogs</li>
+</ul>
+<h2 id="benefits-drawbacks">Benefits &amp; Drawbacks</h2>
+<h3 id="benefits">✅ Benefits</h3>
+<div class="table-wrap"><table><thead><tr><th>Benefit</th><th>Description</th></tr></thead><tbody>
+<tr><td><strong>Team Autonomy</strong></td><td>Teams can work independently on their MFE</td></tr>
+<tr><td><strong>Independent Deployment</strong></td><td>Deploy features without deploying entire app</td></tr>
+<tr><td><strong>Technology Flexibility</strong></td><td>Different MFEs can use different framework versions</td></tr>
+<tr><td><strong>Scalability</strong></td><td>Easy to add new micro-frontends</td></tr>
+<tr><td><strong>Faster Build Times</strong></td><td>Build only the MFE you're working on</td></tr>
+<tr><td><strong>Code Isolation</strong></td><td>Better encapsulation and separation</td></tr>
+<tr><td><strong>Parallel Development</strong></td><td>Multiple teams work simultaneously</td></tr>
+</tbody></table></div>
+<h3 id="drawbacks">❌ Drawbacks</h3>
+<div class="table-wrap"><table><thead><tr><th>Drawback</th><th>Description</th></tr></thead><tbody>
+<tr><td><strong>Complexity</strong></td><td>More complex than monolithic architecture</td></tr>
+<tr><td><strong>Runtime Overhead</strong></td><td>Loading multiple apps can impact performance</td></tr>
+<tr><td><strong>Versioning Challenges</strong></td><td>Managing shared dependency versions</td></tr>
+<tr><td><strong>Debugging Difficulty</strong></td><td>Harder to debug across multiple MFEs</td></tr>
+<tr><td><strong>Development Setup</strong></td><td>Need to run multiple dev servers</td></tr>
+<tr><td><strong>State Management</strong></td><td>Sharing state between MFEs is complex</td></tr>
+<tr><td><strong>Testing Complexity</strong></td><td>Integration testing across MFEs</td></tr>
+</tbody></table></div>
+<h2 id="project-structure">Project Structure</h2>
+<pre><code>apps/
+├── shell/                            ← Main host application (container)
+│   ├── src/
+│   │   ├── app/
+│   │   │   ├── app.config.ts
+│   │   │   ├── app.component.ts
+│   │   │   ├── app.component.html
+│   │   │   ├── app.component.scss
+│   │   │   ├── app.routes.ts
+│   │   │   │
+│   │   │   ├── layout/
+│   │   │   │   ├── header/
+│   │   │   │   │   ├── header.component.ts
+│   │   │   │   │   ├── header.component.html
+│   │   │   │   │   └── header.component.scss
+│   │   │   │   ├── sidebar/
+│   │   │   │   │   ├── sidebar.component.ts
+│   │   │   │   │   ├── sidebar.component.html
+│   │   │   │   │   └── sidebar.component.scss
+│   │   │   │   └── footer/
+│   │   │   │
+│   │   │   ├── core/
+│   │   │   │   ├── services/
+│   │   │   │   │   ├── auth.service.ts
+│   │   │   │   │   └── navigation.service.ts
+│   │   │   │   └── guards/
+│   │   │   │
+│   │   │   └── remote-entry.config.ts  ← Loads MFE remotes
+│   │   │
+│   │   ├── assets/
+│   │   ├── environments/
+│   │   │   ├── environment.ts
+│   │   │   └── environment.prod.ts
+│   │   └── bootstrap.ts
+│   │
+│   ├── webpack.config.js              ← Module Federation config
+│   ├── module-federation.manifest.json
+│   ├── project.json
+│   └── tsconfig.json
+│
+├── products-mfe/                     ← Micro-frontend (Remote)
+│   ├── src/app/
+│   │   ├── remote-entry/
+│   │   │   ├── entry.component.ts
+│   │   │   ├── entry.routes.ts
+│   │   │   │
+│   │   │   ├── product-page/
+│   │   │   │   ├── product-page.component.ts
+│   │   │   │   ├── product-page.component.html
+│   │   │   │   └── product-page.component.scss
+│   │   │   │
+│   │   │   └── product-list/
+│   │   │       ├── product-list.component.ts
+│   │   │       ├── product-list.component.html
+│   │   │       └── product-list.component.scss
+│   │   │
+│   │   ├── shared/
+│   │   │   ├── components/
+│   │   │   ├── services/
+│   │   │   │   └── products.service.ts
+│   │   │   └── models/
+│   │   │       └── product.model.ts
+│   │   │
+│   │   └── mfe.config.ts
+│   │
+│   ├── webpack.config.js
+│   ├── module-federation.config.js
+│   └── project.json
+│
+├── orders-mfe/                       ← Another micro-frontend
+│   ├── src/app/
+│   │   ├── remote-entry/
+│   │   │   ├── entry.component.ts
+│   │   │   ├── entry.routes.ts
+│   │   │   │
+│   │   │   ├── order-list/
+│   │   │   │   ├── order-list.component.ts
+│   │   │   │   ├── order-list.component.html
+│   │   │   │   └── order-list.component.scss
+│   │   │   │
+│   │   │   └── order-details/
+│   │   │       ├── order-details.component.ts
+│   │   │       ├── order-details.component.html
+│   │   │       └── order-details.component.scss
+│   │   │
+│   │   ├── components/
+│   │   │   ├── order-status/
+│   │   │   └── order-timeline/
+│   │   │
+│   │   ├── services/
+│   │   │   └── order.service.ts
+│   │   │
+│   │   └── models/
+│   │       └── order.model.ts
+│   │
+│   ├── webpack.config.js
+│   ├── module-federation.config.js
+│   └── project.json
+│
+├── auth-mfe/                          ← Another remote
+│   ├── src/app/
+│   │   ├── remote-entry/
+│   │   │   ├── entry.component.ts
+│   │   │   ├── entry.routes.ts
+│   │   │   │
+│   │   │   ├── login/
+│   │   │   │   ├── login.component.ts
+│   │   │   │   ├── login.component.html
+│   │   │   │   └── login.component.scss
+│   │   │   │
+│   │   │   └── register/
+│   │   │       ├── register.component.ts
+│   │   │       ├── register.component.html
+│   │   │       └── register.component.scss
+│   │   │
+│   │   ├── components/
+│   │   │   ├── auth-form/
+│   │   │   └── password-strength/
+│   │   │
+│   │   └── services/
+│   │       └── auth.service.ts
+│   │
+│   ├── webpack.config.js
+│   ├── module-federation.config.js
+│   └── project.json
+│
+└── shared-lib/                       ← Shared library across MFEs
+    ├── src/
+    │   ├── components/
+    │   │   ├── button/
+    │   │   ├── modal/
+    │   │   └── card/
+    │   ├── services/
+    │   │   ├── api.service.ts
+    │   │   └── logger.service.ts
+    │   ├── models/
+    │   │   └── base.model.ts
+    │   └── utils/
+    │       └── helpers.ts
+    └── project.json</code></pre>
+<h2 id="getting-started">Getting Started</h2>
+<h3 id="prerequisites">Prerequisites</h3>
+<ul>
+<li>Node.js 16.x or higher</li>
+<li>npm or yarn</li>
+<li>Angular CLI 17.x or higher</li>
+</ul>
+<h3 id="installation">Installation</h3>
+<pre><code>cd &quot;d:\Angular Architecture\Micro-Frontend&quot;
+npm install</code></pre>
+<h3 id="running-the-applications">Running the Applications</h3>
+<p>You need to run each application in separate terminals:</p>
+<pre><code># Terminal 1 - Shell (Host)
+cd apps/shell
+npm start
+# Runs on http://localhost:4200
+
+# Terminal 2 - Products MFE
+cd apps/products-mfe
+npm start
+# Runs on http://localhost:4201
+
+# Terminal 3 - Orders MFE
+cd apps/orders-mfe
+npm start
+# Runs on http://localhost:4202
+
+# Terminal 4 - Auth MFE
+cd apps/auth-mfe
+npm start
+# Runs on http://localhost:4203</code></pre>
+<h3 id="demo-credentials">Demo Credentials</h3>
+<p><strong>Login:</strong></p>
+<ul>
+<li>Username: <code>demo</code></li>
+<li>Password: <code>password123</code></li>
+</ul>
+<h3 id="running-tests">Running Tests</h3>
+<pre><code>npm test</code></pre>
+<h3 id="building-for-production">Building for Production</h3>
+<pre><code>npm run build</code></pre>
+<h2 id="module-federation-configuration">Module Federation Configuration</h2>
+<h3 id="shell-host-configuration">Shell (Host) Configuration</h3>
+<pre><code>// apps/shell/webpack.config.js
+const ModuleFederationPlugin = require(&quot;webpack/lib/container/ModuleFederationPlugin&quot;);
+
+module.exports = {
+  plugins: [
+    new ModuleFederationPlugin({
+      name: &quot;shell&quot;,
+      remotes: {
+        productsMfe: &quot;productsMfe@http://localhost:4201/remoteEntry.js&quot;,
+        ordersMfe: &quot;ordersMfe@http://localhost:4202/remoteEntry.js&quot;,
+        authMfe: &quot;authMfe@http://localhost:4203/remoteEntry.js&quot;,
+      },
+      shared: {
+        &quot;@angular/core&quot;: { singleton: true, strictVersion: true },
+        &quot;@angular/common&quot;: { singleton: true, strictVersion: true },
+        &quot;@angular/router&quot;: { singleton: true, strictVersion: true },
+      }
+    })
+  ]
+};</code></pre>
+<h3 id="remote-mfe-configuration">Remote (MFE) Configuration</h3>
+<pre><code>// apps/products-mfe/webpack.config.js
+const ModuleFederationPlugin = require(&quot;webpack/lib/container/ModuleFederationPlugin&quot;);
+
+module.exports = {
+  plugins: [
+    new ModuleFederationPlugin({
+      name: &quot;productsMfe&quot;,
+      filename: &quot;remoteEntry.js&quot;,
+      exposes: {
+        &quot;./Routes&quot;: &quot;./src/app/remote-entry/entry.routes.ts&quot;,
+      },
+      shared: {
+        &quot;@angular/core&quot;: { singleton: true, strictVersion: true },
+        &quot;@angular/common&quot;: { singleton: true, strictVersion: true },
+        &quot;@angular/router&quot;: { singleton: true, strictVersion: true },
+      }
+    })
+  ]
+};</code></pre>
+<h2 id="code-examples">Code Examples</h2>
+<h3 id="example-1-shell-routing-configuration">Example 1: Shell Routing Configuration</h3>
+<pre><code>// apps/shell/src/app/app.routes.ts
+import { Routes } from '@angular/router';
+import { loadRemoteModule } from '@angular-architects/module-federation';
+
+export const routes: Routes = [
+  {
+    path: 'products',
+    loadChildren: () =&gt;
+      loadRemoteModule({
+        type: 'module',
+        remoteEntry: 'http://localhost:4201/remoteEntry.js',
+        exposedModule: './Routes'
+      }).then(m =&gt; m.PRODUCT_ROUTES)
+  },
+  {
+    path: 'orders',
+    loadChildren: () =&gt;
+      loadRemoteModule({
+        type: 'module',
+        remoteEntry: 'http://localhost:4202/remoteEntry.js',
+        exposedModule: './Routes'
+      }).then(m =&gt; m.ORDER_ROUTES)
+  },
+  {
+    path: 'auth',
+    loadChildren: () =&gt;
+      loadRemoteModule({
+        type: 'module',
+        remoteEntry: 'http://localhost:4203/remoteEntry.js',
+        exposedModule: './Routes'
+      }).then(m =&gt; m.AUTH_ROUTES)
+  },
+  {
+    path: '',
+    redirectTo: 'products',
+    pathMatch: 'full'
+  }
+];</code></pre>
+<h3 id="example-2-remote-routes-definition">Example 2: Remote Routes Definition</h3>
+<pre><code>// apps/products-mfe/src/app/remote-entry/entry.routes.ts
+import { Routes } from '@angular/router';
+import { ProductListComponent } from './product-list/product-list.component';
+import { ProductDetailsComponent } from './product-details/product-details.component';
+
+export const PRODUCT_ROUTES: Routes = [
+  {
+    path: '',
+    component: ProductListComponent
+  },
+  {
+    path: ':id',
+    component: ProductDetailsComponent
+  }
+];</code></pre>
+<h3 id="example-3-shared-state-management">Example 3: Shared State Management</h3>
+<pre><code>// shared-lib/src/services/state.service.ts
+import { Injectable } from '@angular/core';
+import { BehaviorSubject } from 'rxjs';
+
+@Injectable({ providedIn: 'root' })
+export class SharedStateService {
+  private userSubject = new BehaviorSubject&lt;any&gt;(null);
+  public user$ = this.userSubject.asObservable();
+
+  setUser(user: any): void {
+    this.userSubject.next(user);
+  }
+
+  getUser(): any {
+    return this.userSubject.value;
+  }
+}</code></pre>
+<h2 id="best-practices">Best Practices</h2>
+<h3 id="do">✅ DO</h3>
+<ol>
+<li><strong>Version Shared Dependencies Carefully</strong></li>
+</ol>
+<ul>
+<li>Use singleton for Angular core libraries</li>
+<li>Use strict versioning to avoid conflicts</li>
+</ul>
+<ol>
+<li><strong>Keep MFEs Independent</strong></li>
+</ol>
+<ul>
+<li>Each MFE should work standalone</li>
+<li>Avoid tight coupling between MFEs</li>
+</ul>
+<ol>
+<li><strong>Use Shared Library for Common Code</strong></li>
+</ol>
+<ul>
+<li>Components used by multiple MFEs</li>
+<li>Utilities and helpers</li>
+<li>Models and interfaces</li>
+</ul>
+<ol>
+<li><strong>Implement Error Boundaries</strong></li>
+</ol>
+<ul>
+<li>Handle remote loading failures gracefully</li>
+<li>Provide fallback UI</li>
+</ul>
+<ol>
+<li><strong>Use Environment Configuration</strong></li>
+</ol>
+<ul>
+<li>Different remote URLs for dev/prod</li>
+<li>Centralized configuration</li>
+</ul>
+<ol>
+<li><strong>Optimize Loading</strong></li>
+</ol>
+<ul>
+<li>Lazy load MFEs</li>
+<li>Preload critical MFEs</li>
+</ul>
+<h3 id="don-t">❌ DON'T</h3>
+<ol>
+<li><strong>Don't Create Circular Dependencies</strong></li>
+</ol>
+<ul>
+<li>MFEs should not import from each other directly</li>
+</ul>
+<ol>
+<li><strong>Don't Share Too Much</strong></li>
+</ol>
+<ul>
+<li>Only share what's truly common</li>
+<li>Avoid creating a monolithic shared library</li>
+</ul>
+<ol>
+<li><strong>Don't Ignore Version Conflicts</strong></li>
+</ol>
+<ul>
+<li>Test thoroughly with different versions</li>
+<li>Use version range carefully</li>
+</ul>
+<ol>
+<li><strong>Don't Deploy Without Testing Integration</strong></li>
+</ol>
+<ul>
+<li>Always test Shell + all MFEs together</li>
+</ul>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<h3 id="issue-remote-entry-not-loading">Issue: Remote Entry Not Loading</h3>
+<p><strong>Error</strong>: <code>Failed to load remote entry</code></p>
+<p><strong>Solution</strong>:</p>
+<ul>
+<li>Ensure the remote MFE is running</li>
+<li>Check the URL in Module Federation config</li>
+<li>Verify CORS settings</li>
+</ul>
+<h3 id="issue-shared-dependency-conflicts">Issue: Shared Dependency Conflicts</h3>
+<p><strong>Error</strong>: <code>Module not found</code> or version mismatch</p>
+<p><strong>Solution</strong>:</p>
+<pre><code>shared: {
+  &quot;@angular/core&quot;: { 
+    singleton: true, 
+    strictVersion: false,  // Allow version range
+    requiredVersion: &quot;^17.0.0&quot;
+  }
+}</code></pre>
+<h3 id="issue-routing-not-working">Issue: Routing Not Working</h3>
+<p><strong>Solution</strong>:</p>
+<ul>
+<li>Ensure routes are properly exposed in remote</li>
+<li>Check that Shell routing configuration is correct</li>
+<li>Verify base href in index.html</li>
+</ul>
+<h2 id="further-reading">Further Reading</h2>
+<ul>
+<li><a href="https://webpack.js.org/concepts/module-federation/">Webpack Module Federation</a></li>
+<li><a href="https://github.com/angular-architects/module-federation-plugin">@angular-architects/module-federation</a></li>
+<li><a href="https://micro-frontends.org/">Micro Frontends</a></li>
+<li><a href="https://github.com/module-federation/module-federation-examples">Module Federation Examples</a></li>
+</ul>
+<hr />
+<h2 id="license">License</h2>
+<p>MIT</p></article>
+        <div class="pager">
+          <a href="../interview-questions/index.html">← Angular Architecture Interview Guide 🏗️</a>
+          <a href="../module-based-readme/index.html">Angular Module-Based Architecture →</a>
+        </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p>Angular Architecture is a study series. Open a track, read the notes, then practice the questions aloud.</p></div>
+  </footer>
+  <div id="search-modal" class="search-modal-backdrop" aria-hidden="true">
+    <div class="search-modal-panel">
+      <div class="search-input-wrapper">
+        <input id="search-input" class="search-input" type="text" placeholder="Search notes, tracks, questions…" />
+        <kbd class="search-kbd" id="search-close-btn">ESC</kbd>
+      </div>
+      <div id="search-results" class="search-results-list"></div>
+    </div>
+  </div>
+  <script>window.SITE_SEARCH = [{"title":"Clean Architecture in Angular","track":"Clean Architecture","text":"# Clean Architecture in Angular This project demonstrates **Clean Architecture** principles in Angular, organizing code into distinct layers with clear dependencies that flow inwar","url":"../clean-architecture-readme/index.html"},{"title":"Core-Shared Architecture in Angular","track":"Core-Shared","text":"# Core-Shared Architecture in Angular This project demonstrates the **Core-Shared Architecture** pattern in Angular, one of the most widely adopted organizational strategies that c","url":"../core-shared-readme/index.html"},{"title":"Angular Facade Architecture","track":"Facade","text":"# Angular Facade Architecture This project demonstrates the **Facade Pattern** in Angular, providing a simplified interface to complex state management systems and abstracting impl","url":"../facade-readme/index.html"},{"title":"Angular Feature-Based Architecture","track":"Feature-Based","text":"# Angular Feature-Based Architecture This project follows a **Feature-Based Architecture** pattern, organizing code by business features rather than technical layers. This approach","url":"../feature-based-readme/index.html"},{"title":"Hexagonal Architecture (Ports & Adapters) in Angular","track":"Hexagonal Architecture (Ports & Adapters)","text":"# Hexagonal Architecture (Ports & Adapters) in Angular This project demonstrates **Hexagonal Architecture** (also known as **Ports & Adapters**) in Angular, where the core business","url":"../hexagonal-architecture-ports-adapters-readme/index.html"},{"title":"Angular Architecture Interview Guide 🏗️","track":"Overview","text":"# Angular Architecture Interview Guide 🏗️ This guide covers advanced **Angular Architecture** scenarios, specifically designed for technical interviews. It focuses on structural p","url":"../interview-questions/index.html"},{"title":"Micro-Frontend Architecture with Module Federation","track":"Micro-Frontend","text":"# Micro-Frontend Architecture with Module Federation This project demonstrates a complete **Micro-Frontend (MFE) Architecture** using Angular and Webpack Module Federation, enablin","url":"./index.html"},{"title":"Angular Module-Based Architecture","track":"Module-Based","text":"# Angular Module-Based Architecture A complete Angular application structure following the **Module-Based Architecture** pattern. This architecture organizes code by feature module","url":"../module-based-readme/index.html"},{"title":"Angular MVVM Architecture","track":"MVVM","text":"# Angular MVVM Architecture This project follows a strict **Model-View-ViewModel (MVVM)** architecture pattern, organized to ensure scalability, maintainability, and clear separati","url":"../mvvm-readme/index.html"},{"title":"Angular Reactive Architecture with NgRx","track":"Reactive Architecture","text":"# Angular Reactive Architecture with NgRx This project demonstrates a **Reactive Architecture** using NgRx for comprehensive state management, following the Redux pattern with Angu","url":"../reactive-architecture-readme/index.html"},{"title":"Angular Architecture Lab","track":"Overview","text":"# Angular Architecture Lab Welcome to the Angular Architecture repository. This guide explains the frontend architecture styles implemented in this lab, from component responsibili","url":"../readme/index.html"},{"title":"Smart-Dumb (Container-Presentational) Architecture","track":"Smart Dumb","text":"# Smart-Dumb (Container-Presentational) Architecture This project demonstrates the **Smart-Dumb** (also known as **Container-Presentational**) architecture pattern in Angular, sepa","url":"../smart-dumb-readme/index.html"}];</script>
+  <script src="../../assets/site.js"></script>
+</body>
+</html>

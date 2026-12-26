@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#06080e" />
+  <meta name="description" content="Core-Shared Architecture in Angular" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/site.css" />
+  <title>Core-Shared Architecture in Angular — Angular Architecture</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="../../index.html">
+        <span class="brand-logo-icon" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-title">Angular Architecture</span>
+          <span class="brand-tagline">Features · State · Micro-frontends</span>
+        </span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="../../tracks/clean-architecture/index.html" title="Clean Architecture">T1</a></li><li><a class="nav-link active" href="../../tracks/core-shared/index.html" title="Core-Shared">T2</a></li><li><a class="nav-link" href="../../tracks/facade/index.html" title="Facade">T3</a></li><li><a class="nav-link" href="../../tracks/feature-based/index.html" title="Feature-Based">T4</a></li><li><a class="nav-link" href="../../tracks/hexagonal-architecture-ports-adapters/index.html" title="Hexagonal Architecture (Ports &amp; Adapters)">T5</a></li><li><a class="nav-link" href="../../tracks/overview/index.html" title="Overview">T6</a></li><li><a class="nav-link" href="../../tracks/micro-frontend/index.html" title="Micro-Frontend">T7</a></li><li><a class="nav-link" href="../../tracks/module-based/index.html" title="Module-Based">T8</a></li><li><a class="nav-link" href="../../tracks/mvvm/index.html" title="MVVM">T9</a></li><li><a class="nav-link" href="../../tracks/reactive-architecture/index.html" title="Reactive Architecture">T10</a></li><li><a class="nav-link" href="../../tracks/smart-dumb/index.html" title="Smart Dumb">T11</a></li>
+          <li><a class="nav-link" href="../../guide.html">Guide</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="search-trigger-btn" type="button" data-open-search aria-label="Search notes">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="search-label">Search</span>
+          <kbd class="search-kbd">Ctrl K</kbd>
+        </button>
+        <button id="mobile-nav-toggle" class="mobile-nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div id="mobile-nav-backdrop" class="mobile-nav-backdrop" hidden></div>
+  <nav id="mobile-nav-panel" class="mobile-nav-panel" hidden>
+    <div class="mobile-nav-header">
+      <span>Navigate</span>
+      <button id="mobile-nav-close" class="mobile-nav-close" type="button" aria-label="Close menu">✕</button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a class="mobile-nav-link" href="../../index.html">Home</a></li>
+      <li><a class="mobile-nav-link" href="../../tracks/clean-architecture/index.html">Clean Architecture</a></li><li><a class="mobile-nav-link active" href="../../tracks/core-shared/index.html">Core-Shared</a></li><li><a class="mobile-nav-link" href="../../tracks/facade/index.html">Facade</a></li><li><a class="mobile-nav-link" href="../../tracks/feature-based/index.html">Feature-Based</a></li><li><a class="mobile-nav-link" href="../../tracks/hexagonal-architecture-ports-adapters/index.html">Hexagonal Architecture (Ports &amp; Adapters)</a></li><li><a class="mobile-nav-link" href="../../tracks/overview/index.html">Overview</a></li><li><a class="mobile-nav-link" href="../../tracks/micro-frontend/index.html">Micro-Frontend</a></li><li><a class="mobile-nav-link" href="../../tracks/module-based/index.html">Module-Based</a></li><li><a class="mobile-nav-link" href="../../tracks/mvvm/index.html">MVVM</a></li><li><a class="mobile-nav-link" href="../../tracks/reactive-architecture/index.html">Reactive Architecture</a></li><li><a class="mobile-nav-link" href="../../tracks/smart-dumb/index.html">Smart Dumb</a></li>
+      <li><a class="mobile-nav-link" href="../../guide.html">Guide</a></li>
+    </ul>
+  </nav>
+  <main class="wrap">
+    <p class="breadcrumb-nav"><a href="../../index.html">Home</a> / <a href="../../tracks/core-shared/index.html">Core-Shared</a> / <span>Core-Shared Architecture in Angular</span></p>
+        <article class="prose"><h1 id="core-shared-architecture-in-angular">Core-Shared Architecture in Angular</h1>
+<p>This project demonstrates the <strong>Core-Shared Architecture</strong> pattern in Angular, one of the most widely adopted organizational strategies that clearly separates singleton application-wide services (Core) from reusable UI components and utilities (Shared).</p>
+<h2 id="table-of-contents">Table of Contents</h2>
+<ul>
+<li><a href="#architecture-overview">Architecture Overview</a></li>
+<li><a href="#key-concepts">Key Concepts</a></li>
+<li><a href="#when-to-use-this-architecture">When to Use This Architecture</a></li>
+<li><a href="#benefits--drawbacks">Benefits &amp; Drawbacks</a></li>
+<li><a href="#project-structure">Project Structure</a></li>
+<li><a href="#layer-responsibilities">Layer Responsibilities</a></li>
+<li><a href="#getting-started">Getting Started</a></li>
+<li><a href="#code-examples">Code Examples</a></li>
+<li><a href="#best-practices">Best Practices</a></li>
+<li><a href="#common-pitfalls">Common Pitfalls</a></li>
+<li><a href="#testing-approach">Testing Approach</a></li>
+<li><a href="#further-reading">Further Reading</a></li>
+</ul>
+<h2 id="architecture-overview">Architecture Overview</h2>
+<p>The Core-Shared Architecture organizes Angular applications into three primary areas:</p>
+<ol>
+<li><strong>Core Module/Folder</strong> - Singleton services, guards, interceptors loaded once</li>
+<li><strong>Shared Module/Folder</strong> - Reusable components, pipes, directives used across features</li>
+<li><strong>Features</strong> - Business logic organized by domain/feature</li>
+</ol>
+<p>This pattern is the foundation for most Angular applications and is often combined with other architectural patterns.</p>
+<h3 id="visual-representation">Visual Representation</h3>
+<pre><code>┌──────────────────────────────────────────┐
+│         Application Root                 │
+└──────────────────────────────────────────┘
+           │
+           ├─── Core (Loaded Once - Singletons)
+           │    ├─ Services
+           │    ├─ Guards
+           │    ├─ Interceptors
+           │    └─ State
+           │
+           ├─── Shared (Imported Multiple Times)
+           │    ├─ Components
+           │    ├─ Pipes
+           │    ├─ Directives
+           │    └─ Utilities
+           │
+           └─── Features (Lazy Loaded)
+                ├─ Products
+                ├─ Orders
+                └─ Auth</code></pre>
+<h2 id="key-concepts">Key Concepts</h2>
+<h3 id="1-core-module-folder">1. <strong>Core Module/Folder</strong></h3>
+<p>Contains <strong>singleton services</strong> that should be instantiated only once for the entire application. These are typically global services like authentication, logging, and HTTP services.</p>
+<p><strong>Key Rule</strong>: Core should be imported <strong>only once</strong> in the root module/config.</p>
+<h3 id="2-shared-module-folder">2. <strong>Shared Module/Folder</strong></h3>
+<p>Contains <strong>reusable components, pipes, and directives</strong> that will be used across multiple feature modules. These are stateless, presentational elements.</p>
+<p><strong>Key Rule</strong>: Shared can be imported <strong>multiple times</strong> by different feature modules.</p>
+<h3 id="3-feature-modules-folders">3. <strong>Feature Modules/Folders</strong></h3>
+<p>Encapsulate specific business functionality. Features can be lazy-loaded for better performance.</p>
+<h3 id="4-module-vs-standalone">4. <strong>Module vs Standalone</strong></h3>
+<p>This architecture works with both:</p>
+<ul>
+<li><strong>NgModules</strong> - Traditional approach with <code>CoreModule</code> and <code>SharedModule</code></li>
+<li><strong>Standalone Components</strong> - Modern approach with <code>core/</code> and <code>shared/</code> folders</li>
+</ul>
+<h2 id="when-to-use-this-architecture">When to Use This Architecture</h2>
+<p>✅ <strong>Best suited for:</strong></p>
+<ul>
+<li><strong>Most Angular applications</strong> - This is the de facto standard</li>
+<li>Small to medium-sized applications (10-100 components)</li>
+<li>Teams new to Angular (easy to understand)</li>
+<li>Applications with clear feature boundaries</li>
+<li>Projects with both global and reusable UI concerns</li>
+<li>Rapid application development</li>
+</ul>
+<p>✅ <strong>Ideal scenarios:</strong></p>
+<ul>
+<li>E-commerce applications</li>
+<li>Admin dashboards</li>
+<li>Content management systems</li>
+<li>Business applications</li>
+</ul>
+<p>❌ <strong>Consider alternatives when:</strong></p>
+<ul>
+<li>Building micro-frontends (use Module Federation instead)</li>
+<li>Extremely simple applications (single feature)</li>
+<li>Complex domain logic (consider Clean/Hexagonal Architecture)</li>
+<li>Large enterprise apps (consider combining with other patterns)</li>
+</ul>
+<h2 id="benefits-drawbacks">Benefits &amp; Drawbacks</h2>
+<h3 id="benefits">✅ Benefits</h3>
+<div class="table-wrap"><table><thead><tr><th>Benefit</th><th>Description</th></tr></thead><tbody>
+<tr><td><strong>Simple &amp; Intuitive</strong></td><td>Easy to understand and explain to new team members</td></tr>
+<tr><td><strong>Clear Organization</strong></td><td>Obvious where to place new code</td></tr>
+<tr><td><strong>Reusability</strong></td><td>Shared components reduce code duplication</td></tr>
+<tr><td><strong>Singleton Services</strong></td><td>Core ensures services are created only once</td></tr>
+<tr><td><strong>Angular Standard</strong></td><td>Widely adopted, lots of community resources</td></tr>
+<tr><td><strong>Scalable</strong></td><td>Works well up to medium-large applications</td></tr>
+<tr><td><strong>Lazy Loading Ready</strong></td><td>Features can be lazy-loaded easily</td></tr>
+</tbody></table></div>
+<h3 id="drawbacks">❌ Drawbacks</h3>
+<div class="table-wrap"><table><thead><tr><th>Drawback</th><th>Description</th></tr></thead><tbody>
+<tr><td><strong>Shared Can Grow Large</strong></td><td>Without discipline, Shared becomes a dumping ground</td></tr>
+<tr><td><strong>Unclear Boundaries</strong></td><td>Developers may be unsure: Core vs Shared vs Feature</td></tr>
+<tr><td><strong>Tight Coupling Risk</strong></td><td>Features can become tightly coupled through Shared</td></tr>
+<tr><td><strong>Not Enforced</strong></td><td>Relies on team discipline to maintain structure</td></tr>
+<tr><td><strong>Circular Dependencies</strong></td><td>Possible if not careful with imports</td></tr>
+</tbody></table></div>
+<h2 id="project-structure">Project Structure</h2>
+<pre><code>src/
+└── app/
+    ├── app.config.ts            ← Standalone or root configuration
+    ├── app.routes.ts            ← Root routing
+    ├── app.component.ts
+    ├── app.component.html
+    ├── app.component.scss
+    │
+    ├── core/                    ← SINGLETONS &amp; GLOBAL SERVICES
+    │   ├── interceptors/
+    │   │   ├── auth.interceptor.ts
+    │   │   ├── error.interceptor.ts
+    │   │   ├── loading.interceptor.ts
+    │   │   └── retry.interceptor.ts
+    │   ├── guards/
+    │   │   ├── auth.guard.ts
+    │   │   ├── role.guard.ts
+    │   │   └── unsaved-changes.guard.ts
+    │   ├── services/
+    │   │   ├── http.service.ts
+    │   │   ├── storage.service.ts
+    │   │   ├── auth.service.ts
+    │   │   ├── logger.service.ts
+    │   │   └── theme.service.ts
+    │   ├── state/
+    │   │   ├── user-store.service.ts
+    │   │   ├── app-store.service.ts
+    │   │   └── notification-store.service.ts
+    │   ├── utils/
+    │   │   ├── form.helper.ts
+    │   │   ├── date.helper.ts
+    │   │   ├── validation.helper.ts
+    │   │   └── crypto.helper.ts
+    │   ├── config/
+    │   │   ├── app.config.ts
+    │   │   └── api.config.ts
+    │   └── core.module.ts (if non-standalone)
+    │
+    ├── shared/                  ← REUSABLE FOR WHOLE APP
+    │   ├── components/
+    │   │   ├── button/
+    │   │   │   ├── button.component.ts
+    │   │   │   ├── button.component.html
+    │   │   │   └── button.component.scss
+    │   │   ├── modal/
+    │   │   │   ├── modal.component.ts
+    │   │   │   ├── modal.component.html
+    │   │   │   └── modal.component.scss
+    │   │   ├── card/
+    │   │   ├── table/
+    │   │   ├── pagination/
+    │   │   ├── loader/
+    │   │   └── breadcrumb/
+    │   ├── directives/
+    │   │   ├── click-outside.directive.ts
+    │   │   ├── lazy-load.directive.ts
+    │   │   ├── tooltip.directive.ts
+    │   │   └── auto-focus.directive.ts
+    │   ├── pipes/
+    │   │   ├── date-format.pipe.ts
+    │   │   ├── currency-format.pipe.ts
+    │   │   ├── truncate.pipe.ts
+    │   │   ├── safe-html.pipe.ts
+    │   │   └── filter.pipe.ts
+    │   ├── models/
+    │   │   ├── user.model.ts
+    │   │   ├── base-entity.model.ts
+    │   │   ├── pagination.model.ts
+    │   │   └── api-response.model.ts
+    │   ├── utils/
+    │   │   ├── array.utils.ts
+    │   │   ├── string.utils.ts
+    │   │   └── object.utils.ts
+    │   ├── validators/
+    │   │   ├── custom-validators.ts
+    │   │   └── async-validators.ts
+    │   └── shared.module.ts (if non-standalone)
+    │
+    ├── features/               ← Feature modules or standalone pages
+    │   ├── auth/
+    │   │   ├── login/
+    │   │   │   ├── login.component.ts
+    │   │   │   ├── login.component.html
+    │   │   │   └── login.component.scss
+    │   │   ├── register/
+    │   │   │   └── register.component.ts
+    │   │   ├── forgot-password/
+    │   │   │   └── forgot-password.component.ts
+    │   │   ├── auth.routes.ts
+    │   │   ├── auth.service.ts
+    │   │   └── auth.model.ts
+    │   │
+    │   ├── products/
+    │   │   ├── list/
+    │   │   ├── details/
+    │   │   ├── create/
+    │   │   ├── edit/
+    │   │   ├── products.routes.ts
+    │   │   ├── products.service.ts
+    │   │   └── products.model.ts
+    │   │
+    │   ├── dashboard/
+    │   │   ├── dashboard.component.ts
+    │   │   ├── dashboard.component.html
+    │   │   ├── dashboard.component.scss
+    │   │   ├── dashboard.routes.ts
+    │   │   └── dashboard.service.ts
+    │   │
+    │   └── orders/
+    │       ├── order-list/
+    │       ├── order-details/
+    │       ├── orders.routes.ts
+    │       └── orders.service.ts
+    │
+    ├── layout/
+    │   ├── header/
+    │   │   ├── header.component.ts
+    │   │   ├── header.component.html
+    │   │   └── header.component.scss
+    │   ├── sidebar/
+    │   │   ├── sidebar.component.ts
+    │   │   ├── sidebar.component.html
+    │   │   └── sidebar.component.scss
+    │   └── footer/
+    │       ├── footer.component.ts
+    │       ├── footer.component.html
+    │       └── footer.component.scss
+    │
+    ├── assets/
+    │   ├── images/
+    │   ├── icons/
+    │   ├── fonts/
+    │   └── i18n/
+    │
+    └── environments/
+        ├── environment.ts
+        ├── environment.staging.ts
+        └── environment.prod.ts</code></pre>
+<h2 id="layer-responsibilities">Layer Responsibilities</h2>
+<h3 id="core">🎯 Core</h3>
+<p><strong>What goes in Core?</strong></p>
+<ul>
+<li>Services that should be <strong>singletons</strong> (only one instance)</li>
+<li>Global application state</li>
+<li>HTTP interceptors</li>
+<li>Route guards</li>
+<li>Global error handlers</li>
+<li>Authentication/Authorization services</li>
+<li>Logging services</li>
+<li>Configuration services</li>
+</ul>
+<p><strong>What does NOT go in Core?</strong></p>
+<ul>
+<li>UI components</li>
+<li>Pipes or directives</li>
+<li>Feature-specific services</li>
+<li>Anything that needs multiple instances</li>
+</ul>
+<h3 id="shared">🔧 Shared</h3>
+<p><strong>What goes in Shared?</strong></p>
+<ul>
+<li><strong>Dumb/Presentational components</strong> (button, card, modal, etc.)</li>
+<li>Reusable pipes (date, currency, truncate, etc.)</li>
+<li>Reusable directives (tooltip, lazy-load, etc.)</li>
+<li>Common models/interfaces used across features</li>
+<li>Utility functions used across features</li>
+<li>Validators used by multiple features</li>
+</ul>
+<p><strong>What does NOT go in Shared?</strong></p>
+<ul>
+<li>Services (these go in Core or Features)</li>
+<li>Feature-specific components</li>
+<li>Business logic</li>
+<li>State management</li>
+</ul>
+<h3 id="features">🎨 Features</h3>
+<p><strong>What goes in Features?</strong></p>
+<ul>
+<li>Feature-specific components</li>
+<li>Feature-specific services (API calls for that feature)</li>
+<li>Feature-specific models</li>
+<li>Feature routing</li>
+<li>Feature state (if using state management)</li>
+<li>Business logic specific to the feature</li>
+</ul>
+<p><strong>Characteristics:</strong></p>
+<ul>
+<li>Should be <strong>lazy-loadable</strong></li>
+<li>Should import from Shared (for UI components)</li>
+<li>Should inject from Core (for global services)</li>
+<li>Should be independent of other features</li>
+</ul>
+<h2 id="getting-started">Getting Started</h2>
+<h3 id="prerequisites">Prerequisites</h3>
+<ul>
+<li><strong>Node.js</strong> 16.x or higher</li>
+<li><strong>npm</strong> 8.x or higher</li>
+<li><strong>Angular CLI</strong> 17.x or higher</li>
+<li>Basic understanding of:</li>
+<li>TypeScript</li>
+<li>Angular fundamentals</li>
+<li>Dependency injection</li>
+<li>Angular modules (if using NgModules)</li>
+</ul>
+<h3 id="installation">Installation</h3>
+<pre><code># Navigate to project directory
+cd &quot;d:\Angular Architecture\Core-Shared&quot;
+
+# Install dependencies
+npm install</code></pre>
+<h3 id="running-the-application">Running the Application</h3>
+<pre><code># Development server
+npm start
+# or
+ng serve
+
+# Navigate to http://localhost:4200/
+# The application will automatically reload when you change source files</code></pre>
+<h3 id="running-tests">Running Tests</h3>
+<pre><code># Unit tests
+npm test
+
+# Unit tests with coverage
+npm test -- --code-coverage
+
+# E2E tests
+npm run e2e</code></pre>
+<h3 id="building">Building</h3>
+<pre><code># Production build
+npm run build
+
+# Build with specific environment
+ng build --configuration staging
+ng build --configuration production</code></pre>
+<h2 id="code-examples">Code Examples</h2>
+<h3 id="example-1-core-service-singleton">Example 1: Core Service (Singleton)</h3>
+<pre><code>// core/services/auth.service.ts
+import { Injectable } from '@angular/core';
+import { BehaviorSubject, Observable } from 'rxjs';
+import { User } from '../../shared/models/user.model';
+
+@Injectable({
+  providedIn: 'root'  // Singleton
+})
+export class AuthService {
+  private currentUserSubject = new BehaviorSubject&lt;User | null&gt;(null);
+  public currentUser$ = this.currentUserSubject.asObservable();
+
+  login(username: string, password: string): Observable&lt;User&gt; {
+    // Login logic
+  }
+
+  logout(): void {
+    this.currentUserSubject.next(null);
+  }
+
+  isAuthenticated(): boolean {
+    return this.currentUserSubject.value !== null;
+  }
+}</code></pre>
+<h3 id="example-2-http-interceptor-core">Example 2: HTTP Interceptor (Core)</h3>
+<pre><code>// core/interceptors/auth.interceptor.ts
+import { HttpInterceptorFn } from '@angular/common/http';
+import { inject } from '@angular/core';
+import { AuthService } from '../services/auth.service';
+
+export const authInterceptor: HttpInterceptorFn = (req, next) =&gt; {
+  const authService = inject(AuthService);
+  const token = authService.getToken();
+
+  if (token) {
+    const cloned = req.clone({
+      headers: req.headers.set('Authorization', `Bearer ${token}`)
+    });
+    return next(cloned);
+  }
+
+  return next(req);
+};</code></pre>
+<h3 id="example-3-shared-component-reusable-button">Example 3: Shared Component (Reusable Button)</h3>
+<pre><code>// shared/components/button/button.component.ts
+import { Component, Input, Output, EventEmitter } from '@angular/core';
+
+@Component({
+  selector: 'app-button',
+  standalone: true,
+  template: `
+    &lt;button 
+      [type]=&quot;type&quot;
+      [disabled]=&quot;disabled&quot;
+      [class]=&quot;'btn btn-' + variant&quot;
+      (click)=&quot;handleClick()&quot;&gt;
+      &lt;ng-content&gt;&lt;/ng-content&gt;
+    &lt;/button&gt;
+  `,
+  styleUrls: ['./button.component.scss']
+})
+export class ButtonComponent {
+  @Input() type: 'button' | 'submit' = 'button';
+  @Input() variant: 'primary' | 'secondary' | 'danger' = 'primary';
+  @Input() disabled = false;
+  @Output() clicked = new EventEmitter&lt;void&gt;();
+
+  handleClick(): void {
+    this.clicked.emit();
+  }
+}</code></pre>
+<h3 id="example-4-shared-pipe">Example 4: Shared Pipe</h3>
+<pre><code>// shared/pipes/truncate.pipe.ts
+import { Pipe, PipeTransform } from '@angular/core';
+
+@Pipe({
+  name: 'truncate',
+  standalone: true
+})
+export class TruncatePipe implements PipeTransform {
+  transform(value: string, limit: number = 50, trail: string = '...'): string {
+    if (!value) return '';
+    return value.length &gt; limit 
+      ? value.substring(0, limit) + trail 
+      : value;
+  }
+}</code></pre>
+<h3 id="example-5-feature-component-using-shared-core">Example 5: Feature Component Using Shared &amp; Core</h3>
+<pre><code>// features/products/list/product-list.component.ts
+import { Component, OnInit } from '@angular/core';
+import { ProductsService } from '../products.service'; // Feature service
+import { LoggerService } from '../../../core/services/logger.service'; // Core service
+import { ButtonComponent } from '../../../shared/components/button/button.component'; // Shared component
+import { TruncatePipe } from '../../../shared/pipes/truncate.pipe'; // Shared pipe
+
+@Component({
+  selector: 'app-product-list',
+  standalone: true,
+  imports: [ButtonComponent, TruncatePipe],
+  templateUrl: './product-list.component.html'
+})
+export class ProductListComponent implements OnInit {
+  products$ = this.productsService.getAll();
+
+  constructor(
+    private productsService: ProductsService,
+    private logger: LoggerService
+  ) {}
+
+  ngOnInit(): void {
+    this.logger.info('Product list loaded');
+  }
+
+  onProductClick(id: string): void {
+    this.logger.debug(`Product ${id} clicked`);
+  }
+}</code></pre>
+<h3 id="example-6-app-configuration-standalone">Example 6: App Configuration (Standalone)</h3>
+<pre><code>// app.config.ts
+import { ApplicationConfig } from '@angular/core';
+import { provideRouter } from '@angular/router';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { routes } from './app.routes';
+import { authInterceptor } from './core/interceptors/auth.interceptor';
+import { errorInterceptor } from './core/interceptors/error.interceptor';
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideRouter(routes),
+    provideHttpClient(
+      withInterceptors([authInterceptor, errorInterceptor])
+    ),
+    // Core services are provided in 'root' via @Injectable
+  ]
+};</code></pre>
+<h2 id="best-practices">Best Practices</h2>
+<h3 id="do">✅ DO</h3>
+<ol>
+<li><strong>Keep Core Lean</strong></li>
+</ol>
+<ul>
+<li>Only truly global, singleton services</li>
+<li>Review periodically and move feature-specific code to features</li>
+</ul>
+<ol>
+<li><strong>Make Shared Components Dumb</strong></li>
+</ol>
+<ul>
+<li>No business logic</li>
+<li>Only <code>@Input()</code> and <code>@Output()</code></li>
+<li>No service dependencies (except maybe utility services)</li>
+</ul>
+<ol>
+<li><strong>Use <code>providedIn: 'root'</code> for Core Services</strong></li>
+</ol>
+<p>   ```typescript</p>
+<p>   @Injectable({ providedIn: 'root' })</p>
+<p>   ```</p>
+<p>   This ensures singleton behavior</p>
+<ol>
+<li><strong>Organize Shared by Type</strong></li>
+</ol>
+<ul>
+<li><code>/components</code>, <code>/pipes</code>, <code>/directives</code></li>
+<li>Makes it easy to find things</li>
+</ul>
+<ol>
+<li><strong>Import Shared in Features</strong></li>
+</ol>
+<ul>
+<li>Features should import shared components as needed</li>
+<li>Use standalone or SharedModule</li>
+</ul>
+<ol>
+<li><strong>Lazy Load Features</strong></li>
+</ol>
+<p>   ```typescript</p>
+<p>   {</p>
+<p>     path: 'products',</p>
+<p>     loadChildren: () =&gt; import('./features/products/products.routes')</p>
+<p>   }</p>
+<p>   ```</p>
+<h3 id="don-t">❌ DON'T</h3>
+<ol>
+<li><strong>Don't Import Core Multiple Times</strong></li>
+</ol>
+<ul>
+<li>Core should only be imported/initialized once</li>
+<li>For NgModules, add a guard:</li>
+</ul>
+<p>   ```typescript</p>
+<p>   constructor(@Optional() @SkipSelf() parentModule?: CoreModule) {</p>
+<p>     if (parentModule) {</p>
+<p>       throw new Error('CoreModule is already loaded.');</p>
+<p>     }</p>
+<p>   }</p>
+<p>   ```</p>
+<ol>
+<li><strong>Don't Put Services in Shared</strong></li>
+</ol>
+<ul>
+<li>Services belong in Core (global) or Features (feature-specific)</li>
+<li>Exception: Pure utility services with no state</li>
+</ul>
+<ol>
+<li><strong>Don't Let Shared Depend on Features</strong></li>
+</ol>
+<ul>
+<li>Shared is lower-level than Features</li>
+<li>Dependencies: Features → Shared, never the reverse</li>
+</ul>
+<ol>
+<li><strong>Don't Make Shared Components Smart</strong></li>
+</ol>
+<ul>
+<li>Avoid injecting services</li>
+<li>Avoid complex business logic</li>
+</ul>
+<ol>
+<li><strong>Don't Create Circular Dependencies</strong></li>
+</ol>
+<p>   ```</p>
+<p>   ❌ Core → Shared → Core  (BAD)</p>
+<p>   ✅ Feature → Shared, Feature → Core  (GOOD)</p>
+<p>   ```</p>
+<h2 id="common-pitfalls">Common Pitfalls</h2>
+<h3 id="1-shared-module-bloat">1. <strong>Shared Module Bloat</strong></h3>
+<p><strong>Problem</strong>: Shared becomes a dumping ground for everything.</p>
+<p><strong>Solution</strong>:</p>
+<ul>
+<li>Be strict about what goes in Shared</li>
+<li>Create multiple shared modules if needed (<code>SharedUiModule</code>, <code>SharedUtilsModule</code>)</li>
+<li>Regularly refactor and move feature-specific code out</li>
+</ul>
+<h3 id="2-incorrect-service-placement">2. <strong>Incorrect Service Placement</strong></h3>
+<p><strong>Problem</strong>: Services in the wrong place break singleton pattern or create tight coupling.</p>
+<p><strong>Solution</strong>:</p>
+<ul>
+<li>Global services → Core</li>
+<li>Feature services → Feature folder</li>
+<li>Pure utilities → Shared (rarely)</li>
+</ul>
+<h3 id="3-feature-coupling-via-shared">3. <strong>Feature Coupling via Shared</strong></h3>
+<p><strong>Problem</strong>: Features become coupled because they use the same Shared components with specific assumptions.</p>
+<p><strong>Solution</strong>:</p>
+<ul>
+<li>Keep Shared components generic</li>
+<li>Use <code>@Input()</code> to configure behavior</li>
+<li>Don't hardcode feature-specific logic</li>
+</ul>
+<h3 id="4-import-confusion">4. <strong>Import Confusion</strong></h3>
+<p><strong>Problem</strong>: Developers unsure what to import where.</p>
+<p><strong>Solution</strong>:</p>
+<ul>
+<li>Document your rules clearly</li>
+<li>Code review to enforce patterns</li>
+<li>Use linting rules (e.g., <code>nx</code> enforce module boundaries)</li>
+</ul>
+<h2 id="testing-approach">Testing Approach</h2>
+<h3 id="testing-core-services">Testing Core Services</h3>
+<pre><code>// auth.service.spec.ts
+describe('AuthService', () =&gt; {
+  let service: AuthService;
+
+  beforeEach(() =&gt; {
+    TestBed.configureTestingModule({});
+    service = TestBed.inject(AuthService);
+  });
+
+  it('should be created as singleton', () =&gt; {
+    const service2 = TestBed.inject(AuthService);
+    expect(service).toBe(service2); // Same instance
+  });
+
+  it('should authenticate user', () =&gt; {
+    // Test authentication logic
+  });
+});</code></pre>
+<h3 id="testing-shared-components">Testing Shared Components</h3>
+<pre><code>// button.component.spec.ts
+describe('ButtonComponent', () =&gt; {
+  let component: ButtonComponent;
+  let fixture: ComponentFixture&lt;ButtonComponent&gt;;
+
+  beforeEach(() =&gt; {
+    TestBed.configureTestingModule({
+      imports: [ButtonComponent] // Standalone
+    });
+    fixture = TestBed.createComponent(ButtonComponent);
+    component = fixture.componentInstance;
+  });
+
+  it('should emit clicked event', () =&gt; {
+    spyOn(component.clicked, 'emit');
+    component.handleClick();
+    expect(component.clicked.emit).toHaveBeenCalled();
+  });
+});</code></pre>
+<h3 id="testing-feature-components">Testing Feature Components</h3>
+<pre><code>// product-list.component.spec.ts
+describe('ProductListComponent', () =&gt; {
+  let component: ProductListComponent;
+  let mockProductsService: jasmine.SpyObj&lt;ProductsService&gt;;
+  let mockLogger: jasmine.SpyObj&lt;LoggerService&gt;;
+
+  beforeEach(() =&gt; {
+    mockProductsService = jasmine.createSpyObj('ProductsService', ['getAll']);
+    mockLogger = jasmine.createSpyObj('LoggerService', ['info', 'debug']);
+
+    TestBed.configureTestingModule({
+      imports: [ProductListComponent],
+      providers: [
+        { provide: ProductsService, useValue: mockProductsService },
+        { provide: LoggerService, useValue: mockLogger }
+      ]
+    });
+
+    fixture = TestBed.createComponent(ProductListComponent);
+    component = fixture.componentInstance;
+  });
+
+  it('should load products on init', () =&gt; {
+    mockProductsService.getAll.and.returnValue(of([]));
+    component.ngOnInit();
+    expect(mockLogger.info).toHaveBeenCalledWith('Product list loaded');
+  });
+});</code></pre>
+<h2 id="further-reading">Further Reading</h2>
+<ul>
+<li><a href="https://angular.dev/style-guide#application-structure">Angular Style Guide - Application Structure</a></li>
+<li><a href="https://angular.io/guide/architecture">Angular Architecture Patterns</a></li>
+<li><a href="https://angular.dev/guide/ngmodules">NgModules</a></li>
+<li><a href="https://angular.dev/guide/components">Standalone Components</a></li>
+<li><a href="https://angular.dev/guide/di">Dependency Injection in Angular</a></li>
+</ul>
+<hr />
+<h2 id="license">License</h2>
+<p>MIT</p></article>
+        <div class="pager">
+          <a href="../clean-architecture-readme/index.html">← Clean Architecture in Angular</a>
+          <a href="../facade-readme/index.html">Angular Facade Architecture →</a>
+        </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p>Angular Architecture is a study series. Open a track, read the notes, then practice the questions aloud.</p></div>
+  </footer>
+  <div id="search-modal" class="search-modal-backdrop" aria-hidden="true">
+    <div class="search-modal-panel">
+      <div class="search-input-wrapper">
+        <input id="search-input" class="search-input" type="text" placeholder="Search notes, tracks, questions…" />
+        <kbd class="search-kbd" id="search-close-btn">ESC</kbd>
+      </div>
+      <div id="search-results" class="search-results-list"></div>
+    </div>
+  </div>
+  <script>window.SITE_SEARCH = [{"title":"Clean Architecture in Angular","track":"Clean Architecture","text":"# Clean Architecture in Angular This project demonstrates **Clean Architecture** principles in Angular, organizing code into distinct layers with clear dependencies that flow inwar","url":"../clean-architecture-readme/index.html"},{"title":"Core-Shared Architecture in Angular","track":"Core-Shared","text":"# Core-Shared Architecture in Angular This project demonstrates the **Core-Shared Architecture** pattern in Angular, one of the most widely adopted organizational strategies that c","url":"./index.html"},{"title":"Angular Facade Architecture","track":"Facade","text":"# Angular Facade Architecture This project demonstrates the **Facade Pattern** in Angular, providing a simplified interface to complex state management systems and abstracting impl","url":"../facade-readme/index.html"},{"title":"Angular Feature-Based Architecture","track":"Feature-Based","text":"# Angular Feature-Based Architecture This project follows a **Feature-Based Architecture** pattern, organizing code by business features rather than technical layers. This approach","url":"../feature-based-readme/index.html"},{"title":"Hexagonal Architecture (Ports & Adapters) in Angular","track":"Hexagonal Architecture (Ports & Adapters)","text":"# Hexagonal Architecture (Ports & Adapters) in Angular This project demonstrates **Hexagonal Architecture** (also known as **Ports & Adapters**) in Angular, where the core business","url":"../hexagonal-architecture-ports-adapters-readme/index.html"},{"title":"Angular Architecture Interview Guide 🏗️","track":"Overview","text":"# Angular Architecture Interview Guide 🏗️ This guide covers advanced **Angular Architecture** scenarios, specifically designed for technical interviews. It focuses on structural p","url":"../interview-questions/index.html"},{"title":"Micro-Frontend Architecture with Module Federation","track":"Micro-Frontend","text":"# Micro-Frontend Architecture with Module Federation This project demonstrates a complete **Micro-Frontend (MFE) Architecture** using Angular and Webpack Module Federation, enablin","url":"../micro-frontend-readme/index.html"},{"title":"Angular Module-Based Architecture","track":"Module-Based","text":"# Angular Module-Based Architecture A complete Angular application structure following the **Module-Based Architecture** pattern. This architecture organizes code by feature module","url":"../module-based-readme/index.html"},{"title":"Angular MVVM Architecture","track":"MVVM","text":"# Angular MVVM Architecture This project follows a strict **Model-View-ViewModel (MVVM)** architecture pattern, organized to ensure scalability, maintainability, and clear separati","url":"../mvvm-readme/index.html"},{"title":"Angular Reactive Architecture with NgRx","track":"Reactive Architecture","text":"# Angular Reactive Architecture with NgRx This project demonstrates a **Reactive Architecture** using NgRx for comprehensive state management, following the Redux pattern with Angu","url":"../reactive-architecture-readme/index.html"},{"title":"Angular Architecture Lab","track":"Overview","text":"# Angular Architecture Lab Welcome to the Angular Architecture repository. This guide explains the frontend architecture styles implemented in this lab, from component responsibili","url":"../readme/index.html"},{"title":"Smart-Dumb (Container-Presentational) Architecture","track":"Smart Dumb","text":"# Smart-Dumb (Container-Presentational) Architecture This project demonstrates the **Smart-Dumb** (also known as **Container-Presentational**) architecture pattern in Angular, sepa","url":"../smart-dumb-readme/index.html"}];</script>
+  <script src="../../assets/site.js"></script>
+</body>
+</html>

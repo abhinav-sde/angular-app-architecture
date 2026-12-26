@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#06080e" />
+  <meta name="description" content="Smart-Dumb (Container-Presentational) Architecture" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/site.css" />
+  <title>Smart-Dumb (Container-Presentational) Architecture — Angular Architecture</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="../../index.html">
+        <span class="brand-logo-icon" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-title">Angular Architecture</span>
+          <span class="brand-tagline">Features · State · Micro-frontends</span>
+        </span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="../../tracks/clean-architecture/index.html" title="Clean Architecture">T1</a></li><li><a class="nav-link" href="../../tracks/core-shared/index.html" title="Core-Shared">T2</a></li><li><a class="nav-link" href="../../tracks/facade/index.html" title="Facade">T3</a></li><li><a class="nav-link" href="../../tracks/feature-based/index.html" title="Feature-Based">T4</a></li><li><a class="nav-link" href="../../tracks/hexagonal-architecture-ports-adapters/index.html" title="Hexagonal Architecture (Ports &amp; Adapters)">T5</a></li><li><a class="nav-link" href="../../tracks/overview/index.html" title="Overview">T6</a></li><li><a class="nav-link" href="../../tracks/micro-frontend/index.html" title="Micro-Frontend">T7</a></li><li><a class="nav-link" href="../../tracks/module-based/index.html" title="Module-Based">T8</a></li><li><a class="nav-link" href="../../tracks/mvvm/index.html" title="MVVM">T9</a></li><li><a class="nav-link" href="../../tracks/reactive-architecture/index.html" title="Reactive Architecture">T10</a></li><li><a class="nav-link active" href="../../tracks/smart-dumb/index.html" title="Smart Dumb">T11</a></li>
+          <li><a class="nav-link" href="../../guide.html">Guide</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="search-trigger-btn" type="button" data-open-search aria-label="Search notes">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="search-label">Search</span>
+          <kbd class="search-kbd">Ctrl K</kbd>
+        </button>
+        <button id="mobile-nav-toggle" class="mobile-nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div id="mobile-nav-backdrop" class="mobile-nav-backdrop" hidden></div>
+  <nav id="mobile-nav-panel" class="mobile-nav-panel" hidden>
+    <div class="mobile-nav-header">
+      <span>Navigate</span>
+      <button id="mobile-nav-close" class="mobile-nav-close" type="button" aria-label="Close menu">✕</button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a class="mobile-nav-link" href="../../index.html">Home</a></li>
+      <li><a class="mobile-nav-link" href="../../tracks/clean-architecture/index.html">Clean Architecture</a></li><li><a class="mobile-nav-link" href="../../tracks/core-shared/index.html">Core-Shared</a></li><li><a class="mobile-nav-link" href="../../tracks/facade/index.html">Facade</a></li><li><a class="mobile-nav-link" href="../../tracks/feature-based/index.html">Feature-Based</a></li><li><a class="mobile-nav-link" href="../../tracks/hexagonal-architecture-ports-adapters/index.html">Hexagonal Architecture (Ports &amp; Adapters)</a></li><li><a class="mobile-nav-link" href="../../tracks/overview/index.html">Overview</a></li><li><a class="mobile-nav-link" href="../../tracks/micro-frontend/index.html">Micro-Frontend</a></li><li><a class="mobile-nav-link" href="../../tracks/module-based/index.html">Module-Based</a></li><li><a class="mobile-nav-link" href="../../tracks/mvvm/index.html">MVVM</a></li><li><a class="mobile-nav-link" href="../../tracks/reactive-architecture/index.html">Reactive Architecture</a></li><li><a class="mobile-nav-link active" href="../../tracks/smart-dumb/index.html">Smart Dumb</a></li>
+      <li><a class="mobile-nav-link" href="../../guide.html">Guide</a></li>
+    </ul>
+  </nav>
+  <main class="wrap">
+    <p class="breadcrumb-nav"><a href="../../index.html">Home</a> / <a href="../../tracks/smart-dumb/index.html">Smart Dumb</a> / <span>Smart-Dumb (Container-Presentational) Architecture</span></p>
+        <article class="prose"><h1 id="smart-dumb-container-presentational-architecture">Smart-Dumb (Container-Presentational) Architecture</h1>
+<p>This project demonstrates the <strong>Smart-Dumb</strong> (also known as <strong>Container-Presentational</strong>) architecture pattern in Angular, separating components by responsibility into those that manage logic and state (Smart) and those that handle pure presentation (Dumb).</p>
+<h2 id="table-of-contents">Table of Contents</h2>
+<ul>
+<li><a href="#architecture-overview">Architecture Overview</a></li>
+<li><a href="#key-concepts">Key Concepts</a></li>
+<li><a href="#when-to-use-this-architecture">When to Use This Architecture</a></li>
+<li><a href="#benefits--drawbacks">Benefits &amp; Drawbacks</a></li>
+<li><a href="#project-structure">Project Structure</a></li>
+<li><a href="#component-responsibilities">Component Responsibilities</a></li>
+<li><a href="#getting-started">Getting Started</a></li>
+<li><a href="#code-examples">Code Examples</a></li>
+<li><a href="#best-practices">Best Practices</a></li>
+<li><a href="#common-mistakes">Common Mistakes</a></li>
+<li><a href="#testing-approach">Testing Approach</a></li>
+<li><a href="#further-reading">Further Reading</a></li>
+</ul>
+<h2 id="architecture-overview">Architecture Overview</h2>
+<p>The Smart-Dumb pattern divides components into two distinct categories:</p>
+<ul>
+<li><strong>Smart Components (Containers)</strong> - Handle business logic, state management, and data fetching</li>
+<li><strong>Dumb Components (Presentational)</strong> - Focus purely on displaying UI and emitting user interactions</li>
+</ul>
+<p>This separation of concerns leads to more maintainable, testable, and reusable code.</p>
+<h3 id="visual-representation">Visual Representation</h3>
+<pre><code>┌─────────────────────────────────────────────┐
+│      Smart Component (Container)            │
+│  - Fetches data from services               │
+│  - Manages local state                      │
+│  - Handles business logic                   │
+│  - Subscribes to observables                │
+└───────────────┬─────────────────────────────┘
+                │ Data flows down via @Input
+                │
+                ▼
+┌─────────────────────────────────────────────┐
+│      Dumb Component (Presentational)        │
+│  - Pure presentation logic                  │
+│  - No service dependencies                  │
+│  - Receives data via @Input                 │
+│  - Emits events via @Output                 │
+└───────────────┬─────────────────────────────┘
+                │ Events flow up via @Output
+                │
+                ▼
+┌─────────────────────────────────────────────┐
+│      Smart Component (Container)            │
+│  - Handles emitted events                   │
+│  - Updates state or calls services          │
+└─────────────────────────────────────────────┘</code></pre>
+<h2 id="key-concepts">Key Concepts</h2>
+<h3 id="1-smart-components-containers">1. <strong>Smart Components (Containers)</strong></h3>
+<ul>
+<li>Located in <code>containers/</code> folders</li>
+<li>Manage application state</li>
+<li>Interact with services and APIs</li>
+<li>Handle routing</li>
+<li>Subscribe to observables</li>
+<li>Pass data down to dumb components</li>
+<li>React to events from dumb components</li>
+</ul>
+<h3 id="2-dumb-components-presentational">2. <strong>Dumb Components (Presentational)</strong></h3>
+<ul>
+<li>Located in <code>components/</code> folders</li>
+<li>Pure UI rendering</li>
+<li>No business logic</li>
+<li>No service injection (except utility services)</li>
+<li>Configurable via <code>@Input()</code> properties</li>
+<li>Communicate via <code>@Output()</code> events</li>
+<li>Highly reusable across features</li>
+</ul>
+<h3 id="3-data-flow">3. <strong>Data Flow</strong></h3>
+<ul>
+<li><strong>Downward</strong>: Smart → Dumb via <code>@Input()</code></li>
+<li><strong>Upward</strong>: Dumb → Smart via <code>@Output()</code></li>
+<li>Unidirectional and predictable</li>
+</ul>
+<h3 id="4-reusability">4. <strong>Reusability</strong></h3>
+<p>Dumb components can be reused across different features because they have no dependencies on specific business logic.</p>
+<h2 id="when-to-use-this-architecture">When to Use This Architecture</h2>
+<p>✅ <strong>Best suited for:</strong></p>
+<ul>
+<li><strong>All Angular applications</strong> - This pattern is universally applicable</li>
+<li>Projects of any size (small to large)</li>
+<li>Teams wanting clear component responsibilities</li>
+<li>Applications requiring reusable UI components</li>
+<li>Projects with multiple developers (clear boundaries)</li>
+<li>When testing is a priority (dumb components are easy to test)</li>
+</ul>
+<p>✅ <strong>Ideal scenarios:</strong></p>
+<ul>
+<li>Dashboard applications with reusable widgets</li>
+<li>E-commerce sites with product cards, filters, etc.</li>
+<li>Admin panels with data tables and forms</li>
+<li>Any application with repeated UI patterns</li>
+</ul>
+<p>❌ <strong>Less beneficial when:</strong></p>
+<ul>
+<li>Building entirely unique, one-off components</li>
+<li>Very small apps with minimal component reuse</li>
+<li>Prototyping where speed trumps architecture</li>
+</ul>
+<h2 id="benefits-drawbacks">Benefits &amp; Drawbacks</h2>
+<h3 id="benefits">✅ Benefits</h3>
+<div class="table-wrap"><table><thead><tr><th>Benefit</th><th>Description</th></tr></thead><tbody>
+<tr><td><strong>Reusability</strong></td><td>Dumb components can be used across features</td></tr>
+<tr><td><strong>Testability</strong></td><td>Dumb components are easy to unit test (no dependencies)</td></tr>
+<tr><td><strong>Maintainability</strong></td><td>Clear separation makes code easier to understand</td></tr>
+<tr><td><strong>Predictability</strong></td><td>Data flows in one direction</td></tr>
+<tr><td><strong>Team Collaboration</strong></td><td>Clear boundaries for different developers</td></tr>
+<tr><td><strong>Performance</strong></td><td>Dumb components can use OnPush change detection</td></tr>
+<tr><td><strong>Simple to Learn</strong></td><td>Easy pattern for new Angular developers</td></tr>
+</tbody></table></div>
+<h3 id="drawbacks">❌ Drawbacks</h3>
+<div class="table-wrap"><table><thead><tr><th>Drawback</th><th>Description</th></tr></thead><tbody>
+<tr><td><strong>Boilerplate</strong></td><td>More <code>@Input()</code> and <code>@Output()</code> declarations</td></tr>
+<tr><td><strong>Prop Drilling</strong></td><td>Passing data through multiple levels</td></tr>
+<tr><td><strong>Verbosity</strong></td><td>More files and component communication code</td></tr>
+<tr><td><strong>Over-Engineering</strong></td><td>Can be overkill for very simple UIs</td></tr>
+</tbody></table></div>
+<h2 id="project-structure">Project Structure</h2>
+<pre><code>src/
+└── app/
+    ├── core/
+    │   ├── guards/
+    │   ├── interceptors/
+    │   └── services/
+    │
+    ├── shared/
+    │   ├── components/
+    │   ├── pipes/
+    │   └── directives/
+    │
+    ├── features/
+    │   ├── products/
+    │   │   ├── containers/              ← Smart Components (logic + state)
+    │   │   │   ├── product-page/
+    │   │   │   │   ├── product-page.component.ts
+    │   │   │   │   ├── product-page.component.html
+    │   │   │   │   ├── product-page.component.scss
+    │   │   │   │   ├── product-page.component.spec.ts
+    │   │   │   │   └── product-page.facade.ts   ← Optional (for clean logic)
+    │   │   │   ├── product-edit-page/
+    │   │   │   │   ├── product-edit-page.component.ts
+    │   │   │   │   ├── product-edit-page.component.html
+    │   │   │   │   └── product-edit-page.component.scss
+    │   │   │   └── product-list-page/
+    │   │   │       ├── product-list-page.component.ts
+    │   │   │       ├── product-list-page.component.html
+    │   │   │       └── product-list-page.component.scss
+    │   │   │
+    │   │   ├── components/              ← Dumb Components (UI only)
+    │   │   │   ├── product-card/
+    │   │   │   │   ├── product-card.component.ts
+    │   │   │   │   ├── product-card.component.html
+    │   │   │   │   ├── product-card.component.scss
+    │   │   │   │   └── product-card.component.spec.ts
+    │   │   │   ├── product-list/
+    │   │   │   │   ├── product-list.component.ts
+    │   │   │   │   ├── product-list.component.html
+    │   │   │   │   └── product-list.component.scss
+    │   │   │   ├── product-filter/
+    │   │   │   │   ├── product-filter.component.ts
+    │   │   │   │   ├── product-filter.component.html
+    │   │   │   │   └── product-filter.component.scss
+    │   │   │   ├── product-form/
+    │   │   │   │   ├── product-form.component.ts
+    │   │   │   │   ├── product-form.component.html
+    │   │   │   │   └── product-form.component.scss
+    │   │   │   └── product-details/
+    │   │   │       ├── product-details.component.ts
+    │   │   │       ├── product-details.component.html
+    │   │   │       └── product-details.component.scss
+    │   │   │
+    │   │   ├── services/
+    │   │   │   ├── products.service.ts
+    │   │   │   └── product-validator.service.ts
+    │   │   ├── models/
+    │   │   │   ├── product.model.ts
+    │   │   │   └── product-filter.model.ts
+    │   │   ├── utils/
+    │   │   │   └── product.helpers.ts
+    │   │   └── products.routes.ts
+    │   │
+    │   └── orders/
+    │       ├── containers/
+    │       │   ├── order-list-page/
+    │       │   └── order-details-page/
+    │       ├── components/
+    │       │   ├── order-card/
+    │       │   ├── order-status/
+    │       │   └── order-timeline/
+    │       ├── services/
+    │       │   └── orders.service.ts
+    │       └── models/
+    │           └── order.model.ts
+    │
+    ├── layout/
+    │   ├── header/
+    │   ├── sidebar/
+    │   └── footer/
+    │
+    ├── assets/
+    └── environments/</code></pre>
+<h2 id="component-responsibilities">Component Responsibilities</h2>
+<h3 id="smart-components-containers">💡 Smart Components (Containers)</h3>
+<p><strong>Responsibilities:</strong></p>
+<ul>
+<li>Manage component state</li>
+<li>Fetch data from services or store</li>
+<li>Handle routing and navigation</li>
+<li>React to user events (from dumb components)</li>
+<li>Orchestrate business logic</li>
+<li>Subscribe to observables</li>
+<li>Inject services</li>
+</ul>
+<p><strong>Naming Convention:</strong></p>
+<pre><code>product-page.component.ts
+product-list-page.component.ts
+product-edit-page.component.ts</code></pre>
+<p><strong>Example:</strong></p>
+<pre><code>@Component({
+  selector: 'app-product-list-page',
+  template: `
+    &lt;app-product-filter 
+      [filters]=&quot;filters&quot;
+      (filterChanged)=&quot;onFilterChanged($event)&quot;&gt;
+    &lt;/app-product-filter&gt;
+    
+    &lt;app-product-list
+      [products]=&quot;products$ | async&quot;
+      [loading]=&quot;loading$ | async&quot;
+      (productSelected)=&quot;onProductSelected($event)&quot;&gt;
+    &lt;/app-product-list&gt;
+  `
+})
+export class ProductListPageComponent {
+  products$ = this.productsService.getAll();
+  loading$ = this.productsService.loading$;
+  filters = {};
+
+  constructor(private productsService: ProductsService) {}
+
+  onFilterChanged(filters: any): void {
+    this.products$ = this.productsService.getFiltered(filters);
+  }
+
+  onProductSelected(id: string): void {
+    this.router.navigate(['/products', id]);
+  }
+}</code></pre>
+<h3 id="dumb-components-presentational">🎨 Dumb Components (Presentational)</h3>
+<p><strong>Responsibilities:</strong></p>
+<ul>
+<li>Render UI based on inputs</li>
+<li>Emit events based on user interactions</li>
+<li>No business logic</li>
+<li>No service dependencies (except maybe utility services)</li>
+<li>Use OnPush change detection for performance</li>
+</ul>
+<p><strong>Naming Convention:</strong></p>
+<pre><code>product-card.component.ts
+product-list.component.ts
+product-filter.component.ts</code></pre>
+<p><strong>Example:</strong></p>
+<pre><code>@Component({
+  selector: 'app-product-card',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    &lt;div class=&quot;product-card&quot; (click)=&quot;handleClick()&quot;&gt;
+      &lt;img [src]=&quot;product.image&quot; [alt]=&quot;product.name&quot;&gt;
+      &lt;h3&gt;{{ product.name }}&lt;/h3&gt;
+      &lt;p&gt;{{ product.price | currency }}&lt;/p&gt;
+      &lt;button (click)=&quot;addToCart.emit(); $event.stopPropagation()&quot;&gt;
+        Add to Cart
+      &lt;/button&gt;
+    &lt;/div&gt;
+  `
+})
+export class ProductCardComponent {
+  @Input() product!: Product;
+  @Output() productClicked = new EventEmitter&lt;string&gt;();
+  @Output() addToCart = new EventEmitter&lt;void&gt;();
+
+  handleClick(): void {
+    this.productClicked.emit(this.product.id);
+  }
+}</code></pre>
+<h2 id="getting-started">Getting Started</h2>
+<h3 id="prerequisites">Prerequisites</h3>
+<ul>
+<li>Node.js 16.x or higher</li>
+<li>npm 8.x or higher</li>
+<li>Angular CLI 17.x or higher</li>
+</ul>
+<h3 id="installation">Installation</h3>
+<pre><code>cd &quot;d:\Angular Architecture\Smart Dumb&quot;
+npm install</code></pre>
+<h3 id="running-the-application">Running the Application</h3>
+<pre><code>npm start
+# Navigate to http://localhost:4200/</code></pre>
+<h3 id="running-tests">Running Tests</h3>
+<pre><code>npm test
+npm run test:coverage</code></pre>
+<h3 id="building">Building</h3>
+<pre><code>npm run build</code></pre>
+<h2 id="code-examples">Code Examples</h2>
+<h3 id="example-1-complete-smart-component">Example 1: Complete Smart Component</h3>
+<pre><code>// containers/product-list-page/product-list-page.component.ts
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Router } from '@angular/router';
+import { Subject } from 'rxjs';
+import { takeUntil } from 'rxjs/operators';
+import { ProductsService } from '../../services/products.service';
+import { Product } from '../../models/product.model';
+import { ProductFilter } from '../../models/product-filter.model';
+
+@Component({
+  selector: 'app-product-list-page',
+  templateUrl: './product-list-page.component.html',
+  styleUrls: ['./product-list-page.component.scss']
+})
+export class ProductListPageComponent implements OnInit, OnDestroy {
+  products: Product[] = [];
+  loading = false;
+  filters: ProductFilter = {};
+  private destroy$ = new Subject&lt;void&gt;();
+
+  constructor(
+    private productsService: ProductsService,
+    private router: Router
+  ) {}
+
+  ngOnInit(): void {
+    this.loadProducts();
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+
+  loadProducts(): void {
+    this.loading = true;
+    this.productsService
+      .getAll()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (products) =&gt; {
+          this.products = products;
+          this.loading = false;
+        },
+        error: () =&gt; {
+          this.loading = false;
+        }
+      });
+  }
+
+  onFilterChanged(filters: ProductFilter): void {
+    this.filters = filters;
+    this.loading = true;
+    this.productsService
+      .getFiltered(filters)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (products) =&gt; {
+          this.products = products;
+          this.loading = false;
+        }
+      });
+  }
+
+  onProductSelected(id: string): void {
+    this.router.navigate(['/products', id]);
+  }
+
+  onProductDeleted(id: string): void {
+    if (confirm('Delete this product?')) {
+      this.productsService.delete(id).subscribe(() =&gt; {
+        this.loadProducts();
+      });
+    }
+  }
+}</code></pre>
+<pre><code>&lt;!-- containers/product-list-page/product-list-page.component.html --&gt;
+&lt;div class=&quot;product-list-page&quot;&gt;
+  &lt;h1&gt;Products&lt;/h1&gt;
+  
+  &lt;app-product-filter
+    [filters]=&quot;filters&quot;
+    (filterChanged)=&quot;onFilterChanged($event)&quot;&gt;
+  &lt;/app-product-filter&gt;
+  
+  &lt;app-product-list
+    [products]=&quot;products&quot;
+    [loading]=&quot;loading&quot;
+    (productSelected)=&quot;onProductSelected($event)&quot;
+    (productDeleted)=&quot;onProductDeleted($event)&quot;&gt;
+  &lt;/app-product-list&gt;
+&lt;/div&gt;</code></pre>
+<h3 id="example-2-complete-dumb-component">Example 2: Complete Dumb Component</h3>
+<pre><code>// components/product-list/product-list.component.ts
+import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
+import { Product } from '../../models/product.model';
+
+@Component({
+  selector: 'app-product-list',
+  templateUrl: './product-list.component.html',
+  styleUrls: ['./product-list.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush  // Performance optimization
+})
+export class ProductListComponent {
+  @Input() products: Product[] = [];
+  @Input() loading = false;
+  @Output() productSelected = new EventEmitter&lt;string&gt;();
+  @Output() productDeleted = new EventEmitter&lt;string&gt;();
+
+  onProductClick(id: string): void {
+    this.productSelected.emit(id);
+  }
+
+  onDeleteClick(id: string, event: Event): void {
+    event.stopPropagation();
+    this.productDeleted.emit(id);
+  }
+
+  trackByProductId(index: number, product: Product): string {
+    return product.id;
+  }
+}</code></pre>
+<pre><code>&lt;!-- components/product-list/product-list.component.html --&gt;
+&lt;div class=&quot;product-list&quot;&gt;
+  &lt;div *ngIf=&quot;loading&quot; class=&quot;loading&quot;&gt;Loading products...&lt;/div&gt;
+  
+  &lt;div class=&quot;empty-state&quot; *ngIf=&quot;!loading &amp;&amp; products.length === 0&quot;&gt;
+    No products found
+  &lt;/div&gt;
+  
+  &lt;div class=&quot;product-grid&quot;&gt;
+    &lt;app-product-card
+      *ngFor=&quot;let product of products; trackBy: trackByProductId&quot;
+      [product]=&quot;product&quot;
+      (productClicked)=&quot;onProductClick($event)&quot;
+      (deleteClicked)=&quot;onDeleteClick($event, $event)&quot;&gt;
+    &lt;/app-product-card&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<h3 id="example-3-dumb-component-with-onpush">Example 3: Dumb Component with OnPush</h3>
+<pre><code>// components/product-card/product-card.component.ts
+import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
+import { Product } from '../../models/product.model';
+
+@Component({
+  selector: 'app-product-card',
+  templateUrl: './product-card.component.html',
+  styleUrls: ['./product-card.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush
+})
+export class ProductCardComponent {
+  @Input() product!: Product;
+  @Input() showActions = true;
+  @Output() productClicked = new EventEmitter&lt;string&gt;();
+  @Output() deleteClicked = new EventEmitter&lt;string&gt;();
+
+  onClick(): void {
+    this.productClicked.emit(this.product.id);
+  }
+
+  onDelete(event: Event): void {
+    event.stopPropagation();
+    this.deleteClicked.emit(this.product.id);
+  }
+}</code></pre>
+<h3 id="example-4-form-handling">Example 4: Form Handling</h3>
+<pre><code>// components/product-form/product-form.component.ts
+import { Component, Input, Output, EventEmitter, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Product } from '../../models/product.model';
+
+@Component({
+  selector: 'app-product-form',
+  templateUrl: './product-form.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush
+})
+export class ProductFormComponent implements OnInit {
+  @Input() product?: Product;
+  @Input() loading = false;
+  @Output() formSubmitted = new EventEmitter&lt;Partial&lt;Product&gt;&gt;();
+  @Output() formCancelled = new EventEmitter&lt;void&gt;();
+
+  form!: FormGroup;
+
+  constructor(private fb: FormBuilder) {}
+
+  ngOnInit(): void {
+    this.form = this.fb.group({
+      name: [this.product?.name || '', Validators.required],
+      price: [this.product?.price || 0, [Validators.required, Validators.min(0)]],
+      description: [this.product?.description || '']
+    });
+  }
+
+  onSubmit(): void {
+    if (this.form.valid) {
+      this.formSubmitted.emit(this.form.value);
+    }
+  }
+
+  onCancel(): void {
+    this.formCancelled.emit();
+  }
+}</code></pre>
+<h2 id="best-practices">Best Practices</h2>
+<h3 id="do">✅ DO</h3>
+<ol>
+<li><strong>Use ChangeDetection.OnPush for Dumb Components</strong></li>
+</ol>
+<p>   ```typescript</p>
+<p>   @Component({</p>
+<p>     changeDetection: ChangeDetectionStrategy.OnPush</p>
+<p>   })</p>
+<p>   ```</p>
+<ol>
+<li><strong>Keep Dumb Components Pure</strong></li>
+</ol>
+<p>   ```typescript</p>
+<p>   // ✅ Good - no dependencies</p>
+<p>   @Component({ selector: 'app-product-card' })</p>
+<p>   export class ProductCardComponent {</p>
+<p>     @Input() product!: Product;</p>
+<p>     @Output() clicked = new EventEmitter&lt;string&gt;();</p>
+<p>   }</p>
+<p>   ```</p>
+<ol>
+<li><strong>Name Components Clearly</strong></li>
+</ol>
+<ul>
+<li>Smart: <code>ProductListPageComponent</code>, <code>ProductEditPageComponent</code></li>
+<li>Dumb: <code>ProductCardComponent</code>, <code>ProductFilterComponent</code></li>
+</ul>
+<ol>
+<li><strong>Use TrackBy Functions</strong></li>
+</ol>
+<p>   ```typescript</p>
+<p>   trackByProductId(index: number, product: Product): string {</p>
+<p>     return product.id;</p>
+<p>   }</p>
+<p>   ```</p>
+<ol>
+<li><strong>Emit Primitive Values</strong></li>
+</ol>
+<p>   ```typescript</p>
+<p>   // ✅ Good - emit primitive</p>
+<p>   @Output() productSelected = new EventEmitter&lt;string&gt;();  // ID</p>
+<p>   // ❌ Bad - emit complex object</p>
+<p>   @Output() productSelected = new EventEmitter&lt;Product&gt;();</p>
+<p>   ```</p>
+<ol>
+<li><strong>Test Dumb Components in Isolation</strong></li>
+</ol>
+<p>   ```typescript</p>
+<p>   it('should emit event when clicked', () =&gt; {</p>
+<p>     spyOn(component.productClicked, 'emit');</p>
+<p>     component.onClick();</p>
+<p>     expect(component.productClicked.emit).toHaveBeenCalledWith('product-1');</p>
+<p>   });</p>
+<p>   ```</p>
+<h3 id="don-t">❌ DON'T</h3>
+<ol>
+<li><strong>Don't Inject Services in Dumb Components</strong></li>
+</ol>
+<p>   ```typescript</p>
+<p>   // ❌ Bad - service in dumb component</p>
+<p>   export class ProductCardComponent {</p>
+<p>     constructor(private productsService: ProductsService) {}</p>
+<p>   }</p>
+<p>   ```</p>
+<ol>
+<li><strong>Don't Put Business Logic in Dumb Components</strong></li>
+</ol>
+<p>   ```typescript</p>
+<p>   // ❌ Bad - business logic</p>
+<p>   calculateDiscount(product: Product): number {</p>
+<p>     return product.price * 0.1;</p>
+<p>   }</p>
+<p>   // ✅ Good - pass computed value</p>
+<p>   @Input() discountedPrice!: number;</p>
+<p>   ```</p>
+<ol>
+<li><strong>Don't Subscribe in Dumb Components</strong></li>
+</ol>
+<p>   ```typescript</p>
+<p>   // ❌ Bad - subscription</p>
+<p>   ngOnInit(): void {</p>
+<p>     this.service.getData().subscribe(/<em>...</em>/);</p>
+<p>   }</p>
+<p>   ```</p>
+<ol>
+<li><strong>Don't Use Router in Dumb Components</strong></li>
+</ol>
+<p>   ```typescript</p>
+<p>   // ❌ Bad</p>
+<p>   onClick(): void {</p>
+<p>     this.router.navigate(['/products', this.product.id]);</p>
+<p>   }</p>
+<p>   // ✅ Good</p>
+<p>   onClick(): void {</p>
+<p>     this.productClicked.emit(this.product.id);</p>
+<p>   }</p>
+<p>   ```</p>
+<h2 id="common-mistakes">Common Mistakes</h2>
+<h3 id="1-mixing-concerns">1. <strong>Mixing Concerns</strong></h3>
+<pre><code>// ❌ Bad - smart component doing UI
+@Component({
+  template: `
+    &lt;div class=&quot;product-card&quot;&gt;
+      &lt;h3&gt;{{ product.name }}&lt;/h3&gt;
+      &lt;!-- Lots of HTML --&gt;
+    &lt;/div&gt;
+  `
+})
+export class ProductListPageComponent { }
+
+// ✅ Good - delegate to dumb component
+@Component({
+  template: `&lt;app-product-list [products]=&quot;products$ | async&quot;&gt;&lt;/app-product-list&gt;`
+})
+export class ProductListPageComponent { }</code></pre>
+<h3 id="2-prop-drilling-too-deep">2. <strong>Prop Drilling Too Deep</strong></h3>
+<pre><code>// ❌ Bad - passing through many levels
+Page → List → Item → Button → Icon
+
+// ✅ Better - flatten hierarchy or use services for global state</code></pre>
+<h3 id="3-making-everything-dumb">3. <strong>Making Everything Dumb</strong></h3>
+<pre><code>// ❌ Bad - no smart component to orchestrate
+Every component is dumb, no one manages state
+
+// ✅ Good - have at least one smart component per feature</code></pre>
+<h2 id="testing-approach">Testing Approach</h2>
+<h3 id="testing-dumb-components">Testing Dumb Components</h3>
+<pre><code>describe('ProductCardComponent', () =&gt; {
+  let component: ProductCardComponent;
+  let fixture: ComponentFixture&lt;ProductCardComponent&gt;;
+
+  beforeEach(() =&gt; {
+    TestBed.configureTestingModule({
+      declarations: [ProductCardComponent]
+    });
+    fixture = TestBed.createComponent(ProductCardComponent);
+    component = fixture.componentInstance;
+  });
+
+  it('should display product name', () =&gt; {
+    component.product = { id: '1', name: 'Test Product', price: 100 };
+    fixture.detectChanges();
+    
+    const nameElement = fixture.nativeElement.querySelector('h3');
+    expect(nameElement.textContent).toBe('Test Product');
+  });
+
+  it('should emit productClicked when clicked', () =&gt; {
+    spyOn(component.productClicked, 'emit');
+    component.product = { id: '1', name: 'Test', price: 100 };
+    
+    component.onClick();
+    
+    expect(component.productClicked.emit).toHaveBeenCalledWith('1');
+  });
+});</code></pre>
+<h3 id="testing-smart-components">Testing Smart Components</h3>
+<pre><code>describe('ProductListPageComponent', () =&gt; {
+  let component: ProductListPageComponent;
+  let mockProductsService: jasmine.SpyObj&lt;ProductsService&gt;;
+
+  beforeEach(() =&gt; {
+    mockProductsService = jasmine.createSpyObj('ProductsService', ['getAll', 'delete']);
+    
+    TestBed.configureTestingModule({
+      declarations: [ProductListPageComponent],
+      providers: [
+        { provide: ProductsService, useValue: mockProductsService }
+      ]
+    });
+
+    component = TestBed.createComponent(ProductListPageComponent).componentInstance;
+  });
+
+  it('should load products on init', () =&gt; {
+    const mockProducts = [{ id: '1', name: 'Test' }];
+    mockProductsService.getAll.and.returnValue(of(mockProducts));
+    
+    component.ngOnInit();
+    
+    expect(component.products).toEqual(mockProducts);
+  });
+
+  it('should handle product selection', () =&gt; {
+    spyOn(component['router'], 'navigate');
+    
+    component.onProductSelected('product-1');
+    
+    expect(component['router'].navigate).toHaveBeenCalledWith(['/products', 'product-1']);
+  });
+});</code></pre>
+<h2 id="further-reading">Further Reading</h2>
+<ul>
+<li><a href="https://medium.com/@dan_abramov/smart-and-dumb-components-7ca2f9a7c7d0">Presentational and Container Components by Dan Abramov</a></li>
+<li><a href="https://angular.dev/guide/components">Angular Component Patterns</a></li>
+<li><a href="https://angular.dev/guide/components/advanced">Change Detection OnPush</a></li>
+<li><a href="https://angular.dev/style-guide">Angular Best Practices</a></li>
+</ul>
+<hr />
+<h2 id="license">License</h2>
+<p>MIT</p></article>
+        <div class="pager">
+          <a href="../readme/index.html">← Angular Architecture Lab</a>
+          <span></span>
+        </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p>Angular Architecture is a study series. Open a track, read the notes, then practice the questions aloud.</p></div>
+  </footer>
+  <div id="search-modal" class="search-modal-backdrop" aria-hidden="true">
+    <div class="search-modal-panel">
+      <div class="search-input-wrapper">
+        <input id="search-input" class="search-input" type="text" placeholder="Search notes, tracks, questions…" />
+        <kbd class="search-kbd" id="search-close-btn">ESC</kbd>
+      </div>
+      <div id="search-results" class="search-results-list"></div>
+    </div>
+  </div>
+  <script>window.SITE_SEARCH = [{"title":"Clean Architecture in Angular","track":"Clean Architecture","text":"# Clean Architecture in Angular This project demonstrates **Clean Architecture** principles in Angular, organizing code into distinct layers with clear dependencies that flow inwar","url":"../clean-architecture-readme/index.html"},{"title":"Core-Shared Architecture in Angular","track":"Core-Shared","text":"# Core-Shared Architecture in Angular This project demonstrates the **Core-Shared Architecture** pattern in Angular, one of the most widely adopted organizational strategies that c","url":"../core-shared-readme/index.html"},{"title":"Angular Facade Architecture","track":"Facade","text":"# Angular Facade Architecture This project demonstrates the **Facade Pattern** in Angular, providing a simplified interface to complex state management systems and abstracting impl","url":"../facade-readme/index.html"},{"title":"Angular Feature-Based Architecture","track":"Feature-Based","text":"# Angular Feature-Based Architecture This project follows a **Feature-Based Architecture** pattern, organizing code by business features rather than technical layers. This approach","url":"../feature-based-readme/index.html"},{"title":"Hexagonal Architecture (Ports & Adapters) in Angular","track":"Hexagonal Architecture (Ports & Adapters)","text":"# Hexagonal Architecture (Ports & Adapters) in Angular This project demonstrates **Hexagonal Architecture** (also known as **Ports & Adapters**) in Angular, where the core business","url":"../hexagonal-architecture-ports-adapters-readme/index.html"},{"title":"Angular Architecture Interview Guide 🏗️","track":"Overview","text":"# Angular Architecture Interview Guide 🏗️ This guide covers advanced **Angular Architecture** scenarios, specifically designed for technical interviews. It focuses on structural p","url":"../interview-questions/index.html"},{"title":"Micro-Frontend Architecture with Module Federation","track":"Micro-Frontend","text":"# Micro-Frontend Architecture with Module Federation This project demonstrates a complete **Micro-Frontend (MFE) Architecture** using Angular and Webpack Module Federation, enablin","url":"../micro-frontend-readme/index.html"},{"title":"Angular Module-Based Architecture","track":"Module-Based","text":"# Angular Module-Based Architecture A complete Angular application structure following the **Module-Based Architecture** pattern. This architecture organizes code by feature module","url":"../module-based-readme/index.html"},{"title":"Angular MVVM Architecture","track":"MVVM","text":"# Angular MVVM Architecture This project follows a strict **Model-View-ViewModel (MVVM)** architecture pattern, organized to ensure scalability, maintainability, and clear separati","url":"../mvvm-readme/index.html"},{"title":"Angular Reactive Architecture with NgRx","track":"Reactive Architecture","text":"# Angular Reactive Architecture with NgRx This project demonstrates a **Reactive Architecture** using NgRx for comprehensive state management, following the Redux pattern with Angu","url":"../reactive-architecture-readme/index.html"},{"title":"Angular Architecture Lab","track":"Overview","text":"# Angular Architecture Lab Welcome to the Angular Architecture repository. This guide explains the frontend architecture styles implemented in this lab, from component responsibili","url":"../readme/index.html"},{"title":"Smart-Dumb (Container-Presentational) Architecture","track":"Smart Dumb","text":"# Smart-Dumb (Container-Presentational) Architecture This project demonstrates the **Smart-Dumb** (also known as **Container-Presentational**) architecture pattern in Angular, sepa","url":"./index.html"}];</script>
+  <script src="../../assets/site.js"></script>
+</body>
+</html>

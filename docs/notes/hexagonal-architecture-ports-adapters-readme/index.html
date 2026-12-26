@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#06080e" />
+  <meta name="description" content="Hexagonal Architecture (Ports &amp; Adapters) in Angular" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/site.css" />
+  <title>Hexagonal Architecture (Ports &amp; Adapters) in Angular — Angular Architecture</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="../../index.html">
+        <span class="brand-logo-icon" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-title">Angular Architecture</span>
+          <span class="brand-tagline">Features · State · Micro-frontends</span>
+        </span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="../../tracks/clean-architecture/index.html" title="Clean Architecture">T1</a></li><li><a class="nav-link" href="../../tracks/core-shared/index.html" title="Core-Shared">T2</a></li><li><a class="nav-link" href="../../tracks/facade/index.html" title="Facade">T3</a></li><li><a class="nav-link" href="../../tracks/feature-based/index.html" title="Feature-Based">T4</a></li><li><a class="nav-link active" href="../../tracks/hexagonal-architecture-ports-adapters/index.html" title="Hexagonal Architecture (Ports &amp; Adapters)">T5</a></li><li><a class="nav-link" href="../../tracks/overview/index.html" title="Overview">T6</a></li><li><a class="nav-link" href="../../tracks/micro-frontend/index.html" title="Micro-Frontend">T7</a></li><li><a class="nav-link" href="../../tracks/module-based/index.html" title="Module-Based">T8</a></li><li><a class="nav-link" href="../../tracks/mvvm/index.html" title="MVVM">T9</a></li><li><a class="nav-link" href="../../tracks/reactive-architecture/index.html" title="Reactive Architecture">T10</a></li><li><a class="nav-link" href="../../tracks/smart-dumb/index.html" title="Smart Dumb">T11</a></li>
+          <li><a class="nav-link" href="../../guide.html">Guide</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="search-trigger-btn" type="button" data-open-search aria-label="Search notes">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="search-label">Search</span>
+          <kbd class="search-kbd">Ctrl K</kbd>
+        </button>
+        <button id="mobile-nav-toggle" class="mobile-nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div id="mobile-nav-backdrop" class="mobile-nav-backdrop" hidden></div>
+  <nav id="mobile-nav-panel" class="mobile-nav-panel" hidden>
+    <div class="mobile-nav-header">
+      <span>Navigate</span>
+      <button id="mobile-nav-close" class="mobile-nav-close" type="button" aria-label="Close menu">✕</button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a class="mobile-nav-link" href="../../index.html">Home</a></li>
+      <li><a class="mobile-nav-link" href="../../tracks/clean-architecture/index.html">Clean Architecture</a></li><li><a class="mobile-nav-link" href="../../tracks/core-shared/index.html">Core-Shared</a></li><li><a class="mobile-nav-link" href="../../tracks/facade/index.html">Facade</a></li><li><a class="mobile-nav-link" href="../../tracks/feature-based/index.html">Feature-Based</a></li><li><a class="mobile-nav-link active" href="../../tracks/hexagonal-architecture-ports-adapters/index.html">Hexagonal Architecture (Ports &amp; Adapters)</a></li><li><a class="mobile-nav-link" href="../../tracks/overview/index.html">Overview</a></li><li><a class="mobile-nav-link" href="../../tracks/micro-frontend/index.html">Micro-Frontend</a></li><li><a class="mobile-nav-link" href="../../tracks/module-based/index.html">Module-Based</a></li><li><a class="mobile-nav-link" href="../../tracks/mvvm/index.html">MVVM</a></li><li><a class="mobile-nav-link" href="../../tracks/reactive-architecture/index.html">Reactive Architecture</a></li><li><a class="mobile-nav-link" href="../../tracks/smart-dumb/index.html">Smart Dumb</a></li>
+      <li><a class="mobile-nav-link" href="../../guide.html">Guide</a></li>
+    </ul>
+  </nav>
+  <main class="wrap">
+    <p class="breadcrumb-nav"><a href="../../index.html">Home</a> / <a href="../../tracks/hexagonal-architecture-ports-adapters/index.html">Hexagonal Architecture (Ports &amp; Adapters)</a> / <span>Hexagonal Architecture (Ports &amp; Adapters) in Angular</span></p>
+        <article class="prose"><h1 id="hexagonal-architecture-ports-adapters-in-angular">Hexagonal Architecture (Ports &amp; Adapters) in Angular</h1>
+<p>This project demonstrates <strong>Hexagonal Architecture</strong> (also known as <strong>Ports &amp; Adapters</strong>) in Angular, where the core business logic is completely isolated from external concerns, making it framework-independent, highly test able, and easy to adapt to changing requirements.</p>
+<h2 id="table-of-contents">Table of Contents</h2>
+<ul>
+<li><a href="#architecture-overview">Architecture Overview</a></li>
+<li><a href="#key-concepts">Key Concepts</a></li>
+<li><a href="#when-to-use-this-architecture">When to Use This Architecture</a></li>
+<li><a href="#benefits--drawbacks">Benefits &amp; Drawbacks</a></li>
+<li><a href="#project-structure">Project Structure</a></li>
+<li><a href="#layer-responsibilities">Layer Responsibilities</a></li>
+<li><a href="#getting-started">Getting Started</a></li>
+<li><a href="#code-examples">Code Examples</a></li>
+<li><a href="#best-practices">Best Practices</a></li>
+<li><a href="#testing-approach">Testing Approach</a></li>
+<li><a href="#further-reading">Further Reading</a></li>
+</ul>
+<h2 id="architecture-overview">Architecture Overview</h2>
+<p>Hexagonal Architecture places the <strong>business logic at the center</strong> (the hexagon), surrounded by ports (interfaces) and adapters (implementations). The core business logic has no knowledge of the outside world.</p>
+<h3 id="the-hexagon-principle">The Hexagon Principle</h3>
+<pre><code>External World          Ports           Core (Hexagon)          Ports          External World
+┌──────────────┐    ┌────────────┐    ┌──────────────┐    ┌────────────┐    ┌──────────────┐
+│              │    │            │    │              │    │            │    │              │
+│  Angular UI  │───▶│  UI Port   │───▶│   Domain     │◀───│ Data Port  │◀───│   Database   │
+│  Components  │    │ (Interface)│    │   Models     │    │(Interface) │    │    / API     │
+│              │    │            │    │   Services   │    │            │    │              │
+└──────────────┘    └────────────┘    │              │    └────────────┘    └──────────────┘
+                          ▲            │  Use Cases   │            ▲
+                          │            │              │            │
+                    ┌────────────┐    │  Value       │    ┌────────────┐
+                    │  Adapters  │    │  Objects     │    │  Adapters  │
+                    │(HTTP, Mock)│    │              │    │(HTTP, Mock)│
+                    └────────────┘    └──────────────┘    └────────────┘</code></pre>
+<p><strong>Key Idea</strong>: The core doesn't depend on anything. Everything depends on the core.</p>
+<h2 id="key-concepts">Key Concepts</h2>
+<h3 id="1-the-hexagon-domain">1. <strong>The Hexagon (Domain)</strong></h3>
+<p>The center of the architecture containing pure business logic, completely independent of frameworks, databases, or UI.</p>
+<h3 id="2-ports">2. <strong>Ports</strong></h3>
+<p>Interfaces that define how the outside world can interact with the core.</p>
+<p><strong>Two types:</strong></p>
+<ul>
+<li><strong>Inbound (Driving) Ports</strong> - How the application is used (e.g., <code>ProductUseCases</code> interface)</li>
+<li><strong>Outbound (Driven) Ports</strong> - What the application needs (e.g., <code>ProductRepository</code> interface)</li>
+</ul>
+<h3 id="3-adapters">3. <strong>Adapters</strong></h3>
+<p>Concrete implementations of ports that connect the core to the external world.</p>
+<p><strong>Two types:</strong></p>
+<ul>
+<li><strong>Primary (Driving) Adapters</strong> - Drive the application (e.g., Angular components, REST controllers)</li>
+<li><strong>Secondary (Driven) Adapters</strong> - Provide functionality (e.g., HTTP repositories, database adapters)</li>
+</ul>
+<h3 id="4-dependency-rule">4. <strong>Dependency Rule</strong></h3>
+<p>Dependencies point <strong>inward</strong>. The core knows nothing about the outer layers.</p>
+<h3 id="5-use-cases">5. <strong>Use Cases</strong></h3>
+<p>Application-specific business rules that orchestrate the flow between domain models and repositories.</p>
+<h2 id="when-to-use-this-architecture">When to Use This Architecture</h2>
+<p>✅ <strong>Best suited for:</strong></p>
+<ul>
+<li>Complex business domains requiring framework independence</li>
+<li>Applications that may need to support multiple interfaces (web, mobile, CLI)</li>
+<li>Projects with strict testing requirements</li>
+<li>Long-term applications where technology may change</li>
+<li>Systems integrating with multiple external services</li>
+<li>When business logic must be portable across platforms</li>
+<li>Microservices where core logic is shared</li>
+</ul>
+<p>✅ <strong>Ideal scenarios:</strong></p>
+<ul>
+<li>Financial applications with complex business rules</li>
+<li>Healthcare systems with regulatory requirements</li>
+<li>E-commerce platforms with multiple payment providers</li>
+<li>Applications with both web and mobile interfaces</li>
+<li>Systems requiring extensive integration testing</li>
+</ul>
+<p>❌ <strong>Avoid when:</strong></p>
+<ul>
+<li>Simple CRUD applications</li>
+<li>Rapid prototyping or MVPs</li>
+<li>Small projects with limited lifespan</li>
+<li>Teams unfamiliar with hexagonal concepts</li>
+<li>Very tight deadlines</li>
+</ul>
+<h2 id="benefits-drawbacks">Benefits &amp; Drawbacks</h2>
+<h3 id="benefits">✅ Benefits</h3>
+<div class="table-wrap"><table><thead><tr><th>Benefit</th><th>Description</th></tr></thead><tbody>
+<tr><td><strong>Framework Independence</strong></td><td>Core logic works with any framework (Angular, React, Vue, etc.)</td></tr>
+<tr><td><strong>Testability</strong></td><td>Business logic tested without UI, database, or external dependencies</td></tr>
+<tr><td><strong>Flexibility</strong></td><td>Easy to swap out adapters (e.g., from REST API to GraphQL)</td></tr>
+<tr><td><strong>Maintainability</strong></td><td>Clear boundaries make code easier to understand</td></tr>
+<tr><td><strong>Portability</strong></td><td>Core logic can be reused across platforms</td></tr>
+<tr><td><strong>Technology Agnostic</strong></td><td>Change databases, APIs, or UI without affecting core</td></tr>
+</tbody></table></div>
+<h3 id="drawbacks">❌ Drawbacks</h3>
+<div class="table-wrap"><table><thead><tr><th>Drawback</th><th>Description</th></tr></thead><tbody>
+<tr><td><strong>Complexity</strong></td><td>Many layers and interfaces</td></tr>
+<tr><td><strong>Boilerplate</strong></td><td>Lots of interface definitions and mappings</td></tr>
+<tr><td><strong>Learning Curve</strong></td><td>Team must understand ports and adapters concept</td></tr>
+<tr><td><strong>Over-Engineering</strong></td><td>Can be overkill for simple applications</td></tr>
+<tr><td><strong>Initial Setup</strong></td><td>Takes longer to set up than simpler architectures</td></tr>
+</tbody></table></div>
+<h2 id="project-structure">Project Structure</h2>
+<pre><code>src/
+└── app/
+    ├── domain/                          ← The core of the hexagon (business logic)
+    │   ├── models/
+    │   │   ├── product.ts
+    │   │   ├── order.ts
+    │   │   ├── user.ts
+    │   │   └── payment.ts
+    │   │
+    │   ├── services/
+    │   │   ├── price-calculator.service.ts
+    │   │   ├── stock-validation.service.ts
+    │   │   ├── order-processor.service.ts
+    │   │   └── payment-validator.service.ts
+    │   │
+    │   ├── ports/                       ← Interfaces (contracts)
+    │   │   ├── inbound/                 ← Driving ports
+    │   │   │   ├── product-use-cases.port.ts
+    │   │   │   ├── order-use-cases.port.ts
+    │   │   │   └── user-use-cases.port.ts
+    │   │   └── outbound/                ← Driven ports
+    │   │       ├── product-repository.port.ts
+    │   │       ├── order-repository.port.ts
+    │   │       ├── user-repository.port.ts
+    │   │       ├── notification.port.ts
+    │   │       └── payment-gateway.port.ts
+    │   │
+    │   └── value-objects/
+    │       ├── money.ts
+    │       ├── email.ts
+    │       └── address.ts
+    │
+    ├── application/                     ← Use Cases (orchestration)
+    │   ├── use-cases/
+    │   │   ├── products/
+    │   │   │   ├── get-products.usecase.ts
+    │   │   │   ├── create-product.usecase.ts
+    │   │   │   ├── update-product.usecase.ts
+    │   │   │   └── delete-product.usecase.ts
+    │   │   ├── orders/
+    │   │   │   ├── create-order.usecase.ts
+    │   │   │   ├── process-payment.usecase.ts
+    │   │   │   └── update-stock.usecase.ts
+    │   │   └── users/
+    │   │       ├── register-user.usecase.ts
+    │   │       └── authenticate-user.usecase.ts
+    │   │
+    │   └── dto/
+    │       ├── product.dto.ts
+    │       ├── order.dto.ts
+    │       └── user.dto.ts
+    │
+    ├── infrastructure/                  ← Adapters (implementations)
+    │   ├── http/                        ← Primary adapters (inbound)
+    │   │   ├── product-http.adapter.ts   ← implements product-repository.port.ts
+    │   │   ├── product-api.mapper.ts
+    │   │   ├── order-http.adapter.ts
+    │   │   ├── user-http.adapter.ts
+    │   │   └── interceptors/
+    │   │       ├── auth.interceptor.ts
+    │   │       └── error.interceptor.ts
+    │   │
+    │   ├── local-storage/               ← Secondary adapters (outbound)
+    │   │   ├── product-local.adapter.ts
+    │   │   └── user-local.adapter.ts
+    │   │
+    │   ├── mocks/                       ← Mock adapters for testing
+    │   │   ├── product.mock.adapter.ts
+    │   │   └── order.mock.adapter.ts
+    │   │
+    │   ├── notification/
+    │   │   ├── email-notification.adapter.ts
+    │   │   └── push-notification.adapter.ts
+    │   │
+    │   ├── payment/
+    │   │   ├── stripe-payment.adapter.ts
+    │   │   └── paypal-payment.adapter.ts
+    │   │
+    │   └── adapters.config.ts           ← Injection token mapping port → adapter
+    │
+    ├── ui/                              ← Angular Presentation Layer
+    │   ├── pages/
+    │   │   ├── product-page/
+    │   │   │   ├── product-page.component.ts
+    │   │   │   ├── product-page.component.html
+    │   │   │   └── product-page.component.scss
+    │   │   ├── product-edit-page/
+    │   │   ├── product-list-page/
+    │   │   ├── order-page/
+    │   │   └── checkout-page/
+    │   │
+    │   ├── components/
+    │   │   ├── product-card/
+    │   │   │   ├── product-card.component.ts
+    │   │   │   ├── product-card.component.html
+    │   │   │   └── product-card.component.scss
+    │   │   ├── order-summary/
+    │   │   ├── payment-form/
+    │   │   └── user-profile/
+    │   │
+    │   ├── state/                       ← Optional (NgRx/Signals)
+    │   │   ├── products.state.ts
+    │   │   └── orders.state.ts
+    │   │
+    │   └── ui.routes.ts
+    │
+    ├── core/                            ← Singleton technical stuff
+    │   ├── auth/
+    │   │   ├── auth.service.ts
+    │   │   └── token.service.ts
+    │   ├── guards/
+    │   │   ├── auth.guard.ts
+    │   │   └── role.guard.ts
+    │   └── shared-services/
+    │       ├── logger.service.ts
+    │       └── config.service.ts
+    │
+    └── environments/
+        ├── environment.ts
+        └── environment.prod.ts</code></pre>
+<h2 id="layer-responsibilities">Layer Responsibilities</h2>
+<h3 id="domain-layer-the-hexagon">🎯 Domain Layer (The Hexagon)</h3>
+<p><strong>What goes here:</strong></p>
+<ul>
+<li><strong>Models</strong>: Pure TypeScript classes/interfaces</li>
+<li><strong>Value Objects</strong>: Immutable domain concepts (Money, Email, Address)</li>
+<li><strong>Domain Services</strong>: Pure business logic</li>
+<li><strong>Ports (Interfaces)</strong>: Contracts for external interactions</li>
+</ul>
+<p><strong>Rules:</strong></p>
+<ul>
+<li>NO imports from outer layers</li>
+<li>NO Angular dependencies</li>
+<li>NO HTTP, database, or framework code</li>
+<li>Pure TypeScript/JavaScript only</li>
+</ul>
+<p><strong>Example:</strong></p>
+<pre><code>// domain/models/product.ts
+export interface Product {
+  id: string;
+  name: string;
+  price: Money;
+  stock: number;
+}
+
+// domain/ports/outbound/product-repository.port.ts
+export interface ProductRepository {
+  findAll(): Promise&lt;Product[]&gt;;
+  findById(id: string): Promise&lt;Product | null&gt;;
+  save(product: Product): Promise&lt;Product&gt;;
+  delete(id: string): Promise&lt;void&gt;;
+}</code></pre>
+<h3 id="application-layer-use-cases">🔧 Application Layer (Use Cases)</h3>
+<p><strong>What goes here:</strong></p>
+<ul>
+<li>Use case implementations</li>
+<li>Application-specific business rules</li>
+<li>DTOs for data transfer</li>
+<li>Mappers between domain and DTOs</li>
+</ul>
+<p><strong>Rules:</strong></p>
+<ul>
+<li>Can depend on Domain layer</li>
+<li>NO UI dependencies</li>
+<li>NO framework-specific code (except DI)</li>
+</ul>
+<h3 id="infrastructure-layer-adapters">🔌 Infrastructure Layer (Adapters)</h3>
+<p><strong>What goes here:</strong></p>
+<ul>
+<li>HTTP adapters implementing repository ports</li>
+<li>Database adapters</li>
+<li>External API integrations</li>
+<li>File system access</li>
+<li>Mock implementations for testing</li>
+</ul>
+<p><strong>Rules:</strong></p>
+<ul>
+<li>Implements port interfaces from Domain</li>
+<li>Contains all framework-specific code</li>
+<li>Can use Angular, HTTP, etc.</li>
+</ul>
+<h3 id="ui-layer-presentation">🎨 UI Layer (Presentation)</h3>
+<p><strong>What goes here:</strong></p>
+<ul>
+<li>Angular components</li>
+<li>Pages and routing</li>
+<li>UI state management</li>
+<li>Presentation logic</li>
+</ul>
+<p><strong>Rules:</strong></p>
+<ul>
+<li>Can call use cases from Application layer</li>
+<li>Should not call infrastructure directly</li>
+<li>UI-specific concerns only</li>
+</ul>
+<h2 id="getting-started">Getting Started</h2>
+<h3 id="prerequisites">Prerequisites</h3>
+<ul>
+<li>Node.js 16.x or higher</li>
+<li>npm 8.x or higher</li>
+<li>Angular CLI 17.x or higher</li>
+</ul>
+<h3 id="installation">Installation</h3>
+<pre><code>cd &quot;d:\Angular Architecture\Hexagonal Architecture (Ports &amp; Adapters)&quot;
+npm install</code></pre>
+<h3 id="running-the-application">Running the Application</h3>
+<pre><code>npm start
+# Navigate to http://localhost:4200/</code></pre>
+<h3 id="running-tests">Running Tests</h3>
+<pre><code>npm test
+npm run test:coverage</code></pre>
+<h3 id="building">Building</h3>
+<pre><code>npm run build</code></pre>
+<h2 id="code-examples">Code Examples</h2>
+<h3 id="example-1-port-definition-domain">Example 1: Port Definition (Domain)</h3>
+<pre><code>// domain/ports/outbound/product-repository.port.ts
+import { Product } from '../../models/product';
+
+export abstract class ProductRepository {
+  abstract findAll(): Promise&lt;Product[]&gt;;
+  abstract findById(id: string): Promise&lt;Product | null&gt;;
+  abstract save(product: Product): Promise&lt;Product&gt;;
+  abstract delete(id: string): Promise&lt;void&gt;;
+}</code></pre>
+<h3 id="example-2-use-case-application">Example 2: Use Case (Application)</h3>
+<pre><code>// application/use-cases/products/get-products.usecase.ts
+import { Injectable } from '@angular/core';
+import { ProductRepository } from '../../../domain/ports/outbound/product-repository.port';
+import { Product } from '../../../domain/models/product';
+
+@Injectable({ providedIn: 'root' })
+export class GetProductsUseCase {
+  constructor(private productRepository: ProductRepository) {}
+
+  async execute(): Promise&lt;Product[]&gt; {
+    return await this.productRepository.findAll();
+  }
+}</code></pre>
+<h3 id="example-3-http-adapter-infrastructure">Example 3: HTTP Adapter (Infrastructure)</h3>
+<pre><code>// infrastructure/http/product-http.adapter.ts
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { firstValueFrom } from 'rxjs';
+import { ProductRepository } from '../../domain/ports/outbound/product-repository.port';
+import { Product } from '../../domain/models/product';
+import { ProductApiMapper } from './product-api.mapper';
+
+@Injectable({ providedIn: 'root' })
+export class ProductHttpAdapter implements ProductRepository {
+  private readonly baseUrl = '/api/products';
+
+  constructor(
+    private http: HttpClient,
+    private mapper: ProductApiMapper
+  ) {}
+
+  async findAll(): Promise&lt;Product[]&gt; {
+    const response = await firstValueFrom(
+      this.http.get&lt;any[]&gt;(this.baseUrl)
+    );
+    return response.map(dto =&gt; this.mapper.toDomain(dto));
+  }
+
+  async findById(id: string): Promise&lt;Product | null&gt; {
+    try {
+      const response = await firstValueFrom(
+        this.http.get&lt;any&gt;(`${this.baseUrl}/${id}`)
+      );
+      return this.mapper.toDomain(response);
+    } catch {
+      return null;
+    }
+  }
+
+  async save(product: Product): Promise&lt;Product&gt; {
+    const dto = this.mapper.toDto(product);
+    const response = product.id
+      ? await firstValueFrom(this.http.put&lt;any&gt;(`${this.baseUrl}/${product.id}`, dto))
+      : await firstValueFrom(this.http.post&lt;any&gt;(this.baseUrl, dto));
+    return this.mapper.toDomain(response);
+  }
+
+  async delete(id: string): Promise&lt;void&gt; {
+    await firstValueFrom(this.http.delete&lt;void&gt;(`${this.baseUrl}/${id}`));
+  }
+}</code></pre>
+<h3 id="example-4-mock-adapter-infrastructure-testing">Example 4: Mock Adapter (Infrastructure - Testing)</h3>
+<pre><code>// infrastructure/mocks/product.mock.adapter.ts
+import { Injectable } from '@angular/core';
+import { ProductRepository } from '../../domain/ports/outbound/product-repository.port';
+import { Product } from '../../domain/models/product';
+
+@Injectable()
+export class ProductMockAdapter implements ProductRepository {
+  private products: Product[] = [
+    { id: '1', name: 'Product 1', price: { amount: 100, currency: 'USD' }, stock: 10 },
+    { id: '2', name: 'Product 2', price: { amount: 200, currency: 'USD' }, stock: 5 }
+  ];
+
+  async findAll(): Promise&lt;Product[]&gt; {
+    return Promise.resolve([...this.products]);
+  }
+
+  async findById(id: string): Promise&lt;Product | null&gt; {
+    return Promise.resolve(this.products.find(p =&gt; p.id === id) || null);
+  }
+
+  async save(product: Product): Promise&lt;Product&gt; {
+    if (product.id) {
+      const index = this.products.findIndex(p =&gt; p.id === product.id);
+      if (index &gt;= 0) {
+        this.products[index] = product;
+      }
+    } else {
+      product.id = String(this.products.length + 1);
+      this.products.push(product);
+    }
+    return Promise.resolve(product);
+  }
+
+  async delete(id: string): Promise&lt;void&gt; {
+    this.products = this.products.filter(p =&gt; p.id !== id);
+    return Promise.resolve();
+  }
+}</code></pre>
+<h3 id="example-5-dependency-injection-configuration">Example 5: Dependency Injection Configuration</h3>
+<pre><code>// infrastructure/adapters.config.ts
+import { Provider} from '@angular/core';
+import { ProductRepository } from '../domain/ports/outbound/product-repository.port';
+import { ProductHttpAdapter } from './http/product-http.adapter';
+import { ProductMockAdapter } from './mocks/product.mock.adapter';
+import { environment } from '../environments/environment';
+
+export const INFRASTRUCTURE_PROVIDERS: Provider[] = [
+  {
+    provide: ProductRepository,
+    useClass: environment.production 
+      ? ProductHttpAdapter 
+      : ProductMockAdapter
+  }
+  // Add other repository mappings here
+];</code></pre>
+<pre><code>// app.config.ts
+import { ApplicationConfig } from '@angular/core';
+import { INFRASTRUCTURE_PROVIDERS } from './infrastructure/adapters.config';
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    ...INFRASTRUCTURE_PROVIDERS,
+    // Other providers
+  ]
+};</code></pre>
+<h3 id="example-6-component-using-use-case">Example 6: Component Using Use Case</h3>
+<pre><code>// ui/pages/product-list-page/product-list-page.component.ts
+import { Component, OnInit } from '@angular/core';
+import { GetProductsUseCase } from '../../../application/use-cases/products/get-products.usecase';
+import { DeleteProductUseCase } from '../../../application/use-cases/products/delete-product.usecase';
+import { Product } from '../../../domain/models/product';
+
+@Component({
+  selector: 'app-product-list-page',
+  templateUrl: './product-list-page.component.html'
+})
+export class ProductListPageComponent implements OnInit {
+  products: Product[] = [];
+  loading = false;
+
+  constructor(
+    private getProductsUseCase: GetProductsUseCase,
+    private deleteProductUseCase: DeleteProductUseCase
+  ) {}
+
+  async ngOnInit(): Promise&lt;void&gt; {
+    await this.loadProducts();
+  }
+
+  async loadProducts(): Promise&lt;void&gt; {
+    this.loading = true;
+    try {
+      this.products = await this.getProductsUseCase.execute();
+    } finally {
+      this.loading = false;
+    }
+  }
+
+  async onDelete(id: string): Promise&lt;void&gt; {
+    if (confirm('Delete this product?')) {
+      await this.deleteProductUseCase.execute(id);
+      await this.loadProducts();
+    }
+  }
+}</code></pre>
+<h2 id="best-practices">Best Practices</h2>
+<h3 id="do">✅ DO</h3>
+<ol>
+<li><strong>Keep Domain Pure</strong></li>
+</ol>
+<ul>
+<li>No framework dependencies</li>
+<li>Pure TypeScript/JavaScript only</li>
+</ul>
+<ol>
+<li><strong>Define Clear Port Interfaces</strong></li>
+</ol>
+<p>   ```typescript</p>
+<p>   export abstract class ProductRepository {</p>
+<p>     abstract findAll(): Promise&lt;Product[]&gt;;</p>
+<p>   }</p>
+<p>   ```</p>
+<ol>
+<li><strong>Use Dependency Injection for Adapters</strong></li>
+</ol>
+<p>   ```typescript</p>
+<p>   {</p>
+<p>     provide: ProductRepository,</p>
+<p>     useClass: ProductHttpAdapter</p>
+<p>   }</p>
+<p>   ```</p>
+<ol>
+<li><strong>Test Domain in Isolation</strong></li>
+</ol>
+<p>   ```typescript</p>
+<p>   // No Angular TestBed needed</p>
+<p>   const service = new PriceCalculator();</p>
+<p>   expect(service.calculate(100, 0.2)).toBe(120);</p>
+<p>   ```</p>
+<ol>
+<li><strong>Create Multiple Adapters</strong></li>
+</ol>
+<ul>
+<li>HTTP adapter for production</li>
+<li>Mock adapter for testing</li>
+<li>LocalStorage adapter for offline</li>
+</ul>
+<ol>
+<li><strong>Map Between Layers</strong></li>
+</ol>
+<ul>
+<li>API DTOs → Domain Models</li>
+<li>Domain Models → API DTOs</li>
+</ul>
+<h3 id="don-t">❌ DON'T</h3>
+<ol>
+<li><strong>Don't Import from Outer Layers in Domain</strong></li>
+</ol>
+<p>   ```typescript</p>
+<p>   // ❌ Bad - Angular in domain</p>
+<p>   import { Injectable } from '@angular/core';</p>
+<p>   // ✅ Good - pure TypeScript</p>
+<p>   export class PriceCalculator { }</p>
+<p>   ```</p>
+<ol>
+<li><strong>Don't Bypass Ports</strong></li>
+</ol>
+<p>   ```typescript</p>
+<p>   // ❌ Bad - component calling adapter directly</p>
+<p>   constructor(private adapter: ProductHttpAdapter) {}</p>
+<p>   // ✅ Good - component calling use case/port</p>
+<p>   constructor(private useCase: GetProductsUseCase) {}</p>
+<p>   ```</p>
+<ol>
+<li><strong>Don't Put Business Logic in Adapters</strong></li>
+</ol>
+<p>   ```typescript</p>
+<p>   // ❌ Bad - business logic in adapter</p>
+<p>   async save(product: Product): Promise&lt;Product&gt; {</p>
+<p>     product.discount = product.price * 0.1; // Business logic!</p>
+<p>     return this.http.post(...);</p>
+<p>   }</p>
+<p>   // ✅ Good - adapter only handles I/O</p>
+<p>   async save(product: Product): Promise&lt;Product&gt; {</p>
+<p>     const dto = this.mapper.toDto(product);</p>
+<p>     return this.http.post(...);</p>
+<p>   }</p>
+<p>   ```</p>
+<ol>
+<li><strong>Don't Create God Ports</strong></li>
+</ol>
+<ul>
+<li>Keep ports focused and cohesive</li>
+<li>Split large interfaces</li>
+</ul>
+<h2 id="testing-approach">Testing Approach</h2>
+<h3 id="testing-domain-logic">Testing Domain Logic</h3>
+<pre><code>describe('PriceCalculator', () =&gt; {
+  let calculator: PriceCalculator;
+
+  beforeEach(() =&gt; {
+    calculator = new PriceCalculator(); // No Angular dependencies!
+  });
+
+  it('should calculate price with tax', () =&gt; {
+    const result = calculator.calculateWithTax(100, 0.2);
+    expect(result).toBe(120);
+  });
+});</code></pre>
+<h3 id="testing-use-cases">Testing Use Cases</h3>
+<pre><code>describe('GetProductsUseCase', () =&gt; {
+  let useCase: GetProductsUseCase;
+  let mockRepository: ProductRepository;
+
+  beforeEach(() =&gt; {
+    mockRepository = new ProductMockAdapter();
+    useCase = new GetProductsUseCase(mockRepository);
+  });
+
+  it('should get all products', async () =&gt; {
+    const products = await useCase.execute();
+    expect(products.length).toBeGreaterThan(0);
+  });
+});</code></pre>
+<h3 id="testing-adapters">Testing Adapters</h3>
+<pre><code>describe('ProductHttpAdapter', () =&gt; {
+  let adapter: ProductHttpAdapter;
+  let httpMock: HttpTestingController;
+
+  beforeEach(() =&gt; {
+    TestBed.configureTestingModule({
+      imports: [HttpClientTestingModule],
+      providers: [ProductHttpAdapter, ProductApiMapper]
+    });
+    adapter = TestBed.inject(ProductHttpAdapter);
+    httpMock = TestBed.inject(HttpTestingController);
+  });
+
+  it('should fetch products from API', async () =&gt; {
+    const mockResponse = [{ id: '1', name: 'Test' }];
+    
+    const promise = adapter.findAll();
+    
+    const req = httpMock.expectOne('/api/products');
+    req.flush(mockResponse);
+    
+    const result = await promise;
+    expect(result.length).toBe(1);
+  });
+});</code></pre>
+<h2 id="further-reading">Further Reading</h2>
+<ul>
+<li><a href="https://alistair.cockburn.us/hexagonal-architecture/">Hexagonal Architecture by Alistair Cockburn</a></li>
+<li><a href="https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html">Clean Architecture by Robert C. Martin</a></li>
+<li><a href="https://herbertograca.com/2017/11/16/explicit-architecture-01-ddd-hexagonal-onion-clean-cqrs/">Ports and Adapters Pattern</a></li>
+<li><a href="https://www.domainlanguage.com/ddd/">Domain-Driven Design</a></li>
+</ul>
+<hr />
+<h2 id="license">License</h2>
+<p>MIT</p></article>
+        <div class="pager">
+          <a href="../feature-based-readme/index.html">← Angular Feature-Based Architecture</a>
+          <a href="../interview-questions/index.html">Angular Architecture Interview Guide 🏗️ →</a>
+        </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p>Angular Architecture is a study series. Open a track, read the notes, then practice the questions aloud.</p></div>
+  </footer>
+  <div id="search-modal" class="search-modal-backdrop" aria-hidden="true">
+    <div class="search-modal-panel">
+      <div class="search-input-wrapper">
+        <input id="search-input" class="search-input" type="text" placeholder="Search notes, tracks, questions…" />
+        <kbd class="search-kbd" id="search-close-btn">ESC</kbd>
+      </div>
+      <div id="search-results" class="search-results-list"></div>
+    </div>
+  </div>
+  <script>window.SITE_SEARCH = [{"title":"Clean Architecture in Angular","track":"Clean Architecture","text":"# Clean Architecture in Angular This project demonstrates **Clean Architecture** principles in Angular, organizing code into distinct layers with clear dependencies that flow inwar","url":"../clean-architecture-readme/index.html"},{"title":"Core-Shared Architecture in Angular","track":"Core-Shared","text":"# Core-Shared Architecture in Angular This project demonstrates the **Core-Shared Architecture** pattern in Angular, one of the most widely adopted organizational strategies that c","url":"../core-shared-readme/index.html"},{"title":"Angular Facade Architecture","track":"Facade","text":"# Angular Facade Architecture This project demonstrates the **Facade Pattern** in Angular, providing a simplified interface to complex state management systems and abstracting impl","url":"../facade-readme/index.html"},{"title":"Angular Feature-Based Architecture","track":"Feature-Based","text":"# Angular Feature-Based Architecture This project follows a **Feature-Based Architecture** pattern, organizing code by business features rather than technical layers. This approach","url":"../feature-based-readme/index.html"},{"title":"Hexagonal Architecture (Ports & Adapters) in Angular","track":"Hexagonal Architecture (Ports & Adapters)","text":"# Hexagonal Architecture (Ports & Adapters) in Angular This project demonstrates **Hexagonal Architecture** (also known as **Ports & Adapters**) in Angular, where the core business","url":"./index.html"},{"title":"Angular Architecture Interview Guide 🏗️","track":"Overview","text":"# Angular Architecture Interview Guide 🏗️ This guide covers advanced **Angular Architecture** scenarios, specifically designed for technical interviews. It focuses on structural p","url":"../interview-questions/index.html"},{"title":"Micro-Frontend Architecture with Module Federation","track":"Micro-Frontend","text":"# Micro-Frontend Architecture with Module Federation This project demonstrates a complete **Micro-Frontend (MFE) Architecture** using Angular and Webpack Module Federation, enablin","url":"../micro-frontend-readme/index.html"},{"title":"Angular Module-Based Architecture","track":"Module-Based","text":"# Angular Module-Based Architecture A complete Angular application structure following the **Module-Based Architecture** pattern. This architecture organizes code by feature module","url":"../module-based-readme/index.html"},{"title":"Angular MVVM Architecture","track":"MVVM","text":"# Angular MVVM Architecture This project follows a strict **Model-View-ViewModel (MVVM)** architecture pattern, organized to ensure scalability, maintainability, and clear separati","url":"../mvvm-readme/index.html"},{"title":"Angular Reactive Architecture with NgRx","track":"Reactive Architecture","text":"# Angular Reactive Architecture with NgRx This project demonstrates a **Reactive Architecture** using NgRx for comprehensive state management, following the Redux pattern with Angu","url":"../reactive-architecture-readme/index.html"},{"title":"Angular Architecture Lab","track":"Overview","text":"# Angular Architecture Lab Welcome to the Angular Architecture repository. This guide explains the frontend architecture styles implemented in this lab, from component responsibili","url":"../readme/index.html"},{"title":"Smart-Dumb (Container-Presentational) Architecture","track":"Smart Dumb","text":"# Smart-Dumb (Container-Presentational) Architecture This project demonstrates the **Smart-Dumb** (also known as **Container-Presentational**) architecture pattern in Angular, sepa","url":"../smart-dumb-readme/index.html"}];</script>
+  <script src="../../assets/site.js"></script>
+</body>
+</html>

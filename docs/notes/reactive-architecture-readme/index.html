@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#06080e" />
+  <meta name="description" content="Angular Reactive Architecture with NgRx" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/site.css" />
+  <title>Angular Reactive Architecture with NgRx — Angular Architecture</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="../../index.html">
+        <span class="brand-logo-icon" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-title">Angular Architecture</span>
+          <span class="brand-tagline">Features · State · Micro-frontends</span>
+        </span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="../../tracks/clean-architecture/index.html" title="Clean Architecture">T1</a></li><li><a class="nav-link" href="../../tracks/core-shared/index.html" title="Core-Shared">T2</a></li><li><a class="nav-link" href="../../tracks/facade/index.html" title="Facade">T3</a></li><li><a class="nav-link" href="../../tracks/feature-based/index.html" title="Feature-Based">T4</a></li><li><a class="nav-link" href="../../tracks/hexagonal-architecture-ports-adapters/index.html" title="Hexagonal Architecture (Ports &amp; Adapters)">T5</a></li><li><a class="nav-link" href="../../tracks/overview/index.html" title="Overview">T6</a></li><li><a class="nav-link" href="../../tracks/micro-frontend/index.html" title="Micro-Frontend">T7</a></li><li><a class="nav-link" href="../../tracks/module-based/index.html" title="Module-Based">T8</a></li><li><a class="nav-link" href="../../tracks/mvvm/index.html" title="MVVM">T9</a></li><li><a class="nav-link active" href="../../tracks/reactive-architecture/index.html" title="Reactive Architecture">T10</a></li><li><a class="nav-link" href="../../tracks/smart-dumb/index.html" title="Smart Dumb">T11</a></li>
+          <li><a class="nav-link" href="../../guide.html">Guide</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="search-trigger-btn" type="button" data-open-search aria-label="Search notes">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="search-label">Search</span>
+          <kbd class="search-kbd">Ctrl K</kbd>
+        </button>
+        <button id="mobile-nav-toggle" class="mobile-nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div id="mobile-nav-backdrop" class="mobile-nav-backdrop" hidden></div>
+  <nav id="mobile-nav-panel" class="mobile-nav-panel" hidden>
+    <div class="mobile-nav-header">
+      <span>Navigate</span>
+      <button id="mobile-nav-close" class="mobile-nav-close" type="button" aria-label="Close menu">✕</button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a class="mobile-nav-link" href="../../index.html">Home</a></li>
+      <li><a class="mobile-nav-link" href="../../tracks/clean-architecture/index.html">Clean Architecture</a></li><li><a class="mobile-nav-link" href="../../tracks/core-shared/index.html">Core-Shared</a></li><li><a class="mobile-nav-link" href="../../tracks/facade/index.html">Facade</a></li><li><a class="mobile-nav-link" href="../../tracks/feature-based/index.html">Feature-Based</a></li><li><a class="mobile-nav-link" href="../../tracks/hexagonal-architecture-ports-adapters/index.html">Hexagonal Architecture (Ports &amp; Adapters)</a></li><li><a class="mobile-nav-link" href="../../tracks/overview/index.html">Overview</a></li><li><a class="mobile-nav-link" href="../../tracks/micro-frontend/index.html">Micro-Frontend</a></li><li><a class="mobile-nav-link" href="../../tracks/module-based/index.html">Module-Based</a></li><li><a class="mobile-nav-link" href="../../tracks/mvvm/index.html">MVVM</a></li><li><a class="mobile-nav-link active" href="../../tracks/reactive-architecture/index.html">Reactive Architecture</a></li><li><a class="mobile-nav-link" href="../../tracks/smart-dumb/index.html">Smart Dumb</a></li>
+      <li><a class="mobile-nav-link" href="../../guide.html">Guide</a></li>
+    </ul>
+  </nav>
+  <main class="wrap">
+    <p class="breadcrumb-nav"><a href="../../index.html">Home</a> / <a href="../../tracks/reactive-architecture/index.html">Reactive Architecture</a> / <span>Angular Reactive Architecture with NgRx</span></p>
+        <article class="prose"><h1 id="angular-reactive-architecture-with-ngrx">Angular Reactive Architecture with NgRx</h1>
+<p>This project demonstrates a <strong>Reactive Architecture</strong> using NgRx for comprehensive state management, following the Redux pattern with Angular-specific optimizations.</p>
+<h2 id="table-of-contents">Table of Contents</h2>
+<ul>
+<li><a href="#architecture-overview">Architecture Overview</a></li>
+<li><a href="#key-concepts">Key Concepts</a></li>
+<li><a href="#when-to-use-this-architecture">When to Use This Architecture</a></li>
+<li><a href="#benefits--drawbacks">Benefits &amp; Drawbacks</a></li>
+<li><a href="#project-structure">Project Structure</a></li>
+<li><a href="#ngrx-flow-explained">NgRx Flow Explained</a></li>
+<li><a href="#getting-started">Getting Started</a></li>
+<li><a href="#code-examples">Code Examples</a></li>
+<li><a href="#best-practices">Best Practices</a></li>
+<li><a href="#testing-approach">Testing Approach</a></li>
+<li><a href="#further-reading">Further Reading</a></li>
+</ul>
+<h2 id="architecture-overview">Architecture Overview</h2>
+<p>Reactive Architecture with NgRx provides <strong>predictable state management</strong> using the Redux pattern. All application state is stored in a single immutable store, and changes are made through dispatched actions that flow through reducers.</p>
+<h3 id="core-principles">Core Principles</h3>
+<ol>
+<li><strong>Single Source of Truth</strong> - All state in one centralized store</li>
+<li><strong>State is Read-Only</strong> - Only modified through actions</li>
+<li><strong>Changes via Pure Functions</strong> - Reducers are pure functions</li>
+<li><strong>Unidirectional Data Flow</strong> - Actions → Reducers → State → View</li>
+</ol>
+<h3 id="visual-flow">Visual Flow</h3>
+<pre><code>┌─────────────────────────────────────────────────────────┐
+│                     Component (View)                     │
+│  - Displays data from Store via Selectors               │
+│  - Dispatches Actions on user interactions               │
+└──────────────┬─────────────────────────┬─────────────────┘
+               │                         │
+               │ Dispatch Action         │ Select State
+               ▼                         ▼
+┌──────────────────────┐      ┌──────────────────────┐
+│      Actions         │      │     Selectors        │
+│  - User clicked      │      │  - Select products   │
+│  - Data loaded       │      │  - Select loading    │
+└──────────┬───────────┘      └──────────┬───────────┘
+           │                             │
+           │                             │
+           ▼                             │
+┌──────────────────────┐                 │
+│     Reducer          │                 │
+│  - Pure function     │                 │
+│  - Returns new state │                 │
+└──────────┬───────────┘                 │
+           │                             │
+           ▼                             │
+┌──────────────────────────────────────┐ │
+│          Store (State Tree)          │ │
+│  {                                   │◄┘
+│    products: [...],                  │
+│    orders: [...],                    │
+│    user: {...}                       │
+│  }                                   │
+└───────────┬──────────────────────────┘
+            │
+            │ Side Effect?
+            ▼
+┌──────────────────────┐
+│      Effects         │
+│  - API calls         │
+│  - Dispatch new      │
+│    actions           │
+└──────────┬───────────┘
+           │
+           │ HTTP Request
+           ▼
+┌──────────────────────┐
+│      Service         │
+│  - HTTP calls        │
+│  - Business logic    │
+└──────────────────────┘</code></pre>
+<h2 id="key-concepts">Key Concepts</h2>
+<h3 id="1-store">1. <strong>Store</strong></h3>
+<p>The single source of truth that holds the entire application state tree.</p>
+<pre><code>interface AppState {
+  products: ProductsState;
+  orders: OrdersState;
+  user: UserState;
+}</code></pre>
+<h3 id="2-actions">2. <strong>Actions</strong></h3>
+<p>Describe unique events that happen in the application.</p>
+<pre><code>export const loadProducts = createAction('[Products Page] Load Products');
+export const loadProductsSuccess = createAction(
+  '[Products API] Load Products Success',
+  props&lt;{ products: Product[] }&gt;()
+);</code></pre>
+<h3 id="3-reducers">3. <strong>Reducers</strong></h3>
+<p>Pure functions that take the current state and an action, and return a new state.</p>
+<pre><code>const reducer = createReducer(
+  initialState,
+  on(loadProductsSuccess, (state, { products }) =&gt; ({ ...state, products }))
+);</code></pre>
+<h3 id="4-selectors">4. <strong>Selectors</strong></h3>
+<p>Pure functions that select slices of state from the store.</p>
+<pre><code>export const selectAllProducts = createSelector(
+  selectProductsState,
+  (state) =&gt; state.products
+);</code></pre>
+<h3 id="5-effects">5. <strong>Effects</strong></h3>
+<p>Handle side effects (API calls, routing, etc.) and dispatch new actions.</p>
+<pre><code>loadProducts$ = createEffect(() =&gt;
+  this.actions$.pipe(
+    ofType(ProductsActions.loadProducts),
+    switchMap(() =&gt;
+      this.productsService.getAll().pipe(
+        map(products =&gt; ProductsActions.loadProductsSuccess({ products }))
+      )
+    )
+  )
+);</code></pre>
+<h3 id="6-facade-optional">6. <strong>Facade (Optional)</strong></h3>
+<p>Provides a simpler API that hides NgRx complexity from components.</p>
+<h2 id="when-to-use-this-architecture">When to Use This Architecture</h2>
+<p>✅ <strong>Best suited for:</strong></p>
+<ul>
+<li><strong>Complex applications</strong> with significant state management needs</li>
+<li><strong>Large teams</strong> needing predictable state patterns</li>
+<li>Applications requiring <strong>time-travel debugging</strong></li>
+<li><strong>Enterprise applications</strong> with strict testing requirements</li>
+<li>Projects needing <strong>state persistence</strong> and replay</li>
+<li>Applications with <strong>complex async operations</strong></li>
+<li>Projects requiring <strong>audit trails</strong> of state changes</li>
+</ul>
+<p>✅ <strong>Ideal scenarios:</strong></p>
+<ul>
+<li>Admin dashboards with complex data flows</li>
+<li>Real-time applications (chat, collaboration tools)</li>
+<li>E-commerce platforms with cart, wishlist, and user state</li>
+<li>Financial applications requiring state history</li>
+<li>Applications with offline-first requirements</li>
+</ul>
+<p>❌ <strong>Avoid when:</strong></p>
+<ul>
+<li>Building simple CRUD applications (overhead not justified)</li>
+<li>Small projects with minimal state</li>
+<li>Rapid prototyping (too much boilerplate)</li>
+<li>Team unfamiliar with reactive programming and Redux</li>
+<li>Projects with very tight deadlines</li>
+</ul>
+<h2 id="benefits-drawbacks">Benefits &amp; Drawbacks</h2>
+<h3 id="benefits">✅ Benefits</h3>
+<div class="table-wrap"><table><thead><tr><th>Benefit</th><th>Description</th></tr></thead><tbody>
+<tr><td><strong>Predictability</strong></td><td>Same inputs always produce same outputs</td></tr>
+<tr><td><strong>Centralized State</strong></td><td>One place to look for all application state</td></tr>
+<tr><td><strong>Time-Travel Debugging</strong></td><td>Step backward/forward through state changes</td></tr>
+<tr><td><strong>DevTools</strong></td><td>Powerful debugging with Redux DevTools</td></tr>
+<tr><td><strong>Testability</strong></td><td>Pure functions are easy to test</td></tr>
+<tr><td><strong>Type Safety</strong></td><td>Full TypeScript support</td></tr>
+<tr><td><strong>Scalability</strong></td><td>Proven pattern for large applications</td></tr>
+<tr><td><strong>State Persistence</strong></td><td>Easy to save/restore state</td></tr>
+<tr><td><strong>Undo/Redo</strong></td><td>Natural fit for undo/redo functionality</td></tr>
+</tbody></table></div>
+<h3 id="drawbacks">❌ Drawbacks</h3>
+<div class="table-wrap"><table><thead><tr><th>Drawback</th><th>Description</th></tr></thead><tbody>
+<tr><td><strong>Boilerplate</strong></td><td>Lots of files (actions, reducers, effects, selectors)</td></tr>
+<tr><td><strong>Learning Curve</strong></td><td>Steep for developers new to reactive programming</td></tr>
+<tr><td><strong>Complexity</strong></td><td>Can be over-engineering for simple apps</td></tr>
+<tr><td><strong>Initial Setup</strong></td><td>Takes time to set up properly</td></tr>
+<tr><td><strong>Verbosity</strong></td><td>More code to achieve simple tasks</td></tr>
+<tr><td><strong>Performance</strong></td><td>Can have overhead if not optimized properly</td></tr>
+</tbody></table></div>
+<h2 id="project-structure">Project Structure</h2>
+<pre><code>src/
+└── app/
+    ├── core/
+    │   ├── guards/
+    │   ├── interceptors/
+    │   └── state/                 ← Global App State
+    │       ├── app.actions.ts
+    │       ├── app.reducer.ts
+    │       ├── app.effects.ts
+    │       ├── app.selectors.ts
+    │       ├── app.state.ts
+    │       └── index.ts
+    │
+    ├── shared/
+    │   ├── components/
+    │   ├── pipes/
+    │   └── directives/
+    │
+    ├── features/
+    │   ├── products/
+    │   │   ├── products.routes.ts
+    │   │   │
+    │   │   ├── components/         ← Dumb Components
+    │   │   │   ├── product-card/
+    │   │   │   │   ├── product-card.component.ts
+    │   │   │   │   ├── product-card.component.html
+    │   │   │   │   └── product-card.component.scss
+    │   │   │   ├── product-list/
+    │   │   │   │   ├── product-list.component.ts
+    │   │   │   │   ├── product-list.component.html
+    │   │   │   │   └── product-list.component.scss
+    │   │   │   ├── product-filter/
+    │   │   │   └── product-form/
+    │   │   │
+    │   │   ├── containers/         ← Smart Components
+    │   │   │   ├── product-page/
+    │   │   │   │   ├── product-page.component.ts
+    │   │   │   │   ├── product-page.component.html
+    │   │   │   │   └── product-page.component.scss
+    │   │   │   ├── product-list-page/
+    │   │   │   └── product-details-page/
+    │   │   │
+    │   │   ├── services/
+    │   │   │   ├── products.service.ts
+    │   │   │   └── products-api.service.ts
+    │   │   │
+    │   │   ├── models/
+    │   │   │   ├── product.model.ts
+    │   │   │   └── product-state.model.ts
+    │   │   │
+    │   │   └── state/              ← Feature State (NgRx)
+    │   │       ├── products.actions.ts
+    │   │       ├── products.reducer.ts
+    │   │       ├── products.effects.ts
+    │   │       ├── products.selectors.ts
+    │   │       ├── products.state.ts
+    │   │       ├── products.facade.ts    ← Optional
+    │   │       └── index.ts
+    │   │
+    │   └── orders/
+    │       ├── orders.routes.ts
+    │       ├── components/
+    │       ├── containers/
+    │       ├── services/
+    │       │   └── orders.service.ts
+    │       ├── models/
+    │       │   └── order.model.ts
+    │       └── state/
+    │           ├── orders.actions.ts
+    │           ├── orders.reducer.ts
+    │           ├── orders.effects.ts
+    │           ├── orders.selectors.ts
+    │           ├── orders.state.ts
+    │           └── index.ts
+    │
+    ├── layout/
+    │   ├── header/
+    │   ├── sidebar/
+    │   └── footer/
+    │
+    ├── store/                     ← Root Store Configuration
+    │   ├── index.ts
+    │   └── root.reducer.ts
+    │
+    ├── assets/
+    └── environments/</code></pre>
+<h2 id="ngrx-flow-explained">NgRx Flow Explained</h2>
+<h3 id="step-by-step-example-loading-products">Step-by-Step Example: Loading Products</h3>
+<h4 id="1-user-interaction">1. User Interaction</h4>
+<pre><code>// Component dispatches an action
+ngOnInit() {
+  this.store.dispatch(ProductsActions.loadProducts());
+}</code></pre>
+<h4 id="2-action-dispatched">2. Action Dispatched</h4>
+<pre><code>// products.actions.ts
+export const loadProducts = createAction('[Products Page] Load Products');</code></pre>
+<h4 id="3-effect-intercepts-action">3. Effect Intercepts Action</h4>
+<pre><code>// products.effects.ts
+loadProducts$ = createEffect(() =&gt;
+  this.actions$.pipe(
+    ofType(ProductsActions.loadProducts),
+    switchMap(() =&gt;
+      this.productsService.getAll().pipe(
+        map(products =&gt; ProductsActions.loadProductsSuccess({ products })),
+        catchError(error =&gt; of(ProductsActions.loadProductsFailure({ error })))
+      )
+    )
+  )
+);</code></pre>
+<h4 id="4-new-action-dispatched-success">4. New Action Dispatched (Success)</h4>
+<pre><code>export const loadProductsSuccess = createAction(
+  '[Products API] Load Products Success',
+  props&lt;{ products: Product[] }&gt;()
+);</code></pre>
+<h4 id="5-reducer-updates-state">5. Reducer Updates State</h4>
+<pre><code>// products.reducer.ts
+on(ProductsActions.loadProductsSuccess, (state, { products }) =&gt; ({
+  ...state,
+  products,
+  loading: false,
+  error: null
+}))</code></pre>
+<h4 id="6-selector-retrieves-updated-state">6. Selector Retrieves Updated State</h4>
+<pre><code>// products.selectors.ts
+export const selectAllProducts = createSelector(
+  selectProductsState,
+  (state) =&gt; state.products
+);</code></pre>
+<h4 id="7-component-receives-update">7. Component Receives Update</h4>
+<pre><code>// Component subscribes to selector
+products$ = this.store.select(selectAllProducts);</code></pre>
+<h4 id="8-view-updates">8. View Updates</h4>
+<pre><code>&lt;app-product-list [products]=&quot;products$ | async&quot;&gt;&lt;/app-product-list&gt;</code></pre>
+<h2 id="getting-started">Getting Started</h2>
+<h3 id="prerequisites">Prerequisites</h3>
+<ul>
+<li>Node.js 16.x or higher</li>
+<li>npm 8.x or higher</li>
+<li>Angular CLI 17.x or higher</li>
+<li>Understanding of:</li>
+<li>RxJS and Observables</li>
+<li>Redux pattern</li>
+<li>TypeScript</li>
+<li>Reactive programming</li>
+</ul>
+<h3 id="installation">Installation</h3>
+<pre><code>cd &quot;d:\Angular Architecture\Reactive Architecture&quot;
+npm install</code></pre>
+<h3 id="running-the-application">Running the Application</h3>
+<pre><code>npm start
+# Navigate to http://localhost:4200/</code></pre>
+<h3 id="running-tests">Running Tests</h3>
+<pre><code>npm test
+npm run test:coverage</code></pre>
+<h3 id="building">Building</h3>
+<pre><code>npm run build</code></pre>
+<h3 id="redux-devtools">Redux DevTools</h3>
+<p>Install the <a href="https://github.com/reduxjs/redux-devtools">Redux DevTools Extension</a> for Chrome or Firefox to inspect state changes in real-time.</p>
+<h2 id="code-examples">Code Examples</h2>
+<h3 id="example-1-define-state-interface">Example 1: Define State Interface</h3>
+<pre><code>// state/products.state.ts
+import { Product } from '../models/product.model';
+
+export interface ProductsState {
+  products: Product[];
+  selectedProductId: string | null;
+  loading: boolean;
+  error: string | null;
+}
+
+export const initialState: ProductsState = {
+  products: [],
+  selectedProductId: null,
+  loading: false,
+  error: null
+};</code></pre>
+<h3 id="example-2-create-actions">Example 2: Create Actions</h3>
+<pre><code>// state/products.actions.ts
+import { createAction, props } from '@ngrx/store';
+import { Product } from '../models/product.model';
+
+// Load Products
+export const loadProducts = createAction('[Products Page] Load Products');
+
+export const loadProductsSuccess = createAction(
+  '[Products API] Load Products Success',
+  props&lt;{ products: Product[] }&gt;()
+);
+
+export const load ProductsFailure = createAction(
+  '[Products API] Load Products Failure',
+  props&lt;{ error: string }&gt;()
+);
+
+// Load Single Product
+export const loadProduct = createAction(
+  '[Product Details Page] Load Product',
+  props&lt;{ id: string }&gt;()
+);
+
+export const loadProductSuccess = createAction(
+  '[Products API] Load Product Success',
+  props&lt;{ product: Product }&gt;()
+);
+
+// Create Product
+export const createProduct = createAction(
+  '[Product Form] Create Product',
+  props&lt;{ product: Product }&gt;()
+);
+
+export const createProductSuccess = createAction(
+  '[Products API] Create Product Success',
+  props&lt;{ product: Product }&gt;()
+);
+
+// Update Product
+export const updateProduct = createAction(
+  '[Product Form] Update Product',
+  props&lt;{ id: string; changes: Partial&lt;Product&gt; }&gt;()
+);
+
+export const updateProductSuccess = createAction(
+  '[Products API] Update Product Success',
+  props&lt;{ product: Product }&gt;()
+);
+
+// Delete Product
+export const deleteProduct = createAction(
+  '[Product List] Delete Product',
+  props&lt;{ id: string }&gt;()
+);
+
+export const deleteProductSuccess = createAction(
+  '[Products API] Delete Product Success',
+  props&lt;{ id: string }&gt;()
+);</code></pre>
+<h3 id="example-3-create-reducer">Example 3: Create Reducer</h3>
+<pre><code>// state/products.reducer.ts
+import { createReducer, on } from '@ngrx/store';
+import { ProductsState, initialState } from './products.state';
+import * as ProductsActions from './products.actions';
+
+export const productsReducer = createReducer(
+  initialState,
+
+  // Load Products
+  on(ProductsActions.loadProducts, (state) =&gt; ({
+    ...state,
+    loading: true,
+    error: null
+  })),
+
+  on(ProductsActions.loadProductsSuccess, (state, { products }) =&gt; ({
+    ...state,
+    products,
+    loading: false
+  })),
+
+  on(ProductsActions.loadProductsFailure, (state, { error }) =&gt; ({
+    ...state,
+    loading: false,
+    error
+  })),
+
+  // Create Product
+  on(ProductsActions.createProductSuccess, (state, { product }) =&gt; ({
+    ...state,
+    products: [...state.products, product]
+  })),
+
+  // Update Product
+  on(ProductsActions.updateProductSuccess, (state, { product }) =&gt; ({
+    ...state,
+    products: state.products.map(p =&gt; p.id === product.id ? product : p)
+  })),
+
+  // Delete Product
+  on(ProductsActions.deleteProductSuccess, (state, { id }) =&gt; ({
+    ...state,
+    products: state.products.filter(p =&gt; p.id !== id)
+  }))
+);</code></pre>
+<h3 id="example-4-create-effects">Example 4: Create Effects</h3>
+<pre><code>// state/products.effects.ts
+import { Injectable } from '@angular/core';
+import { Actions, createEffect, ofType } from '@ngrx/effects';
+import { of } from 'rxjs';
+import { map, catchError, switchMap, mergeMap } from 'rxjs/operators';
+import { ProductsService } from '../services/products.service';
+import * as ProductsActions from './products.actions';
+
+@Injectable()
+export class ProductsEffects {
+  loadProducts$ = createEffect(() =&gt;
+    this.actions$.pipe(
+      ofType(ProductsActions.loadProducts),
+      switchMap(() =&gt;
+        this.productsService.getAll().pipe(
+          map(products =&gt; ProductsActions.loadProductsSuccess({ products })),
+          catchError(error =&gt; 
+            of(ProductsActions.loadProductsFailure({ error: error.message }))
+          )
+        )
+      )
+    )
+  );
+
+  createProduct$ = createEffect(() =&gt;
+    this.actions$.pipe(
+      ofType(ProductsActions.createProduct),
+      mergeMap(({ product }) =&gt;
+        this.productsService.create(product).pipe(
+          map(createdProduct =&gt; 
+            ProductsActions.createProductSuccess({ product: createdProduct })
+          ),
+          catchError(error =&gt; 
+            of(ProductsActions.loadProductsFailure({ error: error.message }))
+          )
+        )
+      )
+    )
+  );
+
+  updateProduct$ = createEffect(() =&gt;
+    this.actions$.pipe(
+      ofType(ProductsActions.updateProduct),
+      mergeMap(({ id, changes }) =&gt;
+        this.productsService.update(id, changes).pipe(
+          map(product =&gt; ProductsActions.updateProductSuccess({ product })),
+          catchError(error =&gt; 
+            of(ProductsActions.loadProductsFailure({ error: error.message }))
+          )
+        )
+      )
+    )
+  );
+
+  deleteProduct$ = createEffect(() =&gt;
+    this.actions$.pipe(
+      ofType(ProductsActions.deleteProduct),
+      mergeMap(({ id }) =&gt;
+        this.productsService.delete(id).pipe(
+          map(() =&gt; ProductsActions.deleteProductSuccess({ id })),
+          catchError(error =&gt; 
+            of(ProductsActions.loadProductsFailure({ error: error.message }))
+          )
+        )
+      )
+    )
+  );
+
+  constructor(
+    private actions$: Actions,
+    private productsService: ProductsService
+  ) {}
+}</code></pre>
+<h3 id="example-5-create-selectors">Example 5: Create Selectors</h3>
+<pre><code>// state/products.selectors.ts
+import { createFeatureSelector, createSelector } from '@ngrx/store';
+import { ProductsState } from './products.state';
+
+export const selectProductsState = createFeatureSelector&lt;ProductsState&gt;('products');
+
+export const selectAllProducts = createSelector(
+  selectProductsState,
+  (state) =&gt; state.products
+);
+
+export const selectProductsLoading = createSelector(
+  selectProductsState,
+  (state) =&gt; state.loading
+);
+
+export const selectProductsError = createSelector(
+  selectProductsState,
+  (state) =&gt; state.error
+);
+
+export const selectSelectedProductId = createSelector(
+  selectProductsState,
+  (state) =&gt; state.selectedProductId
+);
+
+export const selectSelectedProduct = createSelector(
+  selectAllProducts,
+  selectSelectedProductId,
+  (products, selectedId) =&gt; 
+    selectedId ? products.find(p =&gt; p.id === selectedId) : null
+);
+
+// Parameterized selector
+export const selectProductById = (id: string) =&gt; createSelector(
+  selectAllProducts,
+  (products) =&gt; products.find(p =&gt; p.id === id)
+);
+
+// Computed selector
+export const selectProductCount = createSelector(
+  selectAllProducts,
+  (products) =&gt; products.length
+);
+
+// Complex selector
+export const selectExpensiveProducts = createSelector(
+  selectAllProducts,
+  (products) =&gt; products.filter(p =&gt; p.price &gt; 100)
+);</code></pre>
+<h3 id="example-6-configure-store">Example 6: Configure Store</h3>
+<pre><code>// store/root.reducer.ts
+import { ActionReducerMap } from '@ngrx/store';
+import { productsReducer } from '../features/products/state/products.reducer';
+import { ordersReducer } from '../features/orders/state/orders.reducer';
+import { ProductsState } from '../features/products/state/products.state';
+import { OrdersState } from '../features/orders/state/orders.state';
+
+export interface RootState {
+  products: ProductsState;
+  orders: OrdersState;
+}
+
+export const rootReducer: ActionReducerMap&lt;RootState&gt; = {
+  products: productsReducer,
+  orders: ordersReducer
+};</code></pre>
+<pre><code>// app.config.ts
+import { ApplicationConfig } from '@angular/core';
+import { provideStore } from '@ngrx/store';
+import { provideEffects } from '@ngrx/effects';
+import { provideStoreDevtools } from '@ngrx/store-devtools';
+import { rootReducer } from './store/root.reducer';
+import { ProductsEffects } from './features/products/state/products.effects';
+import { OrdersEffects } from './features/orders/state/orders.effects';
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideStore(rootReducer),
+    provideEffects([ProductsEffects, OrdersEffects]),
+    provideStoreDevtools({ maxAge: 25, logOnly: false })
+  ]
+};</code></pre>
+<h3 id="example-7-component-using-store">Example 7: Component Using Store</h3>
+<pre><code>// containers/product-page/product-page.component.ts
+import { Component, OnInit } from '@angular/core';
+import { Store } from '@ngrx/store';
+import { Observable } from 'rxjs';
+import { Product } from '../../models/product.model';
+import * as ProductsActions from '../../state/products.actions';
+import * as ProductsSelectors from '../../state/products.selectors';
+
+@Component({
+  selector: 'app-product-page',
+  template: `
+    &lt;div class=&quot;product-page&quot;&gt;
+      &lt;h1&gt;Products&lt;/h1&gt;
+      
+      &lt;app-loader *ngIf=&quot;loading$ | async&quot;&gt;&lt;/app-loader&gt;
+      &lt;app-error *ngIf=&quot;error$ | async as error&quot; [message]=&quot;error&quot;&gt;&lt;/app-error&gt;
+      
+      &lt;app-product-list
+        [products]=&quot;products$ | async&quot;
+        (productDeleted)=&quot;onDelete($event)&quot;&gt;
+      &lt;/app-product-list&gt;
+    &lt;/div&gt;
+  `
+})
+export class ProductPageComponent implements OnInit {
+  products$ = this.store.select(ProductsSelectors.selectAllProducts);
+  loading$ = this.store.select(ProductsSelectors.selectProductsLoading);
+  error$ = this.store.select(ProductsSelectors.selectProductsError);
+
+  constructor(private store: Store) {}
+
+  ngOnInit(): void {
+    this.store.dispatch(ProductsActions.loadProducts());
+  }
+
+  onDelete(id: string): void {
+    this.store.dispatch(ProductsActions.deleteProduct({ id }));
+  }
+}</code></pre>
+<h2 id="best-practices">Best Practices</h2>
+<h3 id="do">✅ DO</h3>
+<ol>
+<li><strong>Use Action Hygiene</strong></li>
+</ol>
+<p>   ```typescript</p>
+<p>   // ✅ Good - descriptive with source and event</p>
+<p>   export const loadProducts = createAction('[Products Page] Load Products');</p>
+<p>   export const loadProductsSuccess = createAction('[Products API] Load Products Success');</p>
+<p>   // ❌ Bad - unclear source</p>
+<p>   export const loadProducts = createAction('Load Products');</p>
+<p>   ```</p>
+<ol>
+<li><strong>Keep Reducers Pure</strong></li>
+</ol>
+<p>   ```typescript</p>
+<p>   // ✅ Good - pure function, returns new object</p>
+<p>   on(action, (state, { data }) =&gt; ({ ...state, data }))</p>
+<p>   // ❌ Bad - mutates state</p>
+<p>   on(action, (state, { data }) =&gt; {</p>
+<p>     state.data = data;</p>
+<p>     return state;</p>
+<p>   })</p>
+<p>   ```</p>
+<ol>
+<li><strong>Use Selectors</strong></li>
+</ol>
+<p>   ```typescript</p>
+<p>   // ✅ Good - memoized selector</p>
+<p>   this.products$ = this.store.select(selectAllProducts);</p>
+<p>   // ❌ Bad - direct state access</p>
+<p>   this.products$ = this.store.select(state =&gt; state.products.products);</p>
+<p>   ```</p>
+<ol>
+<li><strong>Handle All Effect Outcomes</strong></li>
+</ol>
+<p>   ```typescript</p>
+<p>   // ✅ Good - handles success and error</p>
+<p>   loadProducts$ = createEffect(() =&gt;</p>
+<p>     this.actions$.pipe(</p>
+<p>       ofType(loadProducts),</p>
+<p>       switchMap(() =&gt;</p>
+<p>         this.service.get().pipe(</p>
+<p>           map(data =&gt; loadProductsSuccess({ data })),</p>
+<p>           catchError(error =&gt; of(loadProductsFailure({ error })))</p>
+<p>         )</p>
+<p>       )</p>
+<p>     )</p>
+<p>   );</p>
+<p>   ```</p>
+<ol>
+<li><strong>Use Entity Adapter for Collections</strong></li>
+</ol>
+<p>   ```typescript</p>
+<p>   import { createEntityAdapter, EntityAdapter, EntityState } from '@ngrx/entity';</p>
+<p>   const adapter: EntityAdapter&lt;Product&gt; = createEntityAdapter&lt;Product&gt;();</p>
+<p>   export interface ProductsState extends EntityState&lt;Product&gt; {</p>
+<p>     selectedId: string | null;</p>
+<p>   }</p>
+<p>   ```</p>
+<h3 id="don-t">❌ DON'T</h3>
+<ol>
+<li><strong>Don't Subscribe in Effects</strong></li>
+</ol>
+<p>   ```typescript</p>
+<p>   // ❌ Bad - subscribe inside effect</p>
+<p>   loadProducts$ = createEffect(() =&gt;</p>
+<p>     this.actions$.pipe(</p>
+<p>       ofType(loadProducts),</p>
+<p>       tap(() =&gt; {</p>
+<p>         this.service.get().subscribe(/<em> ... </em>/);</p>
+<p>       })</p>
+<p>     ),</p>
+<p>     { dispatch: false }</p>
+<p>   );</p>
+<p>   ```</p>
+<ol>
+<li><strong>Don't Put Business Logic in Components</strong></li>
+</ol>
+<p>   ```typescript</p>
+<p>   // ❌ Bad - calculation in component</p>
+<p>   totalPrice = this.products.reduce((sum, p) =&gt; sum + p.price, 0);</p>
+<p>   // ✅ Good - use selector</p>
+<p>   totalPrice$ = this.store.select(selectTotalPrice);</p>
+<p>   ```</p>
+<ol>
+<li><strong>Don't Dispatch Actions in Reducers</strong></li>
+</ol>
+<p>   ```typescript</p>
+<p>   // ❌ Very Bad - NEVER do this</p>
+<p>   on(someAction, (state) =&gt; {</p>
+<p>     this.store.dispatch(anotherAction());</p>
+<p>     return state;</p>
+<p>   })</p>
+<p>   ```</p>
+<ol>
+<li><strong>Don't Use switchMap for All Effects</strong></li>
+</ol>
+<p>   ```typescript</p>
+<p>   // ❌ Bad - cancels previous delete request</p>
+<p>   deleteProduct$ = createEffect(() =&gt;</p>
+<p>     this.actions$.pipe(</p>
+<p>       ofType(deleteProduct),</p>
+<p>       switchMap(({ id }) =&gt; this.service.delete(id))</p>
+<p>     )</p>
+<p>   );</p>
+<p>   // ✅ Good - all deletes complete</p>
+<p>   deleteProduct$ = createEffect(() =&gt;</p>
+<p>     this.actions$.pipe(</p>
+<p>       ofType(deleteProduct),</p>
+<p>       mergeMap(({ id }) =&gt; this.service.delete(id))</p>
+<p>     )</p>
+<p>   );</p>
+<p>   ```</p>
+<h2 id="testing-approach">Testing Approach</h2>
+<h3 id="testing-reducers">Testing Reducers</h3>
+<pre><code>describe('ProductsReducer', () =&gt; {
+  it('should return initial state', () =&gt; {
+    const action = {} as any;
+    const result = productsReducer(undefined, action);
+    expect(result).toEqual(initialState);
+  });
+
+  it('should set loading on loadProducts', () =&gt; {
+    const action = ProductsActions.loadProducts();
+    const result = productsReducer(initialState, action);
+    expect(result.loading).toBe(true);
+  });
+
+  it('should set products on loadProductsSuccess', () =&gt; {
+    const products = [{ id: '1', name: 'Test' }];
+    const action = ProductsActions.loadProductsSuccess({ products });
+    const result = productsReducer(initialState, action);
+    expect(result.products).toEqual(products);
+    expect(result.loading).toBe(false);
+  });
+});</code></pre>
+<h3 id="testing-selectors">Testing Selectors</h3>
+<pre><code>describe('ProductsSelectors', () =&gt; {
+  const state: ProductsState = {
+    products: [
+      { id: '1', name: 'Product 1', price: 100 },
+      { id: '2', name: 'Product 2', price: 200 }
+    ],
+    loading: false,
+    error: null,
+    selectedProductId: '1'
+  };
+
+  it('should select all products', () =&gt; {
+    const result = selectAllProducts.projector(state);
+    expect(result.length).toBe(2);
+  });
+
+  it('should select expensive products', () =&gt; {
+    const result = selectExpensiveProducts.projector(state.products);
+    expect(result.length).toBe(2);
+  });
+});</code></pre>
+<h3 id="testing-effects">Testing Effects</h3>
+<pre><code>describe('ProductsEffects', () =&gt; {
+  let actions$: Observable&lt;Action&gt;;
+  let effects: ProductsEffects;
+  let service: jasmine.SpyObj&lt;ProductsService&gt;;
+
+  beforeEach(() =&gt; {
+    service = jasmine.createSpyObj('ProductsService', ['getAll']);
+    
+    TestBed.configureTestingModule({
+      providers: [
+        ProductsEffects,
+        provideMockActions(() =&gt; actions$),
+        { provide: ProductsService, useValue: service }
+      ]
+    });
+
+    effects = TestBed.inject(ProductsEffects);
+  });
+
+  it('should return loadProductsSuccess on success', () =&gt; {
+    const products = [{ id: '1', name: 'Test' }];
+    const action = ProductsActions.loadProducts();
+    const outcome = ProductsActions.loadProductsSuccess({ products });
+
+    actions$ = hot('-a', { a: action });
+    const response = cold('-b|', { b: products });
+    const expected = cold('--c', { c: outcome });
+    service.getAll.and.returnValue(response);
+
+    expect(effects.loadProducts$).toBeObservable(expected);
+  });
+});</code></pre>
+<h2 id="further-reading">Further Reading</h2>
+<ul>
+<li><a href="https://ngrx.io/">NgRx Official Documentation</a></li>
+<li><a href="https://redux.js.org/understanding/thinking-in-redux/three-principles">Redux Pattern</a></li>
+<li><a href="https://rxjs.dev/guide/overview">RxJS Official Guide</a></li>
+<li><a href="https://ngrx.io/guide/eslint-plugin">NgRx Best Practices</a></li>
+<li><a href="https://ngrx.io/guide/entity/adapter">Entity Adapter</a></li>
+<li><a href="https://ngrx.io/guide/component-store">Component Store</a></li>
+</ul>
+<hr />
+<h2 id="license">License</h2>
+<p>MIT</p></article>
+        <div class="pager">
+          <a href="../mvvm-readme/index.html">← Angular MVVM Architecture</a>
+          <a href="../readme/index.html">Angular Architecture Lab →</a>
+        </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p>Angular Architecture is a study series. Open a track, read the notes, then practice the questions aloud.</p></div>
+  </footer>
+  <div id="search-modal" class="search-modal-backdrop" aria-hidden="true">
+    <div class="search-modal-panel">
+      <div class="search-input-wrapper">
+        <input id="search-input" class="search-input" type="text" placeholder="Search notes, tracks, questions…" />
+        <kbd class="search-kbd" id="search-close-btn">ESC</kbd>
+      </div>
+      <div id="search-results" class="search-results-list"></div>
+    </div>
+  </div>
+  <script>window.SITE_SEARCH = [{"title":"Clean Architecture in Angular","track":"Clean Architecture","text":"# Clean Architecture in Angular This project demonstrates **Clean Architecture** principles in Angular, organizing code into distinct layers with clear dependencies that flow inwar","url":"../clean-architecture-readme/index.html"},{"title":"Core-Shared Architecture in Angular","track":"Core-Shared","text":"# Core-Shared Architecture in Angular This project demonstrates the **Core-Shared Architecture** pattern in Angular, one of the most widely adopted organizational strategies that c","url":"../core-shared-readme/index.html"},{"title":"Angular Facade Architecture","track":"Facade","text":"# Angular Facade Architecture This project demonstrates the **Facade Pattern** in Angular, providing a simplified interface to complex state management systems and abstracting impl","url":"../facade-readme/index.html"},{"title":"Angular Feature-Based Architecture","track":"Feature-Based","text":"# Angular Feature-Based Architecture This project follows a **Feature-Based Architecture** pattern, organizing code by business features rather than technical layers. This approach","url":"../feature-based-readme/index.html"},{"title":"Hexagonal Architecture (Ports & Adapters) in Angular","track":"Hexagonal Architecture (Ports & Adapters)","text":"# Hexagonal Architecture (Ports & Adapters) in Angular This project demonstrates **Hexagonal Architecture** (also known as **Ports & Adapters**) in Angular, where the core business","url":"../hexagonal-architecture-ports-adapters-readme/index.html"},{"title":"Angular Architecture Interview Guide 🏗️","track":"Overview","text":"# Angular Architecture Interview Guide 🏗️ This guide covers advanced **Angular Architecture** scenarios, specifically designed for technical interviews. It focuses on structural p","url":"../interview-questions/index.html"},{"title":"Micro-Frontend Architecture with Module Federation","track":"Micro-Frontend","text":"# Micro-Frontend Architecture with Module Federation This project demonstrates a complete **Micro-Frontend (MFE) Architecture** using Angular and Webpack Module Federation, enablin","url":"../micro-frontend-readme/index.html"},{"title":"Angular Module-Based Architecture","track":"Module-Based","text":"# Angular Module-Based Architecture A complete Angular application structure following the **Module-Based Architecture** pattern. This architecture organizes code by feature module","url":"../module-based-readme/index.html"},{"title":"Angular MVVM Architecture","track":"MVVM","text":"# Angular MVVM Architecture This project follows a strict **Model-View-ViewModel (MVVM)** architecture pattern, organized to ensure scalability, maintainability, and clear separati","url":"../mvvm-readme/index.html"},{"title":"Angular Reactive Architecture with NgRx","track":"Reactive Architecture","text":"# Angular Reactive Architecture with NgRx This project demonstrates a **Reactive Architecture** using NgRx for comprehensive state management, following the Redux pattern with Angu","url":"./index.html"},{"title":"Angular Architecture Lab","track":"Overview","text":"# Angular Architecture Lab Welcome to the Angular Architecture repository. This guide explains the frontend architecture styles implemented in this lab, from component responsibili","url":"../readme/index.html"},{"title":"Smart-Dumb (Container-Presentational) Architecture","track":"Smart Dumb","text":"# Smart-Dumb (Container-Presentational) Architecture This project demonstrates the **Smart-Dumb** (also known as **Container-Presentational**) architecture pattern in Angular, sepa","url":"../smart-dumb-readme/index.html"}];</script>
+  <script src="../../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#06080e" />
+  <meta name="description" content="Angular Module-Based Architecture" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/site.css" />
+  <title>Angular Module-Based Architecture — Angular Architecture</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="../../index.html">
+        <span class="brand-logo-icon" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-title">Angular Architecture</span>
+          <span class="brand-tagline">Features · State · Micro-frontends</span>
+        </span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="../../tracks/clean-architecture/index.html" title="Clean Architecture">T1</a></li><li><a class="nav-link" href="../../tracks/core-shared/index.html" title="Core-Shared">T2</a></li><li><a class="nav-link" href="../../tracks/facade/index.html" title="Facade">T3</a></li><li><a class="nav-link" href="../../tracks/feature-based/index.html" title="Feature-Based">T4</a></li><li><a class="nav-link" href="../../tracks/hexagonal-architecture-ports-adapters/index.html" title="Hexagonal Architecture (Ports &amp; Adapters)">T5</a></li><li><a class="nav-link" href="../../tracks/overview/index.html" title="Overview">T6</a></li><li><a class="nav-link" href="../../tracks/micro-frontend/index.html" title="Micro-Frontend">T7</a></li><li><a class="nav-link active" href="../../tracks/module-based/index.html" title="Module-Based">T8</a></li><li><a class="nav-link" href="../../tracks/mvvm/index.html" title="MVVM">T9</a></li><li><a class="nav-link" href="../../tracks/reactive-architecture/index.html" title="Reactive Architecture">T10</a></li><li><a class="nav-link" href="../../tracks/smart-dumb/index.html" title="Smart Dumb">T11</a></li>
+          <li><a class="nav-link" href="../../guide.html">Guide</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="search-trigger-btn" type="button" data-open-search aria-label="Search notes">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="search-label">Search</span>
+          <kbd class="search-kbd">Ctrl K</kbd>
+        </button>
+        <button id="mobile-nav-toggle" class="mobile-nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div id="mobile-nav-backdrop" class="mobile-nav-backdrop" hidden></div>
+  <nav id="mobile-nav-panel" class="mobile-nav-panel" hidden>
+    <div class="mobile-nav-header">
+      <span>Navigate</span>
+      <button id="mobile-nav-close" class="mobile-nav-close" type="button" aria-label="Close menu">✕</button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a class="mobile-nav-link" href="../../index.html">Home</a></li>
+      <li><a class="mobile-nav-link" href="../../tracks/clean-architecture/index.html">Clean Architecture</a></li><li><a class="mobile-nav-link" href="../../tracks/core-shared/index.html">Core-Shared</a></li><li><a class="mobile-nav-link" href="../../tracks/facade/index.html">Facade</a></li><li><a class="mobile-nav-link" href="../../tracks/feature-based/index.html">Feature-Based</a></li><li><a class="mobile-nav-link" href="../../tracks/hexagonal-architecture-ports-adapters/index.html">Hexagonal Architecture (Ports &amp; Adapters)</a></li><li><a class="mobile-nav-link" href="../../tracks/overview/index.html">Overview</a></li><li><a class="mobile-nav-link" href="../../tracks/micro-frontend/index.html">Micro-Frontend</a></li><li><a class="mobile-nav-link active" href="../../tracks/module-based/index.html">Module-Based</a></li><li><a class="mobile-nav-link" href="../../tracks/mvvm/index.html">MVVM</a></li><li><a class="mobile-nav-link" href="../../tracks/reactive-architecture/index.html">Reactive Architecture</a></li><li><a class="mobile-nav-link" href="../../tracks/smart-dumb/index.html">Smart Dumb</a></li>
+      <li><a class="mobile-nav-link" href="../../guide.html">Guide</a></li>
+    </ul>
+  </nav>
+  <main class="wrap">
+    <p class="breadcrumb-nav"><a href="../../index.html">Home</a> / <a href="../../tracks/module-based/index.html">Module-Based</a> / <span>Angular Module-Based Architecture</span></p>
+        <article class="prose"><h1 id="angular-module-based-architecture">Angular Module-Based Architecture</h1>
+<p>A complete Angular application structure following the <strong>Module-Based Architecture</strong> pattern. This architecture organizes code by feature modules, making it scalable, maintainable, and easy to understand.</p>
+<h2 id="project-structure">📁 Project Structure</h2>
+<pre><code>src/
+└── app/
+    ├── app.module.ts                    # Root module
+    ├── app.component.ts                 # Root component
+    ├── app-routing.module.ts            # Main routing configuration
+    │
+    ├── layout/                          # Layout components
+    │   ├── header/                      # Header with navigation
+    │   ├── sidebar/                     # Sidebar navigation
+    │   └── footer/                      # Footer component
+    │
+    ├── modules/                         # Feature modules
+    │   ├── auth/                        # Authentication module
+    │   │   ├── auth.module.ts
+    │   │   ├── auth-routing.module.ts
+    │   │   ├── pages/                   # Auth pages (login, register, reset)
+    │   │   ├── components/              # Auth-specific components
+    │   │   └── services/                # Auth &amp; token services
+    │   │
+    │   ├── dashboard/                   # Dashboard module
+    │   │   ├── pages/home/              # Dashboard home page
+    │   │   ├── components/              # Dashboard widgets, charts, stats
+    │   │   └── services/                # Dashboard service
+    │   │
+    │   ├── products/                    # Products module
+    │   │   ├── pages/                   # CRUD pages (list, details, create, edit)
+    │   │   ├── components/              # Product card, filter, search
+    │   │   ├── services/                # Products &amp; cache services
+    │   │   └── models/                  # Product &amp; category models
+    │   │
+    │   └── orders/                      # Orders module
+    │       ├── pages/                   # Order pages
+    │       ├── components/              # Order status, timeline
+    │       ├── services/                # Orders service
+    │       └── models/                  # Order models
+    │
+    ├── shared/                          # Shared module
+    │   ├── shared.module.ts
+    │   ├── components/                  # Reusable UI components
+    │   │   ├── button/
+    │   │   ├── modal/
+    │   │   ├── table/
+    │   │   └── pagination/
+    │   ├── directives/                  # Custom directives
+    │   │   ├── tooltip.directive.ts
+    │   │   └── debounce.directive.ts
+    │   └── pipes/                       # Custom pipes
+    │       ├── truncate.pipe.ts
+    │       └── highlight.pipe.ts
+    │
+    ├── core/                            # Core module (singleton services)
+    │   ├── core.module.ts
+    │   ├── guards/                      # Route guards
+    │   │   ├── auth.guard.ts
+    │   │   └── admin.guard.ts
+    │   ├── interceptors/                # HTTP interceptors
+    │   │   ├── jwt.interceptor.ts
+    │   │   └── http-error.interceptor.ts
+    │   └── services/                    # Core services
+    │       ├── api.service.ts
+    │       ├── storage.service.ts
+    │       └── notification.service.ts
+    │
+    └── environments/                    # Environment configurations
+        ├── environment.ts
+        └── environment.prod.ts</code></pre>
+<h2 id="architecture-principles">🏗️ Architecture Principles</h2>
+<h3 id="module-based-organization">Module-Based Organization</h3>
+<p>This architecture follows these key principles:</p>
+<ol>
+<li><strong>Feature Modules</strong>: Each major feature (auth, dashboard, products, orders) is encapsulated in its own module</li>
+<li><strong>Lazy Loading</strong>: Feature modules are lazy-loaded for better performance</li>
+<li><strong>Shared Module</strong>: Reusable components, directives, and pipes are centralized</li>
+<li><strong>Core Module</strong>: Singleton services, guards, and interceptors are in the core module</li>
+<li><strong>Clear Separation</strong>: Business logic is separated from presentation logic</li>
+</ol>
+<h3 id="module-types">Module Types</h3>
+<h4 id="1-feature-modules-modules">1. <strong>Feature Modules</strong> (<code>modules/</code>)</h4>
+<ul>
+<li>Self-contained units of functionality</li>
+<li>Include pages, components, services, and models specific to the feature</li>
+<li>Lazy-loaded via routing</li>
+<li>Examples: Auth, Dashboard, Products, Orders</li>
+</ul>
+<h4 id="2-shared-module-shared">2. <strong>Shared Module</strong> (<code>shared/</code>)</h4>
+<ul>
+<li>Contains reusable UI components</li>
+<li>Includes custom directives and pipes</li>
+<li>Imported by feature modules that need these components</li>
+<li>Should NOT have services (use Core module instead)</li>
+</ul>
+<h4 id="3-core-module-core">3. <strong>Core Module</strong> (<code>core/</code>)</h4>
+<ul>
+<li>Singleton services used across the app</li>
+<li>Route guards and HTTP interceptors</li>
+<li>Imported ONLY in AppModule</li>
+<li>Prevents re-instantiation of services</li>
+</ul>
+<h2 id="getting-started">🚀 Getting Started</h2>
+<h3 id="prerequisites">Prerequisites</h3>
+<ul>
+<li>Node.js (v18 or higher)</li>
+<li>npm or yarn</li>
+<li>Angular CLI (<code>npm install -g @angular/cli</code>)</li>
+</ul>
+<h3 id="installation">Installation</h3>
+<pre><code># Install dependencies
+npm install
+
+# Start development server
+npm start
+
+# Build for production
+npm run build
+
+# Run tests
+npm test</code></pre>
+<h2 id="key-features">📦 Key Features</h2>
+<h3 id="authentication-module">Authentication Module</h3>
+<ul>
+<li>Login, Register, and Reset Password pages</li>
+<li>JWT token management</li>
+<li>Auth guard for protected routes</li>
+<li>Token service for localStorage operations</li>
+</ul>
+<h3 id="dashboard-module">Dashboard Module</h3>
+<ul>
+<li>Statistics cards with real-time data</li>
+<li>Chart visualizations</li>
+<li>Widget components</li>
+<li>Activity feed</li>
+</ul>
+<h3 id="products-module">Products Module</h3>
+<ul>
+<li>Complete CRUD operations</li>
+<li>Product list with search and filter</li>
+<li>Product details view</li>
+<li>Create and edit forms</li>
+<li>Product card component</li>
+<li>Category management</li>
+</ul>
+<h3 id="orders-module">Orders Module</h3>
+<ul>
+<li>Order list with status tracking</li>
+<li>Order details view</li>
+<li>Order status component with color coding</li>
+<li>Order timeline for tracking progress</li>
+</ul>
+<h3 id="shared-components">Shared Components</h3>
+<ul>
+<li><strong>Button</strong>: Reusable button with variants (primary, secondary, danger)</li>
+<li><strong>Modal</strong>: Customizable modal dialog</li>
+<li><strong>Table</strong>: Styled table component</li>
+<li><strong>Pagination</strong>: Page navigation component</li>
+</ul>
+<h3 id="custom-directives">Custom Directives</h3>
+<ul>
+<li><strong>Tooltip</strong>: Show tooltips on hover</li>
+<li><strong>Debounce</strong>: Debounce click events</li>
+</ul>
+<h3 id="custom-pipes">Custom Pipes</h3>
+<ul>
+<li><strong>Truncate</strong>: Shorten long text with ellipsis</li>
+<li><strong>Highlight</strong>: Highlight search terms in text</li>
+</ul>
+<h2 id="security-features">🔒 Security Features</h2>
+<ul>
+<li><strong>JWT Interceptor</strong>: Automatically adds auth tokens to HTTP requests</li>
+<li><strong>Auth Guard</strong>: Protects routes requiring authentication</li>
+<li><strong>Admin Guard</strong>: Restricts access to admin-only routes</li>
+<li><strong>HTTP Error Interceptor</strong>: Global error handling</li>
+</ul>
+<h2 id="styling">🎨 Styling</h2>
+<ul>
+<li>SCSS for component styles</li>
+<li>Modular CSS architecture</li>
+<li>Responsive design</li>
+<li>Modern UI with animations and transitions</li>
+</ul>
+<h2 id="code-organization-best-practices">📝 Code Organization Best Practices</h2>
+<ol>
+<li><strong>One component per file</strong>: Each component has its own file</li>
+<li><strong>Naming conventions</strong>: Use kebab-case for files, PascalCase for classes</li>
+<li><strong>Barrel exports</strong>: Use index.ts files for cleaner imports</li>
+<li><strong>Type safety</strong>: Use TypeScript interfaces and models</li>
+<li><strong>Reactive programming</strong>: Use RxJS observables for async operations</li>
+</ol>
+<h2 id="testing">🧪 Testing</h2>
+<p>The project includes:</p>
+<ul>
+<li>Unit tests for components</li>
+<li>Service tests with mocked dependencies</li>
+<li>Guard and interceptor tests</li>
+</ul>
+<p>Run tests with:</p>
+<pre><code>npm test</code></pre>
+<h2 id="configuration">🔧 Configuration</h2>
+<h3 id="environment-variables">Environment Variables</h3>
+<p>Development (<code>environment.ts</code>):</p>
+<pre><code>export const environment = {
+  production: false,
+  apiUrl: 'http://localhost:3000/api'
+};</code></pre>
+<p>Production (<code>environment.prod.ts</code>):</p>
+<pre><code>export const environment = {
+  production: true,
+  apiUrl: 'https://api.production.com/api'
+};</code></pre>
+<h3 id="path-aliases">Path Aliases</h3>
+<p>The project uses TypeScript path aliases for cleaner imports:</p>
+<pre><code>import { AuthService } from '@modules/auth/services/auth.service';
+import { ButtonComponent } from '@shared/components/button/button.component';
+import { AuthGuard } from '@core/guards/auth.guard';</code></pre>
+<h2 id="module-dependencies">📚 Module Dependencies</h2>
+<pre><code>AppModule
+├── CoreModule (singleton)
+├── SharedModule (imported by feature modules)
+├── Layout Components
+└── Feature Modules (lazy-loaded)
+    ├── AuthModule
+    ├── DashboardModule
+    ├── ProductsModule
+    └── OrdersModule</code></pre>
+<h2 id="when-to-use-this-architecture">🎯 When to Use This Architecture</h2>
+<p>This Module-Based architecture is ideal for:</p>
+<ul>
+<li><strong>Medium to large applications</strong> with multiple features</li>
+<li><strong>Team projects</strong> where different teams work on different modules</li>
+<li><strong>Applications requiring lazy loading</strong> for performance</li>
+<li><strong>Projects with clear feature boundaries</strong></li>
+<li><strong>Enterprise applications</strong> with complex business logic</li>
+</ul>
+<h2 id="comparison-with-other-architectures">🔄 Comparison with Other Architectures</h2>
+<div class="table-wrap"><table><thead><tr><th>Architecture</th><th>Best For</th><th>Complexity</th><th>Scalability</th></tr></thead><tbody>
+<tr><td>Module-Based</td><td>Medium-large apps</td><td>Medium</td><td>High</td></tr>
+<tr><td>Feature-Based</td><td>Large enterprise apps</td><td>High</td><td>Very High</td></tr>
+<tr><td>MVVM</td><td>Apps with complex UI logic</td><td>Medium</td><td>Medium</td></tr>
+<tr><td>Simple</td><td>Small apps, prototypes</td><td>Low</td><td>Low</td></tr>
+</tbody></table></div>
+<h2 id="additional-resources">📖 Additional Resources</h2>
+<ul>
+<li><a href="https://angular.io/docs">Angular Official Documentation</a></li>
+<li><a href="https://angular.io/guide/styleguide">Angular Style Guide</a></li>
+<li><a href="https://rxjs.dev/">RxJS Documentation</a></li>
+</ul>
+<h2 id="license">📄 License</h2>
+<p>This project structure is provided as a template for Angular applications.</p>
+<hr />
+<p><strong>Built with ❤️ using Angular</strong></p></article>
+        <div class="pager">
+          <a href="../micro-frontend-readme/index.html">← Micro-Frontend Architecture with Module Federation</a>
+          <a href="../mvvm-readme/index.html">Angular MVVM Architecture →</a>
+        </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p>Angular Architecture is a study series. Open a track, read the notes, then practice the questions aloud.</p></div>
+  </footer>
+  <div id="search-modal" class="search-modal-backdrop" aria-hidden="true">
+    <div class="search-modal-panel">
+      <div class="search-input-wrapper">
+        <input id="search-input" class="search-input" type="text" placeholder="Search notes, tracks, questions…" />
+        <kbd class="search-kbd" id="search-close-btn">ESC</kbd>
+      </div>
+      <div id="search-results" class="search-results-list"></div>
+    </div>
+  </div>
+  <script>window.SITE_SEARCH = [{"title":"Clean Architecture in Angular","track":"Clean Architecture","text":"# Clean Architecture in Angular This project demonstrates **Clean Architecture** principles in Angular, organizing code into distinct layers with clear dependencies that flow inwar","url":"../clean-architecture-readme/index.html"},{"title":"Core-Shared Architecture in Angular","track":"Core-Shared","text":"# Core-Shared Architecture in Angular This project demonstrates the **Core-Shared Architecture** pattern in Angular, one of the most widely adopted organizational strategies that c","url":"../core-shared-readme/index.html"},{"title":"Angular Facade Architecture","track":"Facade","text":"# Angular Facade Architecture This project demonstrates the **Facade Pattern** in Angular, providing a simplified interface to complex state management systems and abstracting impl","url":"../facade-readme/index.html"},{"title":"Angular Feature-Based Architecture","track":"Feature-Based","text":"# Angular Feature-Based Architecture This project follows a **Feature-Based Architecture** pattern, organizing code by business features rather than technical layers. This approach","url":"../feature-based-readme/index.html"},{"title":"Hexagonal Architecture (Ports & Adapters) in Angular","track":"Hexagonal Architecture (Ports & Adapters)","text":"# Hexagonal Architecture (Ports & Adapters) in Angular This project demonstrates **Hexagonal Architecture** (also known as **Ports & Adapters**) in Angular, where the core business","url":"../hexagonal-architecture-ports-adapters-readme/index.html"},{"title":"Angular Architecture Interview Guide 🏗️","track":"Overview","text":"# Angular Architecture Interview Guide 🏗️ This guide covers advanced **Angular Architecture** scenarios, specifically designed for technical interviews. It focuses on structural p","url":"../interview-questions/index.html"},{"title":"Micro-Frontend Architecture with Module Federation","track":"Micro-Frontend","text":"# Micro-Frontend Architecture with Module Federation This project demonstrates a complete **Micro-Frontend (MFE) Architecture** using Angular and Webpack Module Federation, enablin","url":"../micro-frontend-readme/index.html"},{"title":"Angular Module-Based Architecture","track":"Module-Based","text":"# Angular Module-Based Architecture A complete Angular application structure following the **Module-Based Architecture** pattern. This architecture organizes code by feature module","url":"./index.html"},{"title":"Angular MVVM Architecture","track":"MVVM","text":"# Angular MVVM Architecture This project follows a strict **Model-View-ViewModel (MVVM)** architecture pattern, organized to ensure scalability, maintainability, and clear separati","url":"../mvvm-readme/index.html"},{"title":"Angular Reactive Architecture with NgRx","track":"Reactive Architecture","text":"# Angular Reactive Architecture with NgRx This project demonstrates a **Reactive Architecture** using NgRx for comprehensive state management, following the Redux pattern with Angu","url":"../reactive-architecture-readme/index.html"},{"title":"Angular Architecture Lab","track":"Overview","text":"# Angular Architecture Lab Welcome to the Angular Architecture repository. This guide explains the frontend architecture styles implemented in this lab, from component responsibili","url":"../readme/index.html"},{"title":"Smart-Dumb (Container-Presentational) Architecture","track":"Smart Dumb","text":"# Smart-Dumb (Container-Presentational) Architecture This project demonstrates the **Smart-Dumb** (also known as **Container-Presentational**) architecture pattern in Angular, sepa","url":"../smart-dumb-readme/index.html"}];</script>
+  <script src="../../assets/site.js"></script>
+</body>
+</html>

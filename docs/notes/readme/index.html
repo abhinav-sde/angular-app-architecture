@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#06080e" />
+  <meta name="description" content="Angular Architecture Lab" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/site.css" />
+  <title>Angular Architecture Lab — Angular Architecture</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="../../index.html">
+        <span class="brand-logo-icon" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-title">Angular Architecture</span>
+          <span class="brand-tagline">Features · State · Micro-frontends</span>
+        </span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="../../tracks/clean-architecture/index.html" title="Clean Architecture">T1</a></li><li><a class="nav-link" href="../../tracks/core-shared/index.html" title="Core-Shared">T2</a></li><li><a class="nav-link" href="../../tracks/facade/index.html" title="Facade">T3</a></li><li><a class="nav-link" href="../../tracks/feature-based/index.html" title="Feature-Based">T4</a></li><li><a class="nav-link" href="../../tracks/hexagonal-architecture-ports-adapters/index.html" title="Hexagonal Architecture (Ports &amp; Adapters)">T5</a></li><li><a class="nav-link active" href="../../tracks/overview/index.html" title="Overview">T6</a></li><li><a class="nav-link" href="../../tracks/micro-frontend/index.html" title="Micro-Frontend">T7</a></li><li><a class="nav-link" href="../../tracks/module-based/index.html" title="Module-Based">T8</a></li><li><a class="nav-link" href="../../tracks/mvvm/index.html" title="MVVM">T9</a></li><li><a class="nav-link" href="../../tracks/reactive-architecture/index.html" title="Reactive Architecture">T10</a></li><li><a class="nav-link" href="../../tracks/smart-dumb/index.html" title="Smart Dumb">T11</a></li>
+          <li><a class="nav-link" href="../../guide.html">Guide</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="search-trigger-btn" type="button" data-open-search aria-label="Search notes">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="search-label">Search</span>
+          <kbd class="search-kbd">Ctrl K</kbd>
+        </button>
+        <button id="mobile-nav-toggle" class="mobile-nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div id="mobile-nav-backdrop" class="mobile-nav-backdrop" hidden></div>
+  <nav id="mobile-nav-panel" class="mobile-nav-panel" hidden>
+    <div class="mobile-nav-header">
+      <span>Navigate</span>
+      <button id="mobile-nav-close" class="mobile-nav-close" type="button" aria-label="Close menu">✕</button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a class="mobile-nav-link" href="../../index.html">Home</a></li>
+      <li><a class="mobile-nav-link" href="../../tracks/clean-architecture/index.html">Clean Architecture</a></li><li><a class="mobile-nav-link" href="../../tracks/core-shared/index.html">Core-Shared</a></li><li><a class="mobile-nav-link" href="../../tracks/facade/index.html">Facade</a></li><li><a class="mobile-nav-link" href="../../tracks/feature-based/index.html">Feature-Based</a></li><li><a class="mobile-nav-link" href="../../tracks/hexagonal-architecture-ports-adapters/index.html">Hexagonal Architecture (Ports &amp; Adapters)</a></li><li><a class="mobile-nav-link active" href="../../tracks/overview/index.html">Overview</a></li><li><a class="mobile-nav-link" href="../../tracks/micro-frontend/index.html">Micro-Frontend</a></li><li><a class="mobile-nav-link" href="../../tracks/module-based/index.html">Module-Based</a></li><li><a class="mobile-nav-link" href="../../tracks/mvvm/index.html">MVVM</a></li><li><a class="mobile-nav-link" href="../../tracks/reactive-architecture/index.html">Reactive Architecture</a></li><li><a class="mobile-nav-link" href="../../tracks/smart-dumb/index.html">Smart Dumb</a></li>
+      <li><a class="mobile-nav-link" href="../../guide.html">Guide</a></li>
+    </ul>
+  </nav>
+  <main class="wrap">
+    <p class="breadcrumb-nav"><a href="../../index.html">Home</a> / <a href="../../tracks/overview/index.html">Overview</a> / <span>Angular Architecture Lab</span></p>
+        <article class="prose"><h1 id="angular-architecture-lab">Angular Architecture Lab</h1>
+<p>Welcome to the Angular Architecture repository. This guide explains the frontend architecture styles implemented in this lab, from component responsibility splits to micro-frontends.</p>
+<h2 id="table-of-contents">Table of Contents</h2>
+<h3 id="1-why-architecture-matters">1. Why Architecture Matters</h3>
+<ul>
+<li>1.1 <a href="#11-what-problem-does-angular-architecture-solve">What problem does Angular architecture solve?</a></li>
+<li>1.2 <a href="#12-how-do-you-choose-a-style">How do you choose a style?</a></li>
+</ul>
+<h3 id="2-component-feature-structure">2. Component &amp; Feature Structure</h3>
+<ul>
+<li>2.1 <a href="#21-smart-dumb-components">Smart-Dumb components</a></li>
+<li>2.2 <a href="#22-core-shared-layout">Core-Shared layout</a></li>
+<li>2.3 <a href="#23-feature-based-modules">Feature-based modules</a></li>
+<li>2.4 <a href="#24-module-based-architecture">Module-based architecture</a></li>
+<li>2.5 <a href="#25-facade-pattern">Facade pattern</a></li>
+<li>2.6 <a href="#26-mvvm-in-angular">MVVM in Angular</a></li>
+</ul>
+<h3 id="3-state-clean-boundaries">3. State &amp; Clean Boundaries</h3>
+<ul>
+<li>3.1 <a href="#31-reactive-architecture">Reactive architecture</a></li>
+<li>3.2 <a href="#32-clean-architecture-in-angular">Clean Architecture in Angular</a></li>
+<li>3.3 <a href="#33-hexagonal-architecture">Hexagonal Architecture</a></li>
+</ul>
+<h3 id="4-scale-out-frontend">4. Scale-Out Frontend</h3>
+<ul>
+<li>4.1 <a href="#41-micro-frontends">Micro-frontends</a></li>
+</ul>
+<h3 id="5-study-tracks-in-this-repo">5. Study Tracks in This Repo</h3>
+<ul>
+<li>5.1 <a href="#51-topic-index">Topic index</a></li>
+</ul>
+<hr />
+<h2 id="1-why-architecture-matters">1. Why Architecture Matters</h2>
+<h3 id="1-1-what-problem-does-angular-architecture-solve">1.1 What problem does Angular architecture solve?</h3>
+<ul>
+<li>Large Angular apps fail when every component fetches data, holds state, and renders UI.</li>
+<li>Architecture sets boundaries for features, shared code, and side effects.</li>
+</ul>
+<h3 id="1-2-how-do-you-choose-a-style">1.2 How do you choose a style?</h3>
+<ul>
+<li>Small app: feature folders plus smart/dumb components.</li>
+<li>Growing app: core/shared + feature modules or standalone routes.</li>
+<li>Multi-team app: micro-frontends only when independent deploy is a real requirement.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="2-component-feature-structure">2. Component &amp; Feature Structure</h2>
+<h3 id="2-1-smart-dumb-components">2.1 Smart-Dumb components</h3>
+<ul>
+<li>Smart/container components fetch data and handle events.</li>
+<li>Dumb/presentational components receive <code>@Input</code> and emit <code>@Output</code>.</li>
+<li>See <a href="./Smart%20Dumb/README.md">Smart Dumb</a>.</li>
+</ul>
+<h3 id="2-2-core-shared-layout">2.2 Core-Shared layout</h3>
+<ul>
+<li><strong>Core</strong>: singleton services, interceptors, guards. Import once.</li>
+<li><strong>Shared</strong>: reusable UI, pipes, and directives. Import in features as needed.</li>
+<li>See <a href="./Core-Shared/README.md">Core-Shared</a>.</li>
+</ul>
+<h3 id="2-3-feature-based-modules">2.3 Feature-based modules</h3>
+<ul>
+<li>Each feature owns its pages, components, and routes.</li>
+<li>Vertical slices keep product changes local.</li>
+<li>See <a href="./Feature-Based/README.md">Feature-Based</a>.</li>
+</ul>
+<h3 id="2-4-module-based-architecture">2.4 Module-based architecture</h3>
+<ul>
+<li>Classic NgModule grouping: core, shared, layout, and feature modules with lazy routes.</li>
+<li>See <a href="./Module-Based/README.md">Module-Based</a>.</li>
+</ul>
+<h3 id="2-5-facade-pattern">2.5 Facade pattern</h3>
+<ul>
+<li>A facade hides store or service complexity behind a small API for components.</li>
+<li>See <a href="./Facade/README.md">Facade</a>.</li>
+</ul>
+<h3 id="2-6-mvvm-in-angular">2.6 MVVM in Angular</h3>
+<ul>
+<li>View binds to a ViewModel. The ViewModel exposes state and commands.</li>
+<li>See <a href="./MVVM/README.md">MVVM</a>.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="3-state-clean-boundaries">3. State &amp; Clean Boundaries</h2>
+<h3 id="3-1-reactive-architecture">3.1 Reactive architecture</h3>
+<ul>
+<li>State flows as streams, often with NgRx or services plus RxJS.</li>
+<li>Components subscribe through the <code>async</code> pipe or signals.</li>
+<li>See <a href="./Reactive%20Architecture/README.md">Reactive Architecture</a>.</li>
+</ul>
+<h3 id="3-2-clean-architecture-in-angular">3.2 Clean Architecture in Angular</h3>
+<ul>
+<li>Domain and use cases stay independent of Angular UI and HTTP details.</li>
+<li>UI calls use cases. Infrastructure implements repositories.</li>
+<li>See <a href="./Clean%20Architecture/README.md">Clean Architecture</a>.</li>
+</ul>
+<h3 id="3-3-hexagonal-architecture">3.3 Hexagonal Architecture</h3>
+<ul>
+<li>Ports define what the app needs. Adapters implement HTTP, storage, or mocks.</li>
+<li>See <a href="./Hexagonal%20Architecture%20%28Ports%20%26%20Adapters%29/README.md">Hexagonal Architecture</a>.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="4-scale-out-frontend">4. Scale-Out Frontend</h2>
+<h3 id="4-1-micro-frontends">4.1 Micro-frontends</h3>
+<ul>
+<li>Independently built and deployed frontends composed in a shell.</li>
+<li>This lab uses Module Federation: shell, products, orders, and auth remotes.</li>
+<li>See <a href="./Micro-Frontend/README.md">Micro-Frontend</a>.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="5-study-tracks-in-this-repo">5. Study Tracks in This Repo</h2>
+<h3 id="5-1-topic-index">5.1 Topic index</h3>
+<ul>
+<li>Architecture folders listed above.</li>
+<li><a href="./Interview-Questions.md">Interview Questions</a></li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<p>Personal Project by Abhinav Jha</p></article>
+        <div class="pager">
+          <a href="../reactive-architecture-readme/index.html">← Angular Reactive Architecture with NgRx</a>
+          <a href="../smart-dumb-readme/index.html">Smart-Dumb (Container-Presentational) Architecture →</a>
+        </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p>Angular Architecture is a study series. Open a track, read the notes, then practice the questions aloud.</p></div>
+  </footer>
+  <div id="search-modal" class="search-modal-backdrop" aria-hidden="true">
+    <div class="search-modal-panel">
+      <div class="search-input-wrapper">
+        <input id="search-input" class="search-input" type="text" placeholder="Search notes, tracks, questions…" />
+        <kbd class="search-kbd" id="search-close-btn">ESC</kbd>
+      </div>
+      <div id="search-results" class="search-results-list"></div>
+    </div>
+  </div>
+  <script>window.SITE_SEARCH = [{"title":"Clean Architecture in Angular","track":"Clean Architecture","text":"# Clean Architecture in Angular This project demonstrates **Clean Architecture** principles in Angular, organizing code into distinct layers with clear dependencies that flow inwar","url":"../clean-architecture-readme/index.html"},{"title":"Core-Shared Architecture in Angular","track":"Core-Shared","text":"# Core-Shared Architecture in Angular This project demonstrates the **Core-Shared Architecture** pattern in Angular, one of the most widely adopted organizational strategies that c","url":"../core-shared-readme/index.html"},{"title":"Angular Facade Architecture","track":"Facade","text":"# Angular Facade Architecture This project demonstrates the **Facade Pattern** in Angular, providing a simplified interface to complex state management systems and abstracting impl","url":"../facade-readme/index.html"},{"title":"Angular Feature-Based Architecture","track":"Feature-Based","text":"# Angular Feature-Based Architecture This project follows a **Feature-Based Architecture** pattern, organizing code by business features rather than technical layers. This approach","url":"../feature-based-readme/index.html"},{"title":"Hexagonal Architecture (Ports & Adapters) in Angular","track":"Hexagonal Architecture (Ports & Adapters)","text":"# Hexagonal Architecture (Ports & Adapters) in Angular This project demonstrates **Hexagonal Architecture** (also known as **Ports & Adapters**) in Angular, where the core business","url":"../hexagonal-architecture-ports-adapters-readme/index.html"},{"title":"Angular Architecture Interview Guide 🏗️","track":"Overview","text":"# Angular Architecture Interview Guide 🏗️ This guide covers advanced **Angular Architecture** scenarios, specifically designed for technical interviews. It focuses on structural p","url":"../interview-questions/index.html"},{"title":"Micro-Frontend Architecture with Module Federation","track":"Micro-Frontend","text":"# Micro-Frontend Architecture with Module Federation This project demonstrates a complete **Micro-Frontend (MFE) Architecture** using Angular and Webpack Module Federation, enablin","url":"../micro-frontend-readme/index.html"},{"title":"Angular Module-Based Architecture","track":"Module-Based","text":"# Angular Module-Based Architecture A complete Angular application structure following the **Module-Based Architecture** pattern. This architecture organizes code by feature module","url":"../module-based-readme/index.html"},{"title":"Angular MVVM Architecture","track":"MVVM","text":"# Angular MVVM Architecture This project follows a strict **Model-View-ViewModel (MVVM)** architecture pattern, organized to ensure scalability, maintainability, and clear separati","url":"../mvvm-readme/index.html"},{"title":"Angular Reactive Architecture with NgRx","track":"Reactive Architecture","text":"# Angular Reactive Architecture with NgRx This project demonstrates a **Reactive Architecture** using NgRx for comprehensive state management, following the Redux pattern with Angu","url":"../reactive-architecture-readme/index.html"},{"title":"Angular Architecture Lab","track":"Overview","text":"# Angular Architecture Lab Welcome to the Angular Architecture repository. This guide explains the frontend architecture styles implemented in this lab, from component responsibili","url":"./index.html"},{"title":"Smart-Dumb (Container-Presentational) Architecture","track":"Smart Dumb","text":"# Smart-Dumb (Container-Presentational) Architecture This project demonstrates the **Smart-Dumb** (also known as **Container-Presentational**) architecture pattern in Angular, sepa","url":"../smart-dumb-readme/index.html"}];</script>
+  <script src="../../assets/site.js"></script>
+</body>
+</html>

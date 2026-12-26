@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#06080e" />
+  <meta name="description" content="Angular Facade Architecture" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/site.css" />
+  <title>Angular Facade Architecture — Angular Architecture</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="../../index.html">
+        <span class="brand-logo-icon" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-title">Angular Architecture</span>
+          <span class="brand-tagline">Features · State · Micro-frontends</span>
+        </span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="../../tracks/clean-architecture/index.html" title="Clean Architecture">T1</a></li><li><a class="nav-link" href="../../tracks/core-shared/index.html" title="Core-Shared">T2</a></li><li><a class="nav-link active" href="../../tracks/facade/index.html" title="Facade">T3</a></li><li><a class="nav-link" href="../../tracks/feature-based/index.html" title="Feature-Based">T4</a></li><li><a class="nav-link" href="../../tracks/hexagonal-architecture-ports-adapters/index.html" title="Hexagonal Architecture (Ports &amp; Adapters)">T5</a></li><li><a class="nav-link" href="../../tracks/overview/index.html" title="Overview">T6</a></li><li><a class="nav-link" href="../../tracks/micro-frontend/index.html" title="Micro-Frontend">T7</a></li><li><a class="nav-link" href="../../tracks/module-based/index.html" title="Module-Based">T8</a></li><li><a class="nav-link" href="../../tracks/mvvm/index.html" title="MVVM">T9</a></li><li><a class="nav-link" href="../../tracks/reactive-architecture/index.html" title="Reactive Architecture">T10</a></li><li><a class="nav-link" href="../../tracks/smart-dumb/index.html" title="Smart Dumb">T11</a></li>
+          <li><a class="nav-link" href="../../guide.html">Guide</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="search-trigger-btn" type="button" data-open-search aria-label="Search notes">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="search-label">Search</span>
+          <kbd class="search-kbd">Ctrl K</kbd>
+        </button>
+        <button id="mobile-nav-toggle" class="mobile-nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div id="mobile-nav-backdrop" class="mobile-nav-backdrop" hidden></div>
+  <nav id="mobile-nav-panel" class="mobile-nav-panel" hidden>
+    <div class="mobile-nav-header">
+      <span>Navigate</span>
+      <button id="mobile-nav-close" class="mobile-nav-close" type="button" aria-label="Close menu">✕</button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a class="mobile-nav-link" href="../../index.html">Home</a></li>
+      <li><a class="mobile-nav-link" href="../../tracks/clean-architecture/index.html">Clean Architecture</a></li><li><a class="mobile-nav-link" href="../../tracks/core-shared/index.html">Core-Shared</a></li><li><a class="mobile-nav-link active" href="../../tracks/facade/index.html">Facade</a></li><li><a class="mobile-nav-link" href="../../tracks/feature-based/index.html">Feature-Based</a></li><li><a class="mobile-nav-link" href="../../tracks/hexagonal-architecture-ports-adapters/index.html">Hexagonal Architecture (Ports &amp; Adapters)</a></li><li><a class="mobile-nav-link" href="../../tracks/overview/index.html">Overview</a></li><li><a class="mobile-nav-link" href="../../tracks/micro-frontend/index.html">Micro-Frontend</a></li><li><a class="mobile-nav-link" href="../../tracks/module-based/index.html">Module-Based</a></li><li><a class="mobile-nav-link" href="../../tracks/mvvm/index.html">MVVM</a></li><li><a class="mobile-nav-link" href="../../tracks/reactive-architecture/index.html">Reactive Architecture</a></li><li><a class="mobile-nav-link" href="../../tracks/smart-dumb/index.html">Smart Dumb</a></li>
+      <li><a class="mobile-nav-link" href="../../guide.html">Guide</a></li>
+    </ul>
+  </nav>
+  <main class="wrap">
+    <p class="breadcrumb-nav"><a href="../../index.html">Home</a> / <a href="../../tracks/facade/index.html">Facade</a> / <span>Angular Facade Architecture</span></p>
+        <article class="prose"><h1 id="angular-facade-architecture">Angular Facade Architecture</h1>
+<p>This project demonstrates the <strong>Facade Pattern</strong> in Angular, providing a simplified interface to complex state management systems and abstracting implementation details from components.</p>
+<h2 id="table-of-contents">Table of Contents</h2>
+<ul>
+<li><a href="#architecture-overview">Architecture Overview</a></li>
+<li><a href="#key-concepts">Key Concepts</a></li>
+<li><a href="#when-to-use-this-architecture">When to Use This Architecture</a></li>
+<li><a href="#benefits--drawbacks">Benefits &amp; Drawbacks</a></li>
+<li><a href="#project-structure">Project Structure</a></li>
+<li><a href="#facade-pattern-deep-dive">Facade Pattern Deep Dive</a></li>
+<li><a href="#getting-started">Getting Started</a></li>
+<li><a href="#code-examples">Code Examples</a></li>
+<li><a href="#best-practices">Best Practices</a></li>
+<li><a href="#testing-approach">Testing Approach</a></li>
+<li><a href="#further-reading">Further Reading</a></li>
+</ul>
+<h2 id="architecture-overview">Architecture Overview</h2>
+<p>The Facade Pattern provides a <strong>unified, simplified API</strong> that hides complex subsystems. In Angular applications, Facades sit between components and state management (NgRx, Signals, Services), offering several benefits:</p>
+<ol>
+<li><strong>Abstraction</strong> - Components don't need to know about Actions, Reducers, or Selectors</li>
+<li><strong>Simplified API</strong> - One service with clear methods instead of dispatching actions</li>
+<li><strong>Flexibility</strong> - Swap state management libraries without changing components</li>
+<li><strong>Testability</strong> - Easy to mock the Facade in tests</li>
+</ol>
+<h3 id="visual-representation">Visual Representation</h3>
+<pre><code>┌─────────────────────────────────────────────┐
+│          Components (View Layer)            │
+│   - ProductListComponent                    │
+│   - ProductDetailsComponent                 │
+└──────────────────┬──────────────────────────┘
+                   │ Simple API calls
+                   │ (facade.loadProducts())
+                   ▼
+┌─────────────────────────────────────────────┐
+│        Facade (Abstraction Layer)           │
+│   - products$: Observable&lt;Product[]&gt;        │
+│   - loadProducts(): void                    │
+│   - createProduct(product): void            │
+└──────────────────┬──────────────────────────┘
+                   │ Complex state management
+                   ▼
+┌─────────────────────────────────────────────┐
+│      State Management (NgRx/Signals)        │
+│   - Store / Signal Store                    │
+│   - Actions, Reducers, Effects              │
+│   - Selectors                               │
+└─────────────────────────────────────────────┘
+                   │
+                   ▼
+┌─────────────────────────────────────────────┐
+│        Services (Data Layer)                │
+│   - HTTP Services, API Calls                │
+└─────────────────────────────────────────────┘</code></pre>
+<p><strong>Without Facade:</strong></p>
+<pre><code>// Component knows about NgRx internals
+this.store.dispatch(ProductsActions.loadProducts());
+this.products$ = this.store.select(selectAllProducts);</code></pre>
+<p><strong>With Facade:</strong></p>
+<pre><code>// Component uses simple API
+this.facade.loadProducts();
+this.products$ = this.facade.products$;</code></pre>
+<h2 id="key-concepts">Key Concepts</h2>
+<h3 id="1-the-facade-pattern">1. <strong>The Facade Pattern</strong></h3>
+<p>A structural design pattern that provides a simplified interface to a complex subsystem. The Facade doesn't hide the subsystem but provides an easier way to access it.</p>
+<h3 id="2-separation-of-concerns">2. <strong>Separation of Concerns</strong></h3>
+<ul>
+<li><strong>Components</strong> - Focus on presentation</li>
+<li><strong>Facade</strong> - Orchestrates state operations</li>
+<li><strong>State Management</strong> - Handles data flow</li>
+<li><strong>Services</strong> - Manages API calls</li>
+</ul>
+<h3 id="3-observable-streams">3. <strong>Observable Streams</strong></h3>
+<p>Facades expose Observable streams that components can subscribe to, maintaining reactive data flow.</p>
+<h3 id="4-command-methods">4. <strong>Command Methods</strong></h3>
+<p>Facades provide command methods (e.g., <code>loadProducts()</code>, <code>updateProduct()</code>) that trigger state changes.</p>
+<h2 id="when-to-use-this-architecture">When to Use This Architecture</h2>
+<p>✅ <strong>Best suited for:</strong></p>
+<ul>
+<li>Applications using complex state management (NgRx, Akita, NGXS)</li>
+<li>Teams with mixed experience levels (Facade simplifies for junior devs)</li>
+<li>Large applications with multiple features needing consistent patterns</li>
+<li>Projects requiring flexibility to swap state management solutions</li>
+<li>Applications with complex business logic</li>
+<li>When you want to hide implementation details from components</li>
+</ul>
+<p>✅ <strong>Ideal scenarios:</strong></p>
+<ul>
+<li>E-commerce platforms with complex product/cart state</li>
+<li>Enterprise dashboards with multiple data sources</li>
+<li>Applications with real-time data synchronization</li>
+<li>Projects with strict testing requirements</li>
+</ul>
+<p>❌ <strong>Avoid when:</strong></p>
+<ul>
+<li>Building simple CRUD apps (overhead not justified)</li>
+<li>Using only local component state</li>
+<li>Team is unfamiliar with reactive programming</li>
+<li>Rapid prototyping where architecture may change frequently</li>
+</ul>
+<h2 id="benefits-drawbacks">Benefits &amp; Drawbacks</h2>
+<h3 id="benefits">✅ Benefits</h3>
+<div class="table-wrap"><table><thead><tr><th>Benefit</th><th>Description</th></tr></thead><tbody>
+<tr><td><strong>Simplified Component Code</strong></td><td>Components don't need to know about Actions, Reducers, Effects</td></tr>
+<tr><td><strong>Consistent API</strong></td><td>All features use the same pattern</td></tr>
+<tr><td><strong>Easy to Test</strong></td><td>Mock the Facade instead of Store + Selectors + Actions</td></tr>
+<tr><td><strong>Flexibility</strong></td><td>Swap NgRx for Signals without changing components</td></tr>
+<tr><td><strong>Better Onboarding</strong></td><td>New developers use simple API, don't need NgRx expertise</td></tr>
+<tr><td><strong>Encapsulation</strong></td><td>Hides complex state logic</td></tr>
+<tr><td><strong>Reusability</strong></td><td>Facades can be reused across multiple components</td></tr>
+</tbody></table></div>
+<h3 id="drawbacks">❌ Drawbacks</h3>
+<div class="table-wrap"><table><thead><tr><th>Drawback</th><th>Description</th></tr></thead><tbody>
+<tr><td><strong>Additional Layer</strong></td><td>More files and abstraction</td></tr>
+<tr><td><strong>Memory Concerns</strong></td><td>Multiple subscriptions if not careful</td></tr>
+<tr><td><strong>Learning Curve</strong></td><td>Team needs to understand when to use Facades</td></tr>
+<tr><td><strong>Potential Duplication</strong></td><td>Facade methods might mirror store actions</td></tr>
+<tr><td><strong>Over-Abstraction</strong></td><td>Can hide too much, making debugging harder</td></tr>
+</tbody></table></div>
+<h2 id="project-structure">Project Structure</h2>
+<pre><code>src/
+└── app/
+    ├── core/                  # Singleton services, guards, interceptors (loaded once)
+    │   ├── guards/
+    │   ├── interceptors/
+    │   └── services/
+    │
+    ├── shared/                # Reusable components, pipes, directives (imported by features)
+    │   ├── components/
+    │   ├── pipes/
+    │   └── directives/
+    │
+    ├── features/              # Feature modules
+    │   ├── products/
+    │   │   ├── products.routes.ts
+    │   │   │
+    │   │   ├── containers/    # Smart Components (interact with Facade)
+    │   │   │   └── product-page/
+    │   │   │       ├── product-page.component.ts
+    │   │   │       ├── product-page.component.html
+    │   │   │       └── product-page.component.scss
+    │   │   │
+    │   │   ├── components/    # Dumb Components (presentational only)
+    │   │   │   ├── product-card/
+    │   │   │   ├── product-list/
+    │   │   │   └── product-filter/
+    │   │   │
+    │   │   ├── state/         # State Management
+    │   │   │   ├── products.facade.ts      # ⭐ FACADE (main entry point for components)
+    │   │   │   ├── products.store.ts       # State container (Signals/Store)
+    │   │   │   ├── products.actions.ts     # NgRx Actions (optional)
+    │   │   │   ├── products.reducer.ts     # NgRx Reducer (optional)
+    │   │   │   ├── products.effects.ts     # NgRx Effects (optional)
+    │   │   │   ├── products.selectors.ts   # NgRx Selectors (optional)
+    │   │   │   └── index.ts
+    │   │   │
+    │   │   ├── services/      # Data services (HTTP calls)
+    │   │   │   ├── products.service.ts
+    │   │   │   └── products-api.service.ts
+    │   │   │
+    │   │   ├── models/        # Interfaces and Types
+    │   │   │   ├── product.model.ts
+    │   │   │   └── product-filter.model.ts
+    │   │   │
+    │   │   └── utils/         # Helper functions and validators
+    │   │       ├── product.helpers.ts
+    │   │       └── product.validators.ts
+    │   │
+    │   └── orders/            # Another feature module
+    │       ├── orders.routes.ts
+    │       ├── containers/
+    │       ├── components/
+    │       ├── state/
+    │       │   ├── orders.facade.ts
+    │       │   └── orders.store.ts
+    │       ├── services/
+    │       └── models/
+    │
+    ├── layout/                # Layout components (shell)
+    │   ├── header/
+    │   ├── sidebar/
+    │   └── footer/
+    │
+    ├── assets/                # Static assets (images, fonts)
+    └── environments/          # Environment configuration</code></pre>
+<h2 id="facade-pattern-deep-dive">Facade Pattern Deep Dive</h2>
+<h3 id="anatomy-of-a-facade">Anatomy of a Facade</h3>
+<p>A typical Facade service includes:</p>
+<ol>
+<li><strong>Observable Streams</strong> - Expose data (e.g., <code>products$</code>, <code>loading$</code>, <code>error$</code>)</li>
+<li><strong>Command Methods</strong> - Trigger operations (e.g., <code>loadProducts()</code>, <code>createProduct()</code>)</li>
+<li><strong>Query Methods</strong> - Get specific data (e.g., <code>getProductById()</code>)</li>
+<li><strong>Computed Properties</strong> - Derived state (e.g., <code>selectedProduct$</code>)</li>
+</ol>
+<h3 id="facade-responsibilities">Facade Responsibilities</h3>
+<p>✅ <strong>What a Facade SHOULD do:</strong></p>
+<ul>
+<li>Expose Observable streams from the store</li>
+<li>Provide methods to dispatch actions</li>
+<li>Combine multiple selectors</li>
+<li>Handle complex queries</li>
+<li>Provide computed/derived state</li>
+<li>Orchestrate multiple stores if needed</li>
+</ul>
+<p>❌ <strong>What a Facade SHOULD NOT do:</strong></p>
+<ul>
+<li>Contain business logic (that goes in services/reducers)</li>
+<li>Make HTTP calls directly (delegate to services)</li>
+<li>Manipulate data (that's reducer's job)</li>
+<li>Have too many responsibilities</li>
+</ul>
+<h3 id="facade-with-different-state-solutions">Facade with Different State Solutions</h3>
+<h4 id="option-1-ngrx">Option 1: NgRx</h4>
+<pre><code>@Injectable()
+export class ProductsFacade {
+  products$ = this.store.select(selectAllProducts);
+  
+  loadProducts() {
+    this.store.dispatch(ProductsActions.loadProducts());
+  }
+}</code></pre>
+<h4 id="option-2-component-store-ngrx">Option 2: Component Store (NgRx)</h4>
+<pre><code>@Injectable()
+export class ProductsFacade extends ComponentStore&lt;ProductsState&gt; {
+  readonly products$ = this.select(state =&gt; state.products);
+  
+  readonly loadProducts = this.effect((trigger$) =&gt;
+    trigger$.pipe(
+      switchMap(() =&gt; this.productsService.getAll())
+    )
+  );
+}</code></pre>
+<h4 id="option-3-signals-angular-16">Option 3: Signals (Angular 16+)</h4>
+<pre><code>@Injectable()
+export class ProductsFacade {
+  private store = inject(ProductsStore); // Signal store
+  
+  products = this.store.products;
+  loading = this.store.loading;
+  
+  loadProducts() {
+    this.store.loadProducts();
+  }
+}</code></pre>
+<h2 id="getting-started">Getting Started</h2>
+<h3 id="prerequisites">Prerequisites</h3>
+<ul>
+<li>Node.js 16.x or higher</li>
+<li>npm 8.x or higher</li>
+<li>Angular CLI 17.x or higher</li>
+<li>Understanding of:</li>
+<li>RxJS and Observables</li>
+<li>Angular services and dependency injection</li>
+<li>State management concepts (optional)</li>
+</ul>
+<h3 id="installation">Installation</h3>
+<pre><code>cd &quot;d:\Angular Architecture\Facade&quot;
+npm install</code></pre>
+<h3 id="running-the-application">Running the Application</h3>
+<pre><code>npm start
+# Navigate to http://localhost:4200/</code></pre>
+<h3 id="running-tests">Running Tests</h3>
+<pre><code>npm test
+npm run test:coverage</code></pre>
+<h3 id="building">Building</h3>
+<pre><code>npm run build</code></pre>
+<h2 id="code-examples">Code Examples</h2>
+<h3 id="example-1-complete-facade-with-ngrx">Example 1: Complete Facade with NgRx</h3>
+<pre><code>// state/products.facade.ts
+import { Injectable } from '@angular/core';
+import { Store } from '@ngrx/store';
+import { Observable } from 'rxjs';
+import { Product } from '../models/product.model';
+import * as ProductsActions from './products.actions';
+import * as ProductsSelectors from './products.selectors';
+
+@Injectable({ providedIn: 'root' })
+export class ProductsFacade {
+  // Observable Streams (Data)
+  products$: Observable&lt;Product[]&gt; = this.store.select(
+    ProductsSelectors.selectAllProducts
+  );
+  
+  loading$: Observable&lt;boolean&gt; = this.store.select(
+    ProductsSelectors.selectProductsLoading
+  );
+  
+  error$: Observable&lt;string | null&gt; = this.store.select(
+    ProductsSelectors.selectProductsError
+  );
+  
+  selectedProduct$: Observable&lt;Product | null&gt; = this.store.select(
+    ProductsSelectors.selectSelectedProduct
+  );
+
+  constructor(private store: Store) {}
+
+  // Command Methods (Actions)
+  loadProducts(): void {
+    this.store.dispatch(ProductsActions.loadProducts());
+  }
+
+  loadProduct(id: string): void {
+    this.store.dispatch(ProductsActions.loadProduct({ id }));
+  }
+
+  createProduct(product: Product): void {
+    this.store.dispatch(ProductsActions.createProduct({ product }));
+  }
+
+  updateProduct(id: string, changes: Partial&lt;Product&gt;): void {
+    this.store.dispatch(ProductsActions.updateProduct({ id, changes }));
+  }
+
+  deleteProduct(id: string): void {
+    this.store.dispatch(ProductsActions.deleteProduct({ id }));
+  }
+
+  selectProduct(id: string): void {
+    this.store.dispatch(ProductsActions.selectProduct({ id }));
+  }
+
+  clearSelection(): void {
+    this.store.dispatch(ProductsActions.clearSelection());
+  }
+
+  // Query Methods
+  getProductById(id: string): Observable&lt;Product | undefined&gt; {
+    return this.store.select(ProductsSelectors.selectProductById(id));
+  }
+}</code></pre>
+<h3 id="example-2-smart-component-using-facade">Example 2: Smart Component Using Facade</h3>
+<pre><code>// containers/product-page/product-page.component.ts
+import { Component, OnInit } from '@angular/core';
+import { ProductsFacade } from '../../state/products.facade';
+import { Product } from '../../models/product.model';
+
+@Component({
+  selector: 'app-product-page',
+  template: `
+    &lt;div class=&quot;product-page&quot;&gt;
+      &lt;h1&gt;Products&lt;/h1&gt;
+      
+      &lt;!-- Loading indicator --&gt;
+      &lt;app-loader *ngIf=&quot;loading$ | async&quot;&gt;&lt;/app-loader&gt;
+      
+      &lt;!-- Error message --&gt;
+      &lt;app-error *ngIf=&quot;error$ | async as error&quot; [message]=&quot;error&quot;&gt;&lt;/app-error&gt;
+      
+      &lt;!-- Product list --&gt;
+      &lt;app-product-list
+        [products]=&quot;products$ | async&quot;
+        (productSelected)=&quot;onProductSelected($event)&quot;
+        (productDeleted)=&quot;onProductDeleted($event)&quot;&gt;
+      &lt;/app-product-list&gt;
+      
+      &lt;!-- Selected product details --&gt;
+      &lt;app-product-details
+        *ngIf=&quot;selectedProduct$ | async as product&quot;
+        [product]=&quot;product&quot;
+        (productUpdated)=&quot;onProductUpdated($event)&quot;&gt;
+      &lt;/app-product-details&gt;
+    &lt;/div&gt;
+  `
+})
+export class ProductPageComponent implements OnInit {
+  // Expose facade streams
+  products$ = this.facade.products$;
+  loading$ = this.facade.loading$;
+  error$ = this.facade.error$;
+  selectedProduct$ = this.facade.selectedProduct$;
+
+  constructor(private facade: ProductsFacade) {}
+
+  ngOnInit(): void {
+    this.facade.loadProducts();
+  }
+
+  onProductSelected(id: string): void {
+    this.facade.selectProduct(id);
+  }
+
+  onProductDeleted(id: string): void {
+    this.facade.deleteProduct(id);
+  }
+
+  onProductUpdated(product: Product): void {
+    this.facade.updateProduct(product.id, product);
+  }
+}</code></pre>
+<h3 id="example-3-facade-with-signal-store">Example 3: Facade with Signal Store</h3>
+<pre><code>// state/products.facade.ts (using Angular Signals)
+import { Injectable, computed, signal } from '@angular/core';
+import { ProductsService } from '../services/products.service';
+import { Product } from '../models/product.model';
+
+interface ProductsState {
+  products: Product[];
+  loading: boolean;
+  error: string | null;
+  selectedId: string | null;
+}
+
+@Injectable({ providedIn: 'root' })
+export class ProductsFacade {
+  // Private state
+  private state = signal&lt;ProductsState&gt;({
+    products: [],
+    loading: false,
+    error: null,
+    selectedId: null
+  });
+
+  // Public signals (read-only)
+  products = computed(() =&gt; this.state().products);
+  loading = computed(() =&gt; this.state().loading);
+  error = computed(() =&gt; this.state().error);
+  selectedProduct = computed(() =&gt; {
+    const id = this.state().selectedId;
+    return this.state().products.find(p =&gt; p.id === id) ?? null;
+  });
+
+  constructor(private productsService: ProductsService) {}
+
+  // Command methods
+  async loadProducts(): Promise&lt;void&gt; {
+    this.state.update(s =&gt; ({ ...s, loading: true, error: null }));
+    
+    try {
+      const products = await this.productsService.getAll().toPromise();
+      this.state.update(s =&gt; ({ ...s, products, loading: false }));
+    } catch (error) {
+      this.state.update(s =&gt; ({ 
+        ...s, 
+        loading: false, 
+        error: 'Failed to load products' 
+      }));
+    }
+  }
+
+  selectProduct(id: string): void {
+    this.state.update(s =&gt; ({ ...s, selectedId: id }));
+  }
+
+  clearSelection(): void {
+    this.state.update(s =&gt; ({ ...s, selectedId: null }));
+  }
+}</code></pre>
+<h3 id="example-4-testing-a-facade">Example 4: Testing a Facade</h3>
+<pre><code>// products.facade.spec.ts
+import { TestBed } from '@angular/core/testing';
+import { provideMockStore, MockStore } from '@ngrx/store/testing';
+import { ProductsFacade } from './products.facade';
+import * as ProductsActions from './products.actions';
+import { Product } from '../models/product.model';
+
+describe('ProductsFacade', () =&gt; {
+  let facade: ProductsFacade;
+  let store: MockStore;
+  const initialState = { products: [] };
+
+  beforeEach(() =&gt; {
+    TestBed.configureTestingModule({
+      providers: [
+        ProductsFacade,
+        provideMockStore({ initialState })
+      ]
+    });
+
+    facade = TestBed.inject(ProductsFacade);
+    store = TestBed.inject(MockStore);
+    spyOn(store, 'dispatch');
+  });
+
+  it('should dispatch loadProducts action', () =&gt; {
+    facade.loadProducts();
+    expect(store.dispatch).toHaveBeenCalledWith(
+      ProductsActions.loadProducts()
+    );
+  });
+
+  it('should dispatch createProduct action with product', () =&gt; {
+    const product: Product = { id: '1', name: 'Test' };
+    facade.createProduct(product);
+    expect(store.dispatch).toHaveBeenCalledWith(
+      ProductsActions.createProduct({ product })
+    );
+  });
+});</code></pre>
+<h3 id="example-5-component-test-with-mocked-facade">Example 5: Component Test with Mocked Facade</h3>
+<pre><code>// product-page.component.spec.ts
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { of } from 'rxjs';
+import { ProductPageComponent } from './product-page.component';
+import { ProductsFacade } from '../../state/products.facade';
+
+describe('ProductPageComponent', () =&gt; {
+  let component: ProductPageComponent;
+  let fixture: ComponentFixture&lt;ProductPageComponent&gt;;
+  let mockFacade: jasmine.SpyObj&lt;ProductsFacade&gt;;
+
+  beforeEach(() =&gt; {
+    mockFacade = jasmine.createSpyObj('ProductsFacade', [
+      'loadProducts',
+      'selectProduct',
+      'deleteProduct'
+    ]);
+    
+    // Mock observable properties
+    mockFacade.products$ = of([]);
+    mockFacade.loading$ = of(false);
+    mockFacade.error$ = of(null);
+    mockFacade.selectedProduct$ = of(null);
+
+    TestBed.configureTestingModule({
+      declarations: [ProductPageComponent],
+      providers: [
+        { provide: ProductsFacade, useValue: mockFacade }
+      ]
+    });
+
+    fixture = TestBed.createComponent(ProductPageComponent);
+    component = fixture.componentInstance;
+  });
+
+  it('should load products on init', () =&gt; {
+    component.ngOnInit();
+    expect(mockFacade.loadProducts).toHaveBeenCalled();
+  });
+
+  it('should select product when clicked', () =&gt; {
+    component.onProductSelected('product-1');
+    expect(mockFacade.selectProduct).toHaveBeenCalledWith('product-1');
+  });
+});</code></pre>
+<h2 id="best-practices">Best Practices</h2>
+<h3 id="do">✅ DO</h3>
+<ol>
+<li><strong>One Facade per Feature</strong></li>
+</ol>
+<ul>
+<li>Each feature module should have its own Facade</li>
+<li>Don't create god facades that handle everything</li>
+</ul>
+<ol>
+<li><strong>Expose Observables, Not Values</strong></li>
+</ol>
+<p>   ```typescript</p>
+<p>   // ✅ Good</p>
+<p>   products$: Observable&lt;Product[]&gt;</p>
+<p>   // ❌ Bad</p>
+<p>   getProducts(): Product[]</p>
+<p>   ```</p>
+<ol>
+<li><strong>Keep Facades Thin</strong></li>
+</ol>
+<ul>
+<li>Facades should orchestrate, not implement</li>
+<li>Business logic goes in services/reducers</li>
+</ul>
+<ol>
+<li><strong>Name Methods Clearly</strong></li>
+</ol>
+<p>   ```typescript</p>
+<p>   loadProducts()      // Command</p>
+<p>   createProduct()     // Command</p>
+<p>   products$           // Observable stream</p>
+<p>   selectedProduct$    // Observable stream</p>
+<p>   ```</p>
+<ol>
+<li><strong>Use Type Safety</strong></li>
+</ol>
+<p>   ```typescript</p>
+<p>   createProduct(product: Product): void {</p>
+<p>     // TypeScript ensures correct type</p>
+<p>   }</p>
+<p>   ```</p>
+<ol>
+<li><strong>Provide in Root (Usually)</strong></li>
+</ol>
+<p>   ```typescript</p>
+<p>   @Injectable({ providedIn: 'root' })</p>
+<p>   ```</p>
+<h3 id="don-t">❌ DON'T</h3>
+<ol>
+<li><strong>Don't Put Business Logic in Facades</strong></li>
+</ol>
+<p>   ```typescript</p>
+<p>   // ❌ Bad - business logic in facade</p>
+<p>   calculateTotal(items: CartItem[]): number {</p>
+<p>     return items.reduce((sum, item) =&gt; sum + item.price * item.quantity, 0);</p>
+<p>   }</p>
+<p>   // ✅ Good - delegate to service</p>
+<p>   calculateTotal(items: CartItem[]): number {</p>
+<p>     return this.cartService.calculateTotal(items);</p>
+<p>   }</p>
+<p>   ```</p>
+<ol>
+<li><strong>Don't Make HTTP Calls in Facades</strong></li>
+</ol>
+<p>   ```typescript</p>
+<p>   // ❌ Bad</p>
+<p>   loadProducts() {</p>
+<p>     this.http.get('/api/products').subscribe(/<em> ... </em>/);</p>
+<p>   }</p>
+<p>   // ✅ Good</p>
+<p>   loadProducts() {</p>
+<p>     this.store.dispatch(ProductsActions.loadProducts());</p>
+<p>   }</p>
+<p>   ```</p>
+<ol>
+<li><strong>Don't Subscribe in Facades</strong></li>
+</ol>
+<p>   ```typescript</p>
+<p>   // ❌ Bad - creates memory leaks</p>
+<p>   loadProducts() {</p>
+<p>     this.products$.subscribe(products =&gt; {</p>
+<p>       // Do something</p>
+<p>     });</p>
+<p>   }</p>
+<p>   ```</p>
+<ol>
+<li><strong>Don't Expose Store Directly</strong></li>
+</ol>
+<p>   ```typescript</p>
+<p>   // ❌ Bad - defeats the purpose</p>
+<p>   constructor(public store: Store) {}</p>
+<p>   ```</p>
+<ol>
+<li><strong>Don't Create Circular Dependencies</strong></li>
+</ol>
+<ul>
+<li>Facades should depend on Store/Services</li>
+<li>Services should NOT depend on Facades</li>
+</ul>
+<h2 id="testing-approach">Testing Approach</h2>
+<h3 id="unit-testing-facades">Unit Testing Facades</h3>
+<pre><code>describe('ProductsFacade', () =&gt; {
+  it('should expose correct selectors', (done) =&gt; {
+    facade.products$.subscribe(products =&gt; {
+      expect(products).toEqual(mockProducts);
+      done();
+    });
+  });
+});</code></pre>
+<h3 id="integration-testing-components-with-facades">Integration Testing Components with Facades</h3>
+<pre><code>describe('ProductPageComponent Integration', () =&gt; {
+  let facade: ProductsFacade;
+  
+  beforeEach(() =&gt; {
+    facade = TestBed.inject(ProductsFacade);
+  });
+
+  it('should display products from facade', () =&gt; {
+    const products = [{ id: '1', name: 'Test' }];
+    facade.products$ = of(products);
+    
+    fixture.detectChanges();
+    
+    const productElements = fixture.nativeElement.querySelectorAll('.product');
+    expect(productElements.length).toBe(1);
+  });
+});</code></pre>
+<h2 id="further-reading">Further Reading</h2>
+<ul>
+<li><a href="https://refactoring.guru/design-patterns/facade">Facade Pattern - Gang of Four</a></li>
+<li><a href="https://ngrx.io/guide/store/recipes/facade">NgRx Facade Pattern</a></li>
+<li><a href="https://angular.dev/style-guide">Angular Architecture Best Practices</a></li>
+<li><a href="https://rxjs.dev/guide/overview">RxJS Best Practices</a></li>
+<li><a href="https://ngrx.io/guide/component-store">Component Store</a></li>
+</ul>
+<hr />
+<h2 id="license">License</h2>
+<p>MIT</p></article>
+        <div class="pager">
+          <a href="../core-shared-readme/index.html">← Core-Shared Architecture in Angular</a>
+          <a href="../feature-based-readme/index.html">Angular Feature-Based Architecture →</a>
+        </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p>Angular Architecture is a study series. Open a track, read the notes, then practice the questions aloud.</p></div>
+  </footer>
+  <div id="search-modal" class="search-modal-backdrop" aria-hidden="true">
+    <div class="search-modal-panel">
+      <div class="search-input-wrapper">
+        <input id="search-input" class="search-input" type="text" placeholder="Search notes, tracks, questions…" />
+        <kbd class="search-kbd" id="search-close-btn">ESC</kbd>
+      </div>
+      <div id="search-results" class="search-results-list"></div>
+    </div>
+  </div>
+  <script>window.SITE_SEARCH = [{"title":"Clean Architecture in Angular","track":"Clean Architecture","text":"# Clean Architecture in Angular This project demonstrates **Clean Architecture** principles in Angular, organizing code into distinct layers with clear dependencies that flow inwar","url":"../clean-architecture-readme/index.html"},{"title":"Core-Shared Architecture in Angular","track":"Core-Shared","text":"# Core-Shared Architecture in Angular This project demonstrates the **Core-Shared Architecture** pattern in Angular, one of the most widely adopted organizational strategies that c","url":"../core-shared-readme/index.html"},{"title":"Angular Facade Architecture","track":"Facade","text":"# Angular Facade Architecture This project demonstrates the **Facade Pattern** in Angular, providing a simplified interface to complex state management systems and abstracting impl","url":"./index.html"},{"title":"Angular Feature-Based Architecture","track":"Feature-Based","text":"# Angular Feature-Based Architecture This project follows a **Feature-Based Architecture** pattern, organizing code by business features rather than technical layers. This approach","url":"../feature-based-readme/index.html"},{"title":"Hexagonal Architecture (Ports & Adapters) in Angular","track":"Hexagonal Architecture (Ports & Adapters)","text":"# Hexagonal Architecture (Ports & Adapters) in Angular This project demonstrates **Hexagonal Architecture** (also known as **Ports & Adapters**) in Angular, where the core business","url":"../hexagonal-architecture-ports-adapters-readme/index.html"},{"title":"Angular Architecture Interview Guide 🏗️","track":"Overview","text":"# Angular Architecture Interview Guide 🏗️ This guide covers advanced **Angular Architecture** scenarios, specifically designed for technical interviews. It focuses on structural p","url":"../interview-questions/index.html"},{"title":"Micro-Frontend Architecture with Module Federation","track":"Micro-Frontend","text":"# Micro-Frontend Architecture with Module Federation This project demonstrates a complete **Micro-Frontend (MFE) Architecture** using Angular and Webpack Module Federation, enablin","url":"../micro-frontend-readme/index.html"},{"title":"Angular Module-Based Architecture","track":"Module-Based","text":"# Angular Module-Based Architecture A complete Angular application structure following the **Module-Based Architecture** pattern. This architecture organizes code by feature module","url":"../module-based-readme/index.html"},{"title":"Angular MVVM Architecture","track":"MVVM","text":"# Angular MVVM Architecture This project follows a strict **Model-View-ViewModel (MVVM)** architecture pattern, organized to ensure scalability, maintainability, and clear separati","url":"../mvvm-readme/index.html"},{"title":"Angular Reactive Architecture with NgRx","track":"Reactive Architecture","text":"# Angular Reactive Architecture with NgRx This project demonstrates a **Reactive Architecture** using NgRx for comprehensive state management, following the Redux pattern with Angu","url":"../reactive-architecture-readme/index.html"},{"title":"Angular Architecture Lab","track":"Overview","text":"# Angular Architecture Lab Welcome to the Angular Architecture repository. This guide explains the frontend architecture styles implemented in this lab, from component responsibili","url":"../readme/index.html"},{"title":"Smart-Dumb (Container-Presentational) Architecture","track":"Smart Dumb","text":"# Smart-Dumb (Container-Presentational) Architecture This project demonstrates the **Smart-Dumb** (also known as **Container-Presentational**) architecture pattern in Angular, sepa","url":"../smart-dumb-readme/index.html"}];</script>
+  <script src="../../assets/site.js"></script>
+</body>
+</html>
